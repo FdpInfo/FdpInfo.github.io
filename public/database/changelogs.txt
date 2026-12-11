@@ -1,3 +1,64 @@
+~ B19 (#72274237d · beta)
+> FDPClient Inject
++ FDPClient Inject now attaches to a running Forge 1.8.9 client with the same bundle used for Lunar
+* Forge attach uses a local generated-class map instead of the Lunar Genesis cache
+* Late mixin helpers register on the LaunchClassLoader so render-time hooks resolve on Forge
+* Forge helpers load through the game class loader, the production JAR ships the mixin refmap, and attach no longer scans thread stacks after class redefinition
+* Forge mixin relocation and injection failures resolved
+> Lunar Client
+~ Lunar keeps its own main menu, server list, window title and icon, while the Alt Manager and Fixes buttons stay on the multiplayer screen
+* GUI GL state leaks under Lunar no longer make FDP screens flicker, overflow the matrix stack or turn Lunar's main menu black
+* Attach works again on the latest Lunar update (renderModel and getScrollBarX overwrites made public)
+> Rotation engine
++ Track, Bezier and Catmull-Rom smoothing in the modern rotation engine
++ Track runs through the full aim stack — motion lead, forecast, point picking and mouse simulation
++ Hitbox sampling grid that holds the turn while on target
++ AiAim — neural aim with ONNX-backed rotation smoothing
+* Server yaw preserved when a rotation is released
+> Combat
++ New modules: LagRange, KBDisplacement, MoreKB, SilentMurder, TargetArea, PerfectHit and SmartClicking, with Blink and AutoClicker hooks
++ New modules: AimAssist, TNTBlock, ThrowRod, PulseBlink and GommeMode helpers
++ TimerRange V2 and V3 engines, ClickDensitySpike timing and KillAura hysteresis range
+~ Velocity gains new anticheat modes
+* KillAura aims its attack ray with the rotation the server already has (AttackRotation Sent/Pending), removing GrimAC Reach/Hitboxes flags
+* AntiCheatMirror and TimerRange V2/V3 hardened on disable and reset
+> Movement
++ New modules: MotionModifier (rule-based motion control), ArrowDodger, Booster, BowBoost, BugUp, ExplosionModifier, FastStop, HeadHitter, JumpOnSlime, MovementRecorder, AutoJump and SaveMoveKeys
++ Polar, Intave, Vulcan and Karhu modes for Fly, Speed, NoWeb, LongJump and Criticals
++ Verus1/2/3, Combined and OldVerus fly, VerusGroundSpeed and VerusLowHopAlt speed, and a Verus Scaffold tower
++ Minemora, Gomme, Matrix, Mineplex, LegitHop, TeleportHop and VBhop fly, speed, longjump and critical variants
++ New Jesus, Spider, Speed, Fly and NoWeb modes
+* Sprint never activates on a ladder
+* Velocity clears jump input while a screen is open
+> Scaffold
++ FailedScaffold module
+~ Sprint jumps align to the packet yaw and sprint packets stay in sync with Scaffold
+> Player
++ New modules: AirStuck, SelfDamage, CombatPearl, AutoEagle, AutoWater, MlgHelper and ThrowPots
++ New modules: AutoEat, AutoUse, InventoryClicker, PotionSaver, QuickTurn, AntiCactus, AntiFire, AutoEnderPearl, AutoExtinguish, NoScreenClosing and ReverseAutoArmor
++ ChestStealer mouse path simulation
+> Exploit & utilities
++ AntiCheatMirror — local anticheat check mirror with Intave 14, autoclicker and extended checks
++ PingDelayController and TimeManipulation modules
++ Disabler delays selected keepalives, spoofs ride, spectate and hover, and cancels listed packets inside a tick window, plus new anticheat modes
++ New modules: BridgeClickController, NoMiningTrace, NoPlaceDelay, SmartRaytrace, GameFixes, KillMessage, CustomHitSound and Panic
+> ClickGUI, HUD & debugging
++ Mode-gated settings stay visible with disabled styling and the reason they are inactive
++ PacketDebugger hierarchical packet-type filter with All/Selected modes, search and scoped bulk selection
+~ PacketDebugger GrimAnalysis logs movement details and server setbacks
+* ClickGUI restores the player's GUI scale when it closes
+* PerformanceStats HUD element draws with the configured font and shows up again
+* Font renderer frees evicted display lists and keeps text blending in sync
+> Render
+* ESP 2D display-list rendering restored and ESP mode classification centralized
+* NameTags and related visual modules initialize their max render distance
+* Render buffers use Java 8-compatible operations
+> Fixes & stability
+* Forge handshake survives a proxy reset, so /server switching no longer disconnects
+* Configs are never overwritten before they finish loading
+* Update prompt deduplicated, with an option to ignore a specific version
+* Server list no longer re-pings every server on each resize
+* .say sends its payload through vanilla chat without adding it to history
 ~ B18 (#978639589)
 > Lunar Client
 + Official Lunar Client 1.8.9 support alongside Forge
