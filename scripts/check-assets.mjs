@@ -26,7 +26,7 @@ function walk(dir) {
 
 const htmlFiles = walk(OUT).filter((f) => f.endsWith(".html"));
 const assetRe =
-  /(?:src|href)="([^"]+\.(?:svg|png|jpe?g|gif|webp|avif|css|js|mjs|mp4|webm|woff2?|ttf|otf|ico|txt|zip|json))(?:\?[^"]*)?"/g;
+  /(?:src|href|poster|srcset)="([^"]+\.(?:svg|png|jpe?g|gif|webp|avif|css|js|mjs|mp4|webm|woff2?|ttf|otf|ico|txt|zip|json))(?:\?[^"]*)?"/gi;
 
 const unprefixed = new Set();
 const missingFile = new Set();
