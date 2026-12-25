@@ -23,6 +23,7 @@ const CSS = `
 .fdp-lang-item:hover{background:rgba(51,65,85,.55);}
 .fdp-lang-item.is-active{background:rgba(126,34,206,.24);color:#fff;}
 .fdp-lang-item:focus-visible{outline:2px solid rgba(168,85,247,.7);outline-offset:-2px;}
+@media (max-width:22rem){.fdp-lang-code{display:none;}}
 @media (prefers-reduced-motion:reduce){.fdp-lang-menu{animation:none;}}
 `;
 

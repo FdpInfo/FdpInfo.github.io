@@ -17,6 +17,7 @@ export const pt: DeepPartial<Dict> = {
     items: {
       home: { label: "Início", hint: "Página" },
       download: { label: "Download", hint: "Página" },
+      julia: { label: "Julia", hint: "Página" },
       community: { label: "Comunidade", hint: "Página" },
       changelogs: { label: "Changelogs", hint: "Página" },
       donate: { label: "Doação e planos", hint: "Página" },
@@ -357,6 +358,111 @@ export const pt: DeepPartial<Dict> = {
     copyFailed: "Falha ao copiar",
     copyAriaForge: "Copiar o SHA-256 do Forge",
     copyAriaInject: "Copiar o SHA-256 do Inject",
+  },
+  juliaPage: {
+    eyebrow: "Mod visual · Minecraft 1.8.9",
+    title: "Um visual novo para o seu Minecraft.",
+    subtitle:
+      "Céus animados, armas 3D, rastros e um HUD do seu jeito. Só a sua tela muda, então o servidor não precisa do mod.",
+    downloadBtn: "Baixar Julia",
+    works: "Para PC · Forge, ou Lunar Client no Windows",
+    demoLabel:
+      "O céu, a arma na mão e o menu do Julia mudando em um mundo do Minecraft 1.8.9",
+    playClip: "Reproduzir prévia",
+    pauseClip: "Pausar prévia",
+    downloadsTitle: "Escolha o seu download",
+    releaseTitle: "Release mais recente",
+    releaseSub: "A recomendada. Um único .jar para Forge e Lunar Client.",
+    buildTitle: "Build mais recente",
+    buildSub:
+      "Feita automaticamente com o código mais novo, antes de virar release.",
+    buildBtn: "Baixar build mais recente",
+    buildsBtn: "Ver todas as builds",
+    chipSame: "Mesmo arquivo da release",
+    copyAriaRelease: "Copiar o SHA-256 da release",
+    copyAriaBuild: "Copiar o SHA-256 da build mais recente",
+    featuresTitle: "O que dá para mudar",
+    featuresText: "Cada seção é independente. Ligue só o que gostar.",
+    features: [
+      {
+        title: "Céus",
+        description:
+          "35 céus animados, do mármore líquido à chuva de código, ou uma imagem sua.",
+      },
+      {
+        title: "Armas",
+        description:
+          "36 armas, lisas ou em pixel art 3D, com animações de inspeção e a opção de usar uma em cada mão. Também dá para importar as suas.",
+      },
+      {
+        title: "Movimento",
+        description:
+          "24 rastros atrás de você e 24 efeitos onde você cai ou pula.",
+      },
+      {
+        title: "HUD",
+        description:
+          "Mira, hotbar, placar, lista de jogadores, chat e nomes, mais uma ilha dinâmica com FPS, ping e hora.",
+      },
+      {
+        title: "Menu",
+        description:
+          "Escolha um card, ajuste os detalhes e veja quase tudo em uma prévia ao vivo. Salve presets ou mande o seu para um amigo como um código. O menu é em inglês.",
+      },
+    ],
+    featuresMore:
+      "Também há efeitos quando você acerta ou derrota alguém, brilho no item, partículas, motion blur e vento, neve ou vaga-lumes à sua volta.",
+    installText:
+      "O mesmo .jar serve para os dois jeitos. Use só um de cada vez.",
+    forgeTitle: "Com Forge",
+    forgeSteps: [
+      "Instale o Java 8 e o Forge 1.8.9. No launcher do Minecraft, escolha o Forge, abra o jogo uma vez e feche.",
+      "Coloque o .jar do Julia na pasta mods, dentro de %appdata%\\.minecraft. Vai atualizar? Apague antes o .jar anterior do Julia.",
+      "Abra o Forge de novo, entre em um mundo e aperte Shift direito (Ctrl direito se o FDP Client também estiver instalado), ou digite /zywl.",
+    ],
+    zavzTitle: "No Lunar Client, com ZAVZ",
+    zavzSteps: [
+      "Baixe o ZAVZ e execute o instalador. Ele precisa do Windows.",
+      "Abra o Lunar Client 1.8.9.",
+      "No ZAVZ, clique em JAR, selecione Julia, escolha o .jar do Julia que você baixou e clique em Save selection.",
+      "Clique em Start e depois em Detect, selecione o jogo e clique em Inject.",
+      "Entre em um mundo e aperte Ctrl direito, ou digite /zywl, para abrir o menu.",
+    ],
+    installNote:
+      "Na primeira vez, só a WaterMark vem ligada. Abra uma seção no menu e use a chave dela para ligar.",
+    javaLink: "Baixar Java 8",
+    forgeLink: "Baixar Forge 1.8.9",
+    fullGuide: "Guia completo no GitHub, em inglês",
+    troubleshooting: [
+      {
+        question: "O menu não abre",
+        answer:
+          "Entre em um mundo primeiro. A tecla é Shift direito no Forge, e Ctrl direito no Lunar Client ou com o FDP Client instalado. Você sempre pode digitar /zywl, e trocar a tecla em Opções > Controles.",
+      },
+      {
+        question: "Nada mudou depois de atualizar",
+        answer:
+          "Feche o jogo antes de trocar o .jar, porque o jogo aberto continua com o antigo. No Lunar Client, abra também JAR no ZAVZ, escolha o arquivo novo e clique em Save selection.",
+      },
+      {
+        question: "O Julia carregou duas vezes",
+        answer:
+          "Use a pasta mods ou o ZAVZ, nunca os dois.",
+      },
+      {
+        question: "Um efeito não aparece",
+        answer:
+          "Confira a chave no topo da seção. Com shaders do OptiFine ligados, alguns efeitos não funcionam.",
+      },
+      {
+        question: "O ZAVZ mostra um erro",
+        answer:
+          "Copie a mensagem exata e anote as versões do Lunar Client, do ZAVZ e do Julia. Envie tudo junto ao reportar o bug.",
+      },
+    ],
+    officialLink: "Página oficial",
+    legal:
+      "O Julia não é um produto oficial do Minecraft e não tem vínculo com a Mojang, a Microsoft nem o Lunar Client.",
   },
   communityPage: {
     badge: "Comunidade",

@@ -14,3 +14,7 @@ Get the Inject JAR from its own card and the ZAVZ executor from the official dow
 - [Install with ZAVZ](https://fdpinfo.github.io/download/#install-inject)
 - [ZAVZ downloads](https://lucas-lima.xyz/archives/zavz-inject)
 - [FDPClient build guide](https://github.com/SkidderMC/FDPClient/blob/main/docs/LUNAR.md)
+
+## Julia
+
+Julia has its own page, with the latest release, the latest build, and the steps for Forge and for Lunar Client with ZAVZ. [Julia](https://fdpinfo.github.io/julia/).

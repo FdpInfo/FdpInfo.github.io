@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
+import styles from "./nav.module.css";
 
 export function BackHome() {
   const { t } = useI18n();
@@ -14,7 +15,7 @@ export function BackHome() {
         <span className="margem-direita-0-25rem letter-spacing-0 text-color-purple-600 transition-transform transition-duration-150ms transition-ease-in-out c8087">
           &lt;-
         </span>
-        {t.nav.backHome}
+        <span className={styles.backLabel}>{t.nav.backHome}</span>
       </span>
     </Link>
   );

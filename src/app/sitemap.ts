@@ -12,6 +12,7 @@ const SITE = `https://fdpinfo.github.io${BASE_PATH}`;
 const ROUTES: { path: string; priority: number }[] = [
   { path: "", priority: 1 },
   { path: "download", priority: 0.9 },
+  { path: "julia", priority: 0.9 },
   { path: "community", priority: 0.7 },
   { path: "changelogs", priority: 0.7 },
   { path: "donate", priority: 0.6 },

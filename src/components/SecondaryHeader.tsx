@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { asset } from "@/lib/asset";
 import { BackHome } from "@/components/BackHome";
+import { JuliaNavLink } from "@/components/JuliaNavLink";
 import { SearchTrigger } from "@/components/SearchTrigger";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import styles from "./nav.module.css";
 
 export function SecondaryHeader() {
   return (
@@ -20,12 +22,17 @@ export function SecondaryHeader() {
             </Link>
           </div>
           <nav className="display-flex flex-crescer-1">
-            <ul className="display-flex flex-crescer-1 flex-enrolar alinhar-itens-centro justificar-conteudo-fim">
-              <li className="display-flex alinhar-itens-centro margem-direita-1-5rem">
+            <ul
+              className={`display-flex flex-crescer-1 flex-enrolar alinhar-itens-centro justificar-conteudo-fim ${styles.nav}`}
+            >
+              <li className="display-flex alinhar-itens-centro">
                 <SearchTrigger />
               </li>
-              <li className="display-flex alinhar-itens-centro margem-direita-1-5rem">
+              <li className="display-flex alinhar-itens-centro">
                 <LanguageSwitcher />
+              </li>
+              <li className="display-flex alinhar-itens-centro">
+                <JuliaNavLink />
               </li>
               <li>
                 <BackHome />

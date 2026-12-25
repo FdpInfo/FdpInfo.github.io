@@ -51,6 +51,14 @@ export function Footer() {
               <li>
                 <Link
                   className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
+                  href="/julia"
+                >
+                  Julia
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
                   href="/donate"
                 >
                   {t.footer.donatePlans}

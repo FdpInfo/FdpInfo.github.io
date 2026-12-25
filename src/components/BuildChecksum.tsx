@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { GITHUB_RELEASES } from "@/lib/community-constants";
-import type { FdpBuild, FdpHashScope } from "@/lib/fdp-builds";
+import type { Build, HashScope } from "@/lib/builds";
 import { useI18n } from "@/lib/i18n";
-import type { FdpBuildState } from "./useFdpBuilds";
+import type { BuildState } from "@/lib/useBuilds";
 
 type CopyState = "idle" | "done" | "failed";
 
 type Props = {
-  state: FdpBuildState;
+  state: BuildState;
   copyLabel: string;
-  official: string;
+  official?: string;
+  releases: string;
 };
 
 const SCOPE_KEYS = {
   "GitHub Actions ZIP": "scopeActionsZip",
   "GitHub Actions JAR": "scopeActionsJar",
   "release JAR": "scopeReleaseJar",
-} as const satisfies Record<FdpHashScope, string>;
+} as const satisfies Record<HashScope, string>;
 
 function HashRow({ hash, copyLabel }: { hash: string; copyLabel: string }) {
   const { t } = useI18n();
@@ -79,7 +79,7 @@ function HashRow({ hash, copyLabel }: { hash: string; copyLabel: string }) {
   );
 }
 
-function BuildMeta({ build }: { build: FdpBuild }) {
+function BuildMeta({ build }: { build: Build }) {
   const { t } = useI18n();
   const commit = build.commit ? build.commit.slice(0, 7) : null;
   const link = build.workflowUrl ?? build.sourceUrl;
@@ -109,7 +109,7 @@ function BuildMeta({ build }: { build: FdpBuild }) {
   );
 }
 
-function ChecksumBody({ state, copyLabel, official }: Props) {
+function ChecksumBody({ state, copyLabel, official, releases }: Props) {
   const { t } = useI18n();
   const d = t.downloadPage;
 
@@ -125,7 +125,10 @@ function ChecksumBody({ state, copyLabel, official }: Props) {
   if (state.status === "error") {
     return (
       <p className="dl-sum-msg">
-        {d.sumError} <a href={official}>{d.sumErrorLink}</a>
+        {d.sumError}{" "}
+        <a href={official ?? releases}>
+          {official ? d.sumErrorLink : d.sumNoneLink}
+        </a>
       </p>
     );
   }
@@ -146,15 +149,16 @@ function ChecksumBody({ state, copyLabel, official }: Props) {
         />
       ) : (
         <p className="dl-sum-msg">
-          {d.sumNone} <a href={GITHUB_RELEASES}>{d.sumNoneLink}</a>
+          {d.sumNone} <a href={releases}>{d.sumNoneLink}</a>
         </p>
       )}
     </>
   );
 }
 
-export function BuildChecksum({ state, copyLabel, official }: Props) {
+export function BuildChecksum(props: Props) {
   const { t } = useI18n();
+  const { state } = props;
   const build = state.status === "ready" ? state.build : null;
   const scope =
     build && build.sha256 && build.hashScope
@@ -168,7 +172,7 @@ export function BuildChecksum({ state, copyLabel, official }: Props) {
         {scope ? <span className="dl-sum-scope">{scope}</span> : null}
       </div>
       <div className="dl-sum-body">
-        <ChecksumBody state={state} copyLabel={copyLabel} official={official} />
+        <ChecksumBody {...props} />
       </div>
     </div>
   );

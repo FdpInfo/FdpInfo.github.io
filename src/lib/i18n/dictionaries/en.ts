@@ -337,6 +337,112 @@ export const en = {
     copyAriaForge: "Copy the Forge SHA-256",
     copyAriaInject: "Copy the Inject SHA-256",
   },
+  juliaPage: {
+    eyebrow: "Visual mod · Minecraft 1.8.9",
+    title: "A new look for your Minecraft.",
+    subtitle:
+      "Animated skies, 3D weapons, trails and a HUD of your own. Only your screen changes, so the server doesn't need the mod.",
+    downloadBtn: "Download Julia",
+    works: "For PC · Forge, or Lunar Client on Windows",
+    demoLabel:
+      "The sky, the weapon in hand and the menu of Julia changing in a Minecraft 1.8.9 world",
+    playClip: "Play preview",
+    pauseClip: "Pause preview",
+    downloadsTitle: "Choose your download",
+    releaseTitle: "Latest release",
+    releaseSub: "Recommended. One .jar for Forge and Lunar Client.",
+    buildTitle: "Latest build",
+    buildSub:
+      "Made automatically from the newest code, before it becomes a release.",
+    buildBtn: "Download latest build",
+    buildsBtn: "See all builds",
+    chipSame: "Same file as the release",
+    copyAriaRelease: "Copy the SHA-256 of the release",
+    copyAriaBuild: "Copy the SHA-256 of the latest build",
+    featuresTitle: "What you can change",
+    featuresText:
+      "Each section is independent. Turn on only the ones you like.",
+    features: [
+      {
+        title: "Skies",
+        description:
+          "35 animated skies, from liquid marble to code rain, or a picture of yours.",
+      },
+      {
+        title: "Weapons",
+        description:
+          "36 weapons, smooth or as 3D pixel art, with inspects and dual wield. You can also import your own.",
+      },
+      {
+        title: "Movement",
+        description:
+          "24 trails behind you and 24 effects where you land or jump.",
+      },
+      {
+        title: "HUD",
+        description:
+          "Crosshair, hotbar, scoreboard, tab list, chat and nametags, plus a dynamic island with FPS, ping and time.",
+      },
+      {
+        title: "Menu",
+        description:
+          "Pick a card, adjust it with sliders and see most changes in a live preview. Save presets, or send yours to a friend as a code.",
+      },
+    ],
+    featuresMore:
+      "There are also hit and kill effects, item glow, particles, motion blur, and wind, snow or fireflies around you.",
+    installText:
+      "The same .jar works both ways. Use only one of them at a time.",
+    forgeTitle: "With Forge",
+    forgeSteps: [
+      "Install Java 8 and Forge 1.8.9. In the Minecraft launcher, choose Forge, open the game once and close it.",
+      "Put the Julia .jar in the mods folder, inside %appdata%\\.minecraft. Updating? Delete the previous Julia .jar first.",
+      "Open Forge again, join a world and press Right Shift (Right Ctrl if FDP Client is also installed), or type /zywl.",
+    ],
+    zavzTitle: "On Lunar Client, with ZAVZ",
+    zavzSteps: [
+      "Download ZAVZ and run its installer. It needs Windows.",
+      "Open Lunar Client 1.8.9.",
+      "In ZAVZ, click JAR, select Julia, choose the Julia .jar you downloaded and click Save selection.",
+      "Click Start, then Detect, select the game and click Inject.",
+      "Join a world and press Right Ctrl, or type /zywl, to open the menu.",
+    ],
+    installNote:
+      "A new install starts with only the WaterMark on. Open a section in the menu and flip its switch to turn it on.",
+    javaLink: "Download Java 8",
+    forgeLink: "Download Forge 1.8.9",
+    fullGuide: "Full guide on GitHub",
+    troubleshooting: [
+      {
+        question: "The menu doesn't open",
+        answer:
+          "Join a world first. The key is Right Shift on Forge, and Right Ctrl on Lunar Client or with FDP Client installed. You can always type /zywl, and change the key in Options > Controls.",
+      },
+      {
+        question: "Nothing changed after I updated",
+        answer:
+          "Close the game before replacing the .jar, because a running game keeps the old one. On Lunar Client, also open JAR in ZAVZ, choose the new file and click Save selection.",
+      },
+      {
+        question: "Julia loaded twice",
+        answer:
+          "Use the mods folder or ZAVZ, never both.",
+      },
+      {
+        question: "An effect doesn't show up",
+        answer:
+          "Check the switch at the top of its section. With OptiFine shaders on, some effects may not appear.",
+      },
+      {
+        question: "ZAVZ shows an error",
+        answer:
+          "Copy the exact message and note your Lunar Client, ZAVZ and Julia versions. Send them with your bug report.",
+      },
+    ],
+    officialLink: "Official page",
+    legal:
+      "Julia is not an official Minecraft product and is not associated with Mojang, Microsoft or Lunar Client.",
+  },
   communityPage: {
     badge: "Community",
     heroTitle: "Where the FDP community lives.",
@@ -512,6 +618,7 @@ export const en = {
     items: {
       home: { label: "Home", hint: "Page" },
       download: { label: "Download", hint: "Page" },
+      julia: { label: "Julia", hint: "Page" },
       community: { label: "Community", hint: "Page" },
       changelogs: { label: "Changelogs", hint: "Page" },
       donate: { label: "Donate & Plans", hint: "Page" },

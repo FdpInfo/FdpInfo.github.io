@@ -1,27 +1,15 @@
 import { asset } from "@/lib/asset";
+import { GITHUB_RELEASES } from "@/lib/community-constants";
 import { useI18n } from "@/lib/i18n";
-import { BuildChecksum } from "./BuildChecksum";
-import type { FdpBuildState } from "./useFdpBuilds";
+import type { BuildState } from "@/lib/useBuilds";
+import { BuildChecksum } from "@/components/BuildChecksum";
+import { DownloadIcon } from "@/components/DownloadIcons";
 
 type Props = {
   build: string;
-  state: FdpBuildState;
+  state: BuildState;
   official: string;
 };
-
-function DownloadIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path d="M8 0a1 1 0 0 1 1 1v7.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.42L7 8.6V1a1 1 0 0 1 1-1ZM2 13a1 1 0 0 1 1 1h10a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1v-1a1 1 0 0 1 0-1Z" />
-    </svg>
-  );
-}
 
 export function InjectCard({ build, state, official }: Props) {
   const { t } = useI18n();
@@ -94,6 +82,7 @@ export function InjectCard({ build, state, official }: Props) {
         state={state}
         copyLabel={d.copyAriaInject}
         official={official}
+        releases={GITHUB_RELEASES}
       />
     </div>
   );
