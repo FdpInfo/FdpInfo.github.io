@@ -1,9 +1,25 @@
 .servers {
   padding-block: 34px 40px;
+  position: relative;
   overflow: hidden;
   background: #0d0c0e;
   border-block: 1px solid #2d2930;
-  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+}
+
+.servers::before,
+.servers::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: 11%;
+  content: "";
+  background: linear-gradient(90deg, #0d0c0e, transparent);
+  pointer-events: none;
+}
+
+.servers::after {
+  inset: 0 0 0 auto;
+  rotate: 180deg;
 }
 
 .track {
