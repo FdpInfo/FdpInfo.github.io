@@ -27,7 +27,7 @@
   flex: none;
   gap: 7px;
   align-items: center;
-  height: 44px;
+  height: 48px;
   padding-inline: 11px;
   color: var(--text);
   font-weight: 600;
@@ -37,6 +37,14 @@
 
 .bar nav a:hover {
   background: var(--line);
+}
+
+.bar nav a:focus-visible {
+  outline-offset: -2px;
+}
+
+.bar nav a[aria-current] {
+  box-shadow: inset 0 -3px 0 var(--c1);
 }
 
 .bar nav a[data-empty] {
@@ -121,6 +129,7 @@
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .more {
@@ -130,7 +139,7 @@
   gap: 8px;
   align-items: center;
   height: 30px;
-  margin-block: -2px;
+  margin-block: -3px;
   padding: 0 9px;
   color: var(--muted);
   font-size: 0.875rem;
@@ -158,7 +167,7 @@
 
 .more[aria-expanded="true"] {
   color: var(--on);
-  background: var(--c1);
+  background: var(--c1-top);
   box-shadow: none;
 }
 

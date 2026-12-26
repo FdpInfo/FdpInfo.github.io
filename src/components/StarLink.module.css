@@ -3,6 +3,13 @@
   background: linear-gradient(#fff, #dcd8df);
 }
 
+@media (max-width: 400px) {
+  .star:is(:lang(pt), :lang(es), :lang(zh)) {
+    padding-inline: 0.8em;
+    font-size: 1.25rem;
+  }
+}
+
 .star > span {
   display: flex;
   gap: 0.3em;
@@ -12,11 +19,13 @@
   border-left: 2px solid rgb(23 20 26 / 0.16);
 }
 
+.star svg:not(:first-child),
 .star > span svg {
   color: #c07c00;
   transition: transform 0.35s;
 }
 
+.star:hover svg:not(:first-child),
 .star:hover > span svg {
   transform: rotate(72deg) scale(1.25);
 }

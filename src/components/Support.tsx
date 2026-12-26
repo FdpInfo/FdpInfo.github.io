@@ -86,7 +86,9 @@ export function Support({ product, stars }: { product: ProductKey; stars?: numbe
           className={styles.level}
           style={{ "--part": `${(count / QUESTS.length) * 100}%` } as CSSProperties}
         >
-          <strong aria-hidden="true">{count}</strong>
+          <strong aria-hidden="true">
+            {count}/{QUESTS.length}
+          </strong>
           <span className="sr">{fill(support.count, { done: count, total: QUESTS.length })}</span>
           <i aria-hidden="true" />
         </p>

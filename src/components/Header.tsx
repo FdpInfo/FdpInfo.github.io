@@ -7,6 +7,7 @@ import { ThemeSwitch } from "@/gui/ThemeSwitch";
 import { asset } from "@/lib/asset";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
+import { onSight } from "@/lib/sight";
 import styles from "./Header.module.css";
 import { GitHubIcon, MenuIcon, SearchIcon } from "./icons";
 import { LanguageMenu } from "./LanguageMenu";
@@ -24,11 +25,7 @@ export function Header() {
 
   useEffect(() => {
     if (!mark.current) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setScrolled(!entry.isIntersecting)
-    );
-    observer.observe(mark.current);
-    return () => observer.disconnect();
+    return onSight(mark.current, ({ isIntersecting }) => setScrolled(!isIntersecting));
   }, []);
 
   return (

@@ -1,5 +1,6 @@
 .footer {
   position: relative;
+  container-type: inline-size;
   padding-top: clamp(56px, 7vw, 96px);
   overflow: hidden;
   background: var(--bg-2);
@@ -57,22 +58,26 @@
   width: 100%;
   margin-top: clamp(28px, 4vw, 56px);
   color: var(--c1);
-  font: 900 clamp(5rem, 24.5vw, 30rem) / 0.72 var(--display);
+  font: 900 calc((100cqw - var(--edge) * 2) / 3.683) / 0.72 var(--display);
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.word[data-short] {
-  font-size: clamp(8rem, 36vw, 44rem);
+.word[data-word] {
+  font-size: min(36cqw, 44rem);
+}
+
+.word[data-word="julia"] span {
+  padding-bottom: 0.12em;
 }
 
 .word span {
   display: block;
-  margin-inline: -4vw;
   padding-top: 0.06em;
   overflow: hidden;
+  text-indent: -0.02em;
   transition: color 0.2s;
 }
 
@@ -91,7 +96,7 @@
   gap: 10px 40px;
   align-items: center;
   justify-content: space-between;
-  padding-block: 20px;
+  padding: 20px var(--side);
   color: var(--muted);
   font-size: 0.9375rem;
   background: var(--bg);

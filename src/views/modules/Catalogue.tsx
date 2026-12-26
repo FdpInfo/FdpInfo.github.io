@@ -17,11 +17,12 @@ import { fill, number } from "@/lib/i18n/format";
 import { useDescriptions } from "@/lib/i18n/useDescriptions";
 import { CLIENT_REPO } from "@/lib/links";
 import { normalize } from "@/lib/search";
+import { useReading } from "@/lib/useReading";
 import styles from "./Catalogue.module.css";
 
 function Switch({ name }: { name: string }) {
   const text = useT("modules");
-  const { here } = useT("common");
+  const { here, gui } = useT("common");
   const on = useOn(name);
   const action = isActionName(name);
   return (
@@ -35,7 +36,11 @@ function Switch({ name }: { name: string }) {
       >
         <i />
       </button>
-      <span>{fill((here as Record<string, string>)[name], { count: MODULES.length })}</span>
+      <span>
+        {fill(gui.here, {
+          text: fill((here as Record<string, string>)[name], { count: MODULES.length }),
+        })}
+      </span>
     </span>
   );
 }
@@ -171,6 +176,7 @@ export function Catalogue({ about: first, commit }: { about: Descriptions; commi
     [about, found, query]
   );
   const matches = groups.reduce((sum, { modules }) => sum + modules.length, 0);
+  const [reading, nav] = useReading(CATEGORIES, matches);
 
   return (
     <>
@@ -188,11 +194,12 @@ export function Catalogue({ about: first, commit }: { about: Descriptions; commi
             onChange={setSearch}
             onFocus={() => setWanted(true)}
           />
-          <nav aria-label={text.categories}>
+          <nav ref={nav} aria-label={text.categories}>
             {groups.map(({ category, modules }) => (
               <a
                 key={category}
                 href={modules.length ? `#${category}` : undefined}
+                aria-current={category === reading ? "true" : undefined}
                 aria-disabled={!modules.length || undefined}
                 data-empty={!modules.length || undefined}
               >

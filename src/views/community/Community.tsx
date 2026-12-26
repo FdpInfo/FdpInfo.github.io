@@ -42,6 +42,7 @@ export function Community({ stats }: { stats: Stats }) {
               <h2 className="title--mid">{text.discord.title}</h2>
               <p>{text.discord.text}</p>
               <span className="btn btn--plain">{text.discord.button}</span>
+              <DiscordIcon size={300} />
             </a>
             <div className={styles.github}>
               <GitHubIcon size={56} />
@@ -88,7 +89,7 @@ export function Community({ stats }: { stats: Stats }) {
         </div>
       </section>
 
-      <section id="players" className="section">
+      <section id="players" className="section section--joined">
         <div className="wrap">
           <h2 className="title title--mid">{text.players.title}</h2>
           <div className={styles.quotes}>

@@ -144,7 +144,7 @@
 
 .github:hover {
   color: var(--on);
-  background: var(--c1);
+  background: var(--c1-top);
 }
 
 :global(html[data-mods~="Fullbright"]) .header .github:not(:hover) {
@@ -162,7 +162,7 @@
 
 .gui:hover :global(.key) {
   color: var(--on);
-  background: var(--c1);
+  background: var(--c1-top);
   border-color: var(--c1-low);
 }
 
@@ -187,6 +187,13 @@
 }
 
 @media (max-width: 1410px) {
+  button.gui,
+  .gui:lang(ru) {
+    display: none;
+  }
+}
+
+@media (max-width: 1340px) {
   .gui {
     display: none;
   }
@@ -220,7 +227,12 @@
 }
 
 @media (max-width: 340px) {
-  .brand > span:last-child {
+  .brand > span:last-child,
+  .brand:has(+ .product) {
     display: none;
+  }
+
+  .product::before {
+    content: none;
   }
 }

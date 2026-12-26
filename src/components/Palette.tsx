@@ -62,14 +62,14 @@ function Search() {
     const fromTargets = (list: Target[], owner = ""): Item[] =>
       list.map(({ key, href: url, words }) => ({
         id: `${owner}-${key}`,
-        label: owner && key === "home" ? owner : targets[key],
+        label: targets[key],
         score: query ? Math.max(score(query, targets[key], words), key === "home" ? score(query, owner) : 0) : 1,
         run: go(url),
       }));
     const here = productAt(path);
     const products = [here, ...PRODUCT_LIST.filter(({ key }) => key !== here.key)].map(({ key, name }) => {
       const all = fromTargets(PLACES[key], name);
-      return { label: name, items: query ? rank(all) : key === here.key ? all.slice(0, FIRST) : all.slice(0, 1) };
+      return { label: name, items: query ? rank(all) : key === here.key ? all.slice(0, FIRST) : all.slice(0, 2) };
     });
     const enough = query.length > 2 || /\p{Script=Han}/u.test(query);
     const modules: Item[] = query

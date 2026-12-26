@@ -21,10 +21,14 @@ export function StarLink({ product, stars, onClick }: Props) {
     >
       <GitHubIcon size={26} />
       {support.star}
-      <span>
+      {stars ? (
+        <span>
+          <StarIcon size={20} />
+          {number(stars, locale)}
+        </span>
+      ) : (
         <StarIcon size={20} />
-        {stars ? number(stars, locale) : null}
-      </span>
+      )}
     </a>
   );
 }

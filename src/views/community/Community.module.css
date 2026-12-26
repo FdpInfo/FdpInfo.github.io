@@ -40,10 +40,21 @@
 }
 
 .discord {
+  position: relative;
+  overflow: hidden;
   color: #fff;
   text-decoration: none;
   background: #4752c4;
   box-shadow: 0 22px 54px rgb(0 0 0 / 0.42);
+}
+
+.discord > svg:last-child {
+  position: absolute;
+  right: -30px;
+  bottom: -44px;
+  width: clamp(190px, 20vw, 300px);
+  height: auto;
+  opacity: 0.16;
 }
 
 .discord:hover {
@@ -160,15 +171,22 @@
 }
 
 @media (max-width: 860px) {
-  .top {
+  .top[data-top] {
+    --focus: 90% 50%;
+
     min-height: 0;
-    padding-top: 300px;
+    padding-top: 316px;
     background: #171016;
   }
 
-  .top > img {
+  .top[data-top] > :is(img, [data-sky]) {
+    bottom: auto;
     height: 330px;
-    object-position: 79% 50%;
+  }
+
+  .github dl {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
   }
 
   .doors,

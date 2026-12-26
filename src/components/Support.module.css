@@ -3,7 +3,7 @@
 
   overflow: hidden;
   color: var(--on);
-  background: linear-gradient(var(--c1), var(--c1-low));
+  background: linear-gradient(var(--c1-top), var(--c1-low));
 }
 
 .support > div {
@@ -14,7 +14,7 @@
   position: absolute;
   top: calc(var(--gap) * -0.7);
   right: -4vw;
-  width: clamp(260px, 34vw, 520px);
+  width: clamp(200px, 21vw, 320px);
   height: auto;
   opacity: 0.13;
 }

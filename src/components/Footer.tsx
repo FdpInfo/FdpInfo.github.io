@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { openDialog } from "@/gui/store";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
 import { DISCORD, LUCAS } from "@/lib/links";
 import { PRODUCT_LIST, productAt } from "@/lib/products";
 import styles from "./Footer.module.css";
@@ -78,7 +79,7 @@ export function Footer() {
         </div>
       </div>
       {product.play ? (
-        <Link href={href(product.play)} className={styles.word} aria-label={`${product.name}: ${nav.tryIt}`} data-short="">
+        <Link href={href(product.play)} className={styles.word} aria-label={`${product.name}: ${nav.tryIt}`} data-word={product.key}>
           <span aria-hidden="true">{product.name}</span>
         </Link>
       ) : (
@@ -86,11 +87,11 @@ export function Footer() {
           <span aria-hidden="true">{product.name}</span>
         </button>
       )}
-      <div className={`wrap ${styles.end}`}>
+      <div className={styles.end}>
         <p>
           <Split text={footer.rights} slot={<a href={LUCAS}>Zywl</a>} />
         </p>
-        <p>{footer.disclaimer}</p>
+        <p>{fill(footer.disclaimer, { name: product.name })}</p>
         {product.play ? null : (
           <p className={styles.hint}>
             <Split text={footer.hint} slot={<kbd className="key">{nav.rightShift}</kbd>} />
