@@ -4,7 +4,7 @@
   color: var(--on);
   font: 900 1rem/1 var(--display);
   text-transform: uppercase;
-  background: var(--c1);
+  background: var(--c1-top);
   border-radius: 3px;
   animation: hop calc(5s * var(--pace)) ease-in-out infinite;
 }

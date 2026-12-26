@@ -24,7 +24,7 @@
 
 .layouts button[aria-checked="true"] {
   color: var(--on);
-  background: linear-gradient(var(--c1), var(--c1-low));
+  background: linear-gradient(var(--c1-top), var(--c1-low));
 }
 
 .bar button:focus-visible {
@@ -80,7 +80,7 @@
 }
 
 .editor[aria-checked="true"] i {
-  background: linear-gradient(var(--c1), var(--c1-low));
+  background: linear-gradient(var(--c1-top), var(--c1-low));
 }
 
 .editor[aria-checked="true"] i::before {

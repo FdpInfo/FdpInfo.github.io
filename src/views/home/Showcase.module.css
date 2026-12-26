@@ -62,7 +62,7 @@
   width: clamp(76px, 10vw, 148px);
   aspect-ratio: 1;
   color: var(--on);
-  background: linear-gradient(var(--c1), var(--c1-low));
+  background: linear-gradient(var(--c1-top), var(--c1-low));
   border-radius: 4px;
   translate: -50% -50%;
   transition: scale 0.2s;

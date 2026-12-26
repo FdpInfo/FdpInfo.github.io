@@ -63,7 +63,7 @@
 .card[aria-checked="true"] span {
   padding-block: 5px 6px;
   color: var(--on);
-  background: linear-gradient(var(--c1), var(--c1-low));
+  background: linear-gradient(var(--c1-top), var(--c1-low));
 }
 
 .card[data-changed]::after {

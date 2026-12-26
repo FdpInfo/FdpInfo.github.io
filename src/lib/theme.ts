@@ -71,9 +71,9 @@ export function hue(color: string): { h: number; s: number } {
   return { h: (h * 60 + 360) % 360, s: delta / max };
 }
 
-function readable(color: string, background: string, target: string): string {
-  for (let step = 0; step <= 20; step++) {
-    const candidate = mix(color, target, step / 20);
+function readable(color: string, background: string, target: string, steps = 20): string {
+  for (let step = 0; step <= steps; step++) {
+    const candidate = mix(color, target, step / steps);
     if (contrast(candidate, background) >= 4.6) return candidate;
   }
   return target;
@@ -93,9 +93,11 @@ export function themeVars(theme: Theme): Record<string, string> {
   const c1 = mainColor(theme);
   const c2 = c1 === theme.from ? theme.to : theme.from;
   const on = !theme.animated && contrast(WHITE, c1) >= 3.4 ? WHITE : DARK;
+  const top = on === WHITE ? readable(c1, WHITE, "#000000", 100) : c1;
   return {
     "--c1": c1,
     "--c2": c2,
+    "--c1-top": top,
     "--c1-low": mix(c1, "#000000", on === WHITE ? 0.3 : 0.12),
     "--on": on,
     "--ink-on-dark": readable(c1, PANEL, WHITE),

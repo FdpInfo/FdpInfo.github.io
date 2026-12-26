@@ -10,6 +10,12 @@
   initial-value: #6a3093;
 }
 
+@property --c1-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9b42f7;
+}
+
 @property --c1-low {
   syntax: "<color>";
   inherits: true;
@@ -78,6 +84,7 @@
     transition-property:
       --c1,
       --c2,
+      --c1-top,
       --c1-low,
       --on,
       --ink-on-dark,
@@ -273,7 +280,7 @@
 
   ::selection {
     color: var(--on);
-    background: var(--c1);
+    background: var(--c1-top);
   }
 
   [id] {
@@ -296,6 +303,10 @@
   .section {
     position: relative;
     padding-block: var(--gap);
+  }
+
+  .section--joined {
+    padding-top: 0;
   }
 
   .raised {
@@ -321,7 +332,7 @@
     color: var(--muted);
     font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
     line-height: 1.5;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   .fold {
@@ -383,7 +394,7 @@
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
-    background: linear-gradient(var(--c1), var(--c1-low));
+    background: linear-gradient(var(--c1-top), var(--c1-low));
     border-radius: 3px;
   }
 
@@ -602,7 +613,7 @@
     box-shadow: var(--esp-glow) !important;
   }
 
-  html[data-mods~="XRay"] :is(main, footer) * {
+  html[data-mods~="XRay"] :is(main, footer) :not([popover], [popover] *) {
     color: var(--ink) !important;
     background: none !important;
     border-color: color-mix(in srgb, var(--c1) 40%, transparent) !important;
