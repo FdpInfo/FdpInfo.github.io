@@ -17,7 +17,7 @@ export type Search = { file: KnownFile | null; count: number; complete: boolean 
 const pageOf = ({ product, version }: Released) =>
   `${PRODUCTS[product].repo}/releases/tag/${encodeURIComponent(version)}`;
 
-async function published(): Promise<Released[]> {
+export async function published(): Promise<Released[]> {
   const response = await fetch(asset("/files.json"), { signal: deadline(TIMEOUT_MS) });
   if (!response.ok) throw new Error(`File list failed (${response.status})`);
   return response.json();

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { TIMEOUT_MS, type Build } from "./builds";
+import { TIMEOUT_MS, deadline, type Build } from "./builds";
 import { ZAVZ_LATEST, ZAVZ_RELEASES, ZAVZ_REPO } from "./links";
 
 type Kind = "installer" | "portable";
@@ -60,21 +60,23 @@ const KNOWN = parse({
   ],
 }) as ZavzRelease;
 
+let latest: Promise<ZavzRelease> | null = null;
+
+export function loadZavz(): Promise<ZavzRelease> {
+  latest ??= fetch(ZAVZ_LATEST, { credentials: "omit", signal: deadline(TIMEOUT_MS) })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => parse(data) ?? KNOWN)
+    .catch(() => KNOWN);
+  return latest;
+}
+
 export function useZavz(): ZavzRelease {
   const [release, setRelease] = useState(KNOWN);
   useEffect(() => {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
-    fetch(ZAVZ_LATEST, { credentials: "omit", signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        const latest = parse(data);
-        if (latest) setRelease(latest);
-      })
-      .catch(() => {});
+    let current = true;
+    void loadZavz().then((found) => current && setRelease(found));
     return () => {
-      window.clearTimeout(timer);
-      controller.abort();
+      current = false;
     };
   }, []);
   return release;

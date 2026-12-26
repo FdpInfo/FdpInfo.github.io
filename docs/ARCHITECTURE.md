@@ -43,6 +43,11 @@ To make one more option change the page, add its name to `acts.ts` and read it w
 
 A module can also show a live preview above its options: add it to `PREVIEWS` in `Options.tsx`. Animations does it with [`src/gui/sword`](../src/gui/sword), a small WebGL view of the sword in the hand. `poses.ts` repeats the math of the client's `Animations.kt` step by step, `mesh.ts` builds the sword from a 16×16 drawing and `hand.ts` paints it.
 
+## Downloads
+Every download button opens the official page on [lucas-lima.xyz](https://lucas-lima.xyz) after 4 seconds. The time is `SECONDS` in [`Leave.tsx`](../src/components/leave/Leave.tsx).
+
+**Stay here** cancels the trip and lists the same files, so the visitor downloads them without leaving the site. The list comes from [`direct.ts`](../src/lib/direct.ts): the newest builds first and, if they don't answer, the newest release on GitHub.
+
 ## Themes
 The 67 pairs of colors come from the client. From each pair, [`theme.ts`](../src/lib/theme.ts) derives the button shade, the text that goes on it and the accent for text on dark and light backgrounds, always with enough contrast to read.
 

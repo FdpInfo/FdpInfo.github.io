@@ -155,7 +155,7 @@ export function Julia() {
                 {sameFile(build, release) ? <strong>{text.build.same}.</strong> : null}
               </p>
               <div className="actions">
-                <DownloadLink product="julia" look="plain">
+                <DownloadLink product="julia" kind="build" look="plain">
                   {text.build.button}
                 </DownloadLink>
                 <a className="link" href={JULIA_ACTIONS}>

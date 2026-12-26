@@ -70,7 +70,7 @@ export function Zavz() {
               {noBeta ? null : (
                 <>
                   {" · "}
-                  <DownloadLink product="zavz" look="text">
+                  <DownloadLink product="zavz" kind="beta" look="text">
                     {text.beta.button}
                   </DownloadLink>
                 </>
@@ -124,7 +124,11 @@ export function Zavz() {
                   <h3 className="title--small">{text[kind].title}</h3>
                   <p>{text[kind].text}</p>
                   <div className="actions">
-                    <DownloadLink product="zavz" look={kind === "portable" ? "plain" : "main"}>
+                    <DownloadLink
+                      product="zavz"
+                      kind={kind}
+                      look={kind === "portable" ? "plain" : "main"}
+                    >
                       {text[kind].button}
                     </DownloadLink>
                     <Link className="link" href={news}>
@@ -145,7 +149,9 @@ export function Zavz() {
                   <h3 className="title--small">{text.beta.title}</h3>
                   <p className={styles.about}>{text.beta.text}</p>
                   <div className="actions">
-                    <DownloadLink product="zavz">{text.beta.button}</DownloadLink>
+                    <DownloadLink product="zavz" kind="beta">
+                      {text.beta.button}
+                    </DownloadLink>
                     <a className="link" href={`${ZAVZ_REPO}/compare/${version}...main`}>
                       {fill(text.beta.changes, { version })}
                     </a>

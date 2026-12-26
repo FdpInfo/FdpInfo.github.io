@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { BASE_PATH, asset } from "@/lib/asset";
 import { MODULES, themeByName } from "@/lib/client-data";
 import { localePath, pathLocale } from "@/lib/i18n/config";
+import type { FileKind } from "@/lib/direct";
 import type { ProductKey } from "@/lib/products";
 import { CYCLE, DEFAULT_THEME, THEME_KEY, themeVars } from "@/lib/theme";
 import {
@@ -25,7 +26,7 @@ export type Note = {
 
 export type Dialog = "gui" | "search" | "menu" | "snake" | "leave" | null;
 
-export type Leaving = { id: number; product: ProductKey; corner: boolean };
+export type Leaving = { id: number; product: ProductKey; corner: boolean; kind?: FileKind };
 
 type State = {
   on: ReadonlySet<string>;
@@ -34,6 +35,7 @@ type State = {
   dialog: Dialog;
   leaving: Leaving | null;
   stayed: boolean;
+  here: boolean;
   notes: readonly Note[];
   ready: boolean;
 };
@@ -45,6 +47,7 @@ const SERVER: State = {
   dialog: null,
   leaving: null,
   stayed: false,
+  here: false,
   notes: [],
   ready: false,
 };
@@ -205,34 +208,39 @@ export function switchAuto() {
 }
 
 export function openDialog(dialog: Exclude<Dialog, "leave" | null>) {
-  if (state.dialog === "leave") stayHere();
+  if (state.dialog === "leave") stopLeaving();
   commit({ dialog });
 }
 
 export function closeDialog(name = state.dialog) {
   if (state.dialog !== name) return;
-  if (name === "leave") stayHere();
+  if (name === "leave") stopLeaving();
   else commit({ dialog: null });
 }
 
-export function leave(product: ProductKey, corner = false) {
+export function leave(product: ProductKey, corner = false, kind?: FileKind) {
   if (corner && (state.stayed || state.dialog === "leave")) return;
   commit({
-    leaving: { id: ++leaveId, product, corner },
+    leaving: { id: ++leaveId, product, corner, kind },
     dialog: corner ? state.dialog : "leave",
   });
 }
 
-function endLeave(stayed: boolean) {
+export function stayHere() {
+  commit({ stayed: true, here: true });
+}
+
+export function filesHere(): boolean {
+  return state.here && state.leaving !== null;
+}
+
+export function stopLeaving(stayed = true) {
   commit({ leaving: null, stayed, dialog: state.dialog === "leave" ? null : state.dialog });
 }
 
-export function stayHere() {
-  endLeave(true);
-}
-
 export function turnPage() {
-  endLeave(false);
+  stopLeaving(false);
+  commit({ here: false });
 }
 
 function panics(name: string, mode: string): boolean {

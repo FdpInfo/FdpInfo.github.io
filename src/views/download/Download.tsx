@@ -67,7 +67,9 @@ export function Download({ downloads, modules, themes, newest }: Props) {
           <div className={styles.builds}>
             <Panel id="forge" title={text.forge.title} icon="/media/forge.webp">
               <p className={styles.text}>{text.forge.text}</p>
-              <DownloadLink product="fdp">{text.forge.button}</DownloadLink>
+              <DownloadLink product="fdp" kind="forge">
+                {text.forge.button}
+              </DownloadLink>
               <p className={styles.how}>
                 <a href="#install-forge">{text.steps}</a>
                 {news(forge)}
@@ -86,7 +88,9 @@ export function Download({ downloads, modules, themes, newest }: Props) {
                   {text.inject.soon}
                 </button>
               ) : (
-                <DownloadLink product="fdp">{text.inject.button}</DownloadLink>
+                <DownloadLink product="fdp" kind="inject">
+                  {text.inject.button}
+                </DownloadLink>
               )}
               <p className={styles.how}>
                 <Link href={href("/zavz/#download")}>{text.inject.zavz}</Link>

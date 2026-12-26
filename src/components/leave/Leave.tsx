@@ -1,14 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { stayHere, useGui } from "@/gui/store";
-import { asset } from "@/lib/asset";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { stayHere, stopLeaving, useGui, type Leaving } from "@/gui/store";
+import { directFiles } from "@/lib/direct";
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
-import { PRODUCTS, type ProductKey } from "@/lib/products";
+import { PRODUCTS } from "@/lib/products";
 import { Modal } from "../Modal";
+import { Here } from "./Here";
 import styles from "./Leave.module.css";
-import { Portal } from "./Portal";
+import { Window } from "./Window";
 
 const SECONDS = 4;
 const STEP_MS = 50;
@@ -33,75 +34,69 @@ function useCountdown(held: boolean, onEnd: () => void): number {
   return left;
 }
 
-function Trip({ product, corner }: { product: ProductKey; corner: boolean }) {
+function Trip({ product, corner }: Leaving) {
   const { leave: text } = useT("common");
-  const { name, icon, official } = PRODUCTS[product];
+  const { name, official } = PRODUCTS[product];
   const held = useGui((state) => corner && state.dialog !== null);
   const left = useCountdown(
     held,
     useCallback(() => window.location.assign(official), [official])
   );
-  const part = 1 - left / SECONDS;
+
+  useEffect(() => void directFiles(product), [product]);
 
   return (
-    <div
-      className={styles.trip}
-      style={{ "--part": part, "--pull": Math.max(0, 1 - left) } as CSSProperties}
-      data-leave=""
+    <Window
+      product={product}
+      corner={corner}
+      part={1 - left / SECONDS}
+      pull={Math.max(0, 1 - left)}
     >
-      {corner ? null : (
-        <div className={styles.sky} aria-hidden="true">
-          <Portal />
-        </div>
-      )}
-      <div className={corner ? styles.corner : styles.window}>
-        <div className={styles.portal} aria-hidden="true">
-          <Portal framed />
-          <img src={asset(icon)} width={64} height={64} alt="" />
-        </div>
-        <div className={styles.text}>
-          <p className={styles.site} translate="no">
-            lucas-lima.xyz
-          </p>
-          <p>{fill(text.text, { name })}</p>
-          <p className="sr">{fill(text.time, { seconds: SECONDS })}</p>
-        </div>
-        <div className={styles.charge} aria-hidden="true">
-          <b>{Math.ceil(left)}</b>
-          <i />
-        </div>
-        <div className={styles.choice}>
-          <a className="btn" href={official} data-focus="">
-            {text.go}
-          </a>
-          <button type="button" className="btn btn--plain" onClick={stayHere}>
-            {text.stay}
-          </button>
-        </div>
+      <div className={styles.text}>
+        <p className={styles.site} translate="no">
+          lucas-lima.xyz
+        </p>
+        <p>{fill(text.text, { name })}</p>
+        <p className="sr">{fill(text.time, { seconds: SECONDS })}</p>
       </div>
-    </div>
+      <div className={styles.charge} aria-hidden="true">
+        <b>{Math.ceil(left)}</b>
+        <i />
+      </div>
+      <div className={styles.choice}>
+        <a className="btn" href={official} data-focus="">
+          {text.go}
+        </a>
+        <button type="button" className="btn btn--plain" onClick={stayHere}>
+          {text.stay}
+        </button>
+      </div>
+    </Window>
   );
 }
 
 export function Leave() {
   const { leave: text } = useT("common");
   const leaving = useGui((state) => state.leaving);
+  const here = useGui((state) => state.here);
+  const label = here ? text.here : text.label;
 
   useEffect(() => {
-    const back = (event: PageTransitionEvent) => event.persisted && stayHere();
+    const back = (event: PageTransitionEvent) => event.persisted && stopLeaving();
     window.addEventListener("pageshow", back);
     return () => window.removeEventListener("pageshow", back);
   }, []);
 
-  const trip = leaving ? <Trip key={leaving.id} {...leaving} /> : null;
+  const View = here ? Here : Trip;
+  const view = leaving ? <View key={leaving.id} {...leaving} /> : null;
   return (
     <>
-      <Modal name="leave" label={text.label} className={styles.screen}>
-        {leaving?.corner ? null : trip}
+      <Modal name="leave" label={label} className={styles.screen}>
+        {leaving?.corner ? null : view}
       </Modal>
       {leaving?.corner ? (
-        <aside className={styles.dock} role="status" aria-label={text.label}>
-          {trip}
+        <aside className={styles.dock} role="status" aria-label={label}>
+          {view}
         </aside>
       ) : null}
     </>

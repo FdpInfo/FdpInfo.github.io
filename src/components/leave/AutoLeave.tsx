@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { leave, stayHere, turnPage } from "@/gui/store";
+import { filesHere, leave, stopLeaving, turnPage } from "@/gui/store";
 import type { ProductKey } from "@/lib/products";
 
 const SIGNS = ["pointerdown", "pointermove", "wheel", "touchstart"] as const;
@@ -29,7 +29,7 @@ export function AutoLeave({ product, on }: { product: ProductKey; on: (hash: str
     };
     const stop = () => {
       rest();
-      stayHere();
+      stopLeaving();
     };
 
     const click = (event: MouseEvent) => {
@@ -43,7 +43,8 @@ export function AutoLeave({ product, on }: { product: ProductKey; on: (hash: str
       else stop();
     };
     const key = ({ key: name }: KeyboardEvent) => {
-      if ((name === "Tab" || name === "Escape") && !document.querySelector("dialog[open]")) stop();
+      if (document.querySelector("dialog[open]")) return;
+      if (name === "Escape" || (name === "Tab" && !filesHere())) stop();
     };
 
     turnPage();
