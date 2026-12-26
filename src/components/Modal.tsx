@@ -16,6 +16,7 @@ export function Modal({
 }) {
   const open = useGui((state) => state.dialog === name);
   const ref = useRef<HTMLDialogElement>(null);
+  const outside = useRef(false);
 
   useEffect(() => {
     const node = ref.current;
@@ -35,8 +36,11 @@ export function Modal({
       className={className}
       aria-label={label}
       onClose={() => closeDialog(name)}
+      onPointerDown={(event) => {
+        outside.current = event.target === event.currentTarget;
+      }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) closeDialog(name);
+        if (outside.current && event.target === event.currentTarget) closeDialog(name);
       }}
     >
       {open ? children : null}

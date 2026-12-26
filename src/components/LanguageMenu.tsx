@@ -8,7 +8,7 @@ import { CheckIcon, GlobeIcon } from "./icons";
 import styles from "./LanguageMenu.module.css";
 
 export function LanguageLinks({ onPick }: { onPick?: () => void }) {
-  const { locale, setLocale, path } = useLocale();
+  const { locale, setLocale, keepLocale, path } = useLocale();
   return LOCALES.map(({ code, label, lang }) => (
     <li key={code}>
       <a
@@ -16,7 +16,9 @@ export function LanguageLinks({ onPick }: { onPick?: () => void }) {
         lang={lang}
         hrefLang={lang}
         aria-current={code === locale ? "true" : undefined}
+        onAuxClick={() => keepLocale(code)}
         onClick={(event) => {
+          keepLocale(code);
           if (event.metaKey || event.ctrlKey || event.shiftKey) return;
           event.preventDefault();
           onPick?.();

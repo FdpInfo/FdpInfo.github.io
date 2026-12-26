@@ -3,6 +3,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { CloseIcon, SearchIcon } from "@/components/icons";
 import { Modal } from "@/components/Modal";
+import { Split } from "@/components/Split";
 import { CATEGORIES, MODULES, modulesIn } from "@/lib/client-data";
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
@@ -72,14 +73,16 @@ function FullGui() {
             </>
           ) : (
             <>
-              <span className="if-mouse">{gui.idle}</span>
+              <span className="if-mouse">
+                {gui.idle} {gui.keys}
+              </span>
               <span className="if-touch">{gui.idleTouch}</span>
             </>
           )}
         </p>
         <div className={styles.wear}>
           <span>
-            {gui.themes}: <strong>{theme}</strong>
+            <Split text={gui.theme} slot={<strong>{theme}</strong>} />
           </span>
           <ThemeStrip />
         </div>

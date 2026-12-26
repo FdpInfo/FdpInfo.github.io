@@ -15,7 +15,7 @@
   width: calc(var(--w) + 20px);
   padding-left: 9px;
   white-space: nowrap;
-  color: color-mix(in oklab, var(--ink-on-dark), var(--c2) calc(var(--i) * 14%));
+  color: color-mix(in oklab, var(--ink-on-dark), var(--ink-2-on-dark) calc(var(--i) * 14%));
   text-shadow: 1px 1px 0 rgb(0 0 0 / 0.55);
   background: rgb(0 0 0 / 0.5);
   border-left: 2px solid var(--c1);

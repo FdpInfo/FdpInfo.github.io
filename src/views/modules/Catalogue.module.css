@@ -83,7 +83,7 @@
   scroll-margin-top: 160px;
 }
 
-.group li:target {
+.group li:is(:target, :focus) {
   border-top-color: var(--c1);
   box-shadow: inset 0 3px 0 var(--c1);
 }
@@ -102,7 +102,7 @@
   color: var(--ink);
 }
 
-.group li:target h3 a {
+.group li:is(:target, :focus) h3 a {
   color: var(--ink);
 }
 
@@ -196,5 +196,20 @@
   .bar nav {
     margin-inline: calc(var(--edge) * -1);
     padding-inline: calc(var(--edge) - 11px);
+  }
+}
+
+.bar :focus-visible {
+  scroll-margin-block: 0;
+}
+
+@media (max-height: 560px) {
+  .bar {
+    position: static;
+  }
+
+  .group,
+  .group li {
+    scroll-margin-top: 84px;
   }
 }

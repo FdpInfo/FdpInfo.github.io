@@ -33,6 +33,7 @@ function Names({ category, onPoint }: { category: Category; onPoint: (name: stri
         <Link
           href={href(`/modules/#${moduleId(name)}`)}
           prefetch={false}
+          tabIndex={-1}
           onPointerEnter={() => onPoint(name)}
           onFocus={() => onPoint(name)}
         >

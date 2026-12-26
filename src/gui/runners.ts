@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { calm, isOn, notify, setOn } from "./store";
 
 type Stop = () => void;
@@ -212,6 +213,7 @@ function scaffold(): Stop {
 function fakePlayer(): Stop {
   const node = document.createElement("i");
   node.className = "fx-player";
+  node.style.backgroundImage = `url(${asset("/media/face.png")})`;
   node.textContent = "FDPUser";
   layer().append(node);
   const path: (Point & { at: number })[] = [
@@ -238,11 +240,23 @@ function autoWalk(): Stop {
   let frame = 0;
   let last = performance.now();
   let position = window.scrollY;
-  const leave = () => setOn("AutoWalk", false);
+  const waiting = () => document.querySelector("dialog[open]") !== null;
+  const leave = () => {
+    if (!waiting()) setOn("AutoWalk", false);
+  };
+  const click = (event: MouseEvent) => {
+    if ((event.target as Element).closest("a[href]")) setOn("AutoWalk", false);
+  };
   const key = (event: KeyboardEvent) => {
     if (/^(Arrow|Page|Home|End| |Escape)/.test(event.key)) leave();
   };
   const walk = (now: number) => {
+    if (waiting()) {
+      last = now;
+      frame = requestAnimationFrame(walk);
+      return;
+    }
+    if (Math.abs(window.scrollY - position) > 2) position = window.scrollY;
     position += Math.min(now - last, 60) * (isOn("Speed") ? 0.32 : 0.14);
     last = now;
     window.scrollTo({ top: position, behavior: "instant" });
@@ -254,8 +268,10 @@ function autoWalk(): Stop {
   window.addEventListener("wheel", leave, { passive: true });
   window.addEventListener("touchmove", leave, { passive: true });
   window.addEventListener("keydown", key);
+  document.addEventListener("click", click, true);
   return () => {
     cancelAnimationFrame(frame);
+    document.removeEventListener("click", click, true);
     window.removeEventListener("wheel", leave);
     window.removeEventListener("touchmove", leave);
     window.removeEventListener("keydown", key);

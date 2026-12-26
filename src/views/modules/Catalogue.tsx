@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { DownloadIcon } from "@/components/icons";
 import { Scene } from "@/components/Scene";
 import { SearchField } from "@/components/SearchField";
 import { CategoryIcon } from "@/gui/icons";
 import { LIVE_NAMES, displayName, isActionName, moduleId } from "@/gui/live";
-import { toggle, useOn } from "@/gui/store";
+import { toggle, useGui, useOn } from "@/gui/store";
 import { CATEGORIES, MODULES, modulesIn } from "@/lib/client-data";
 import { useHref, useT } from "@/lib/i18n/client";
 import type { Descriptions } from "@/lib/i18n/descriptions";
@@ -22,15 +22,12 @@ function Switch({ name }: { name: string }) {
   const { here } = useT("common");
   const on = useOn(name);
   const action = isActionName(name);
-  const label = fill(action ? text.use : on ? text.turnOff : text.turnOn, {
-    name: displayName(name),
-  });
   return (
     <span className={styles.live}>
       <button
         type="button"
         className={styles.switch}
-        aria-label={label}
+        aria-label={action ? fill(text.use, { name: displayName(name) }) : displayName(name)}
         aria-pressed={action ? undefined : on}
         onClick={() => toggle(name)}
       >
@@ -48,6 +45,11 @@ export function Catalogue({ about: first, commit }: { about: Descriptions; commi
   const about = useDescriptions(first);
   const [search, setSearch] = useState("");
   const query = normalize(useDeferredValue(search));
+  const searching = useGui((state) => state.dialog === "search");
+
+  useEffect(() => {
+    if (searching) setSearch("");
+  }, [searching]);
 
   const groups = useMemo(
     () =>
@@ -99,7 +101,7 @@ export function Catalogue({ about: first, commit }: { about: Descriptions; commi
               </h2>
               <ul role="list">
                 {modules.map(({ name }) => (
-                  <li key={name} id={moduleId(name)}>
+                  <li key={name} id={moduleId(name)} tabIndex={-1}>
                     <h3 translate="no">
                       <a href={`#${moduleId(name)}`}>{displayName(name)}</a>
                     </h3>

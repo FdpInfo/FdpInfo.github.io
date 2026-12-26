@@ -36,7 +36,7 @@ export function Showcase() {
           aria-label={text.label}
         />
         {started ? null : (
-          <button type="button" className={styles.cover} onClick={start} aria-label={text.play}>
+          <button type="button" className={styles.cover} onClick={start} aria-label={`${text.play}: ${text.title}. ${text.lead}`}>
             <span className={styles.play}>
               <PlayIcon size={64} />
             </span>

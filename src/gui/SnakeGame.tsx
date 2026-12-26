@@ -93,7 +93,7 @@ export function SnakeGame({ autoFocus }: { autoFocus?: boolean }) {
     const current = game.current;
     if (!current || current.next.length > 2) return;
     const last = current.next.at(-1) ?? current.way;
-    if (last[0] + way[0] || last[1] + way[1]) current.next.push(way);
+    if (last[0] * way[0] + last[1] * way[1] === 0) current.next.push(way);
   }, []);
 
   useEffect(() => {

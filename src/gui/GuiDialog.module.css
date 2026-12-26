@@ -1,4 +1,6 @@
 .dialog {
+  --text: #f4f1f3;
+
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -110,7 +112,7 @@
   overflow: hidden;
   line-height: 1.5;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
 }
 
 .about em {
@@ -121,7 +123,7 @@
 .wear {
   display: grid;
   gap: 8px;
-  max-width: 820px;
+  max-width: 560px;
 }
 
 .themes {
@@ -143,6 +145,18 @@
 .themes button[aria-checked="true"] {
   outline: 2px solid #fff;
   outline-offset: 1px;
+}
+
+.themes button:focus-visible {
+  outline-width: 3px;
+  outline-offset: 4px;
+}
+
+@media (max-height: 560px) {
+  .dialog[open] {
+    grid-template-rows: auto minmax(260px, 1fr) auto;
+    overflow-y: auto;
+  }
 }
 
 @media (max-width: 1500px) {

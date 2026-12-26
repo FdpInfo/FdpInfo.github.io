@@ -1,4 +1,6 @@
 .showcase {
+  --text: #f4f1f3;
+
   position: relative;
   color: #fff;
   background: #100d10;

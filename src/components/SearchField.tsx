@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { CloseIcon, SearchIcon } from "./icons";
 import styles from "./SearchField.module.css";
 
@@ -12,11 +13,13 @@ export function SearchField({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const input = useRef<HTMLInputElement>(null);
   return (
     <label className={styles.search}>
       <SearchIcon size={22} />
       <span className="sr">{label}</span>
       <input
+        ref={input}
         type="text"
         inputMode="search"
         placeholder={label}
@@ -26,7 +29,14 @@ export function SearchField({
         onChange={(event) => onChange(event.target.value)}
       />
       {value ? (
-        <button type="button" aria-label={clear} onClick={() => onChange("")}>
+        <button
+          type="button"
+          aria-label={clear}
+          onClick={() => {
+            onChange("");
+            input.current?.focus();
+          }}
+        >
           <CloseIcon size={20} />
         </button>
       ) : null}

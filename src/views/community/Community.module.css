@@ -51,6 +51,8 @@
 }
 
 .github {
+  --text: #f4f1f3;
+
   color: #f4f1f3;
   background: linear-gradient(#262628, #171718);
   box-shadow:

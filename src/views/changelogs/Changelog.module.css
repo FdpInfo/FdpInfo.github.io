@@ -266,3 +266,33 @@
     padding-block: 12px;
   }
 }
+
+.bar :focus-visible,
+.rail :focus-visible {
+  scroll-margin-block: 0;
+}
+
+@media (min-width: 861px) {
+  .rail {
+    max-height: calc(100vh - 190px);
+    margin-inline: -6px;
+    padding-inline: 6px;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 1020px) {
+  .versions :focus-visible {
+    scroll-margin-top: 250px;
+  }
+}
+
+@media (max-height: 560px) {
+  .bar {
+    position: static;
+  }
+
+  .versions :is(details, section) {
+    scroll-margin-top: 84px;
+  }
+}

@@ -3,13 +3,13 @@
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { displayName, moduleId } from "@/gui/live";
-import { closeDialog, setTheme } from "@/gui/store";
+import { closeDialog, setOn, setTheme } from "@/gui/store";
 import { MODULES, THEMES } from "@/lib/client-data";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import { loadDescriptions, type Descriptions } from "@/lib/i18n/descriptions";
 import { fill } from "@/lib/i18n/format";
 import { LINKS, PAGES, SECTIONS, normalize, score, type Target } from "@/lib/search";
-import { SearchIcon } from "./icons";
+import { CloseIcon, SearchIcon } from "./icons";
 import { Modal } from "./Modal";
 import styles from "./Palette.module.css";
 
@@ -26,7 +26,7 @@ const LIMIT = 7;
 
 function Search() {
   const common = useT("common");
-  const { palette, targets, categories } = common;
+  const { nav, palette, targets, categories } = common;
   const { locale } = useLocale();
   const router = useRouter();
   const href = useHref();
@@ -48,6 +48,7 @@ function Search() {
   const groups = useMemo(() => {
     const go = (url: string) => () => {
       closeDialog();
+      setOn("AutoWalk", false, true);
       if (url.startsWith("http")) window.location.assign(url);
       else router.push(href(url));
     };
@@ -63,12 +64,13 @@ function Search() {
         score: query ? score(query, targets[key], words) : 1,
         run: go(url),
       }));
+    const enough = query.length > 2 || /\p{Script=Han}/u.test(query);
     const modules: Item[] = query
       ? MODULES.map(({ name, category }) => ({
           id: name,
           label: displayName(name),
           hint: categories[category],
-          score: score(query, name, query.length > 2 ? about[name] : ""),
+          score: score(query, name, enough ? about[name] : ""),
           run: go(`/modules/#${moduleId(name)}`),
         }))
       : [];
@@ -136,6 +138,9 @@ function Search() {
           onKeyDown={keys}
         />
       </label>
+      <button type="button" className={styles.close} aria-label={nav.close} onClick={() => closeDialog()}>
+        <CloseIcon size={24} />
+      </button>
       <div ref={list} id={`${id}-list`} role="listbox" aria-label={palette.results} className={styles.list}>
         {groups.map(({ label, items: rows }) => (
           <div key={label} role="group" aria-label={label}>

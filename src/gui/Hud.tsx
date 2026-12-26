@@ -65,7 +65,7 @@ export function ArrayList({ className }: { className?: string }) {
 
   if (!shown) return null;
   return (
-    <ul className={`${styles.list} ${className ?? ""}`} aria-label={label} role="list">
+    <ul className={`${styles.list} ${className ?? ""}`} aria-label={label} role="list" data-hud="">
       {rows.map(({ name, text, width }, index) => {
         const next = rows[index + 1];
         return (

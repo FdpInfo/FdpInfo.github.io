@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { BASE_PATH } from "@/lib/asset";
+import { knownPath } from "@/lib/paths";
 import type { Messages } from "@/messages";
 import {
   DEFAULT_LOCALE,
@@ -36,22 +37,33 @@ type Root = {
 const RootContext = createContext<Root | null>(null);
 const MessagesContext = createContext<Partial<Messages>>({});
 
-function savedLocale(): Locale | null {
+function storedLocale(): string | null {
   try {
-    return (
-      parseLocale(new URLSearchParams(window.location.search).get("lang")) ??
-      parseLocale(window.localStorage.getItem(LOCALE_KEY)) ??
-      parseLocale(window.navigator.language)
-    );
+    return window.localStorage.getItem(LOCALE_KEY);
   } catch {
     return null;
   }
 }
 
-function saveLocale(locale: Locale) {
+function savedLocale(): Locale | null {
+  return (
+    parseLocale(new URLSearchParams(window.location.search).get("lang")) ??
+    parseLocale(storedLocale()) ??
+    parseLocale(window.navigator.language)
+  );
+}
+
+function keepLocale(locale: Locale) {
   try {
     window.localStorage.setItem(LOCALE_KEY, locale);
   } catch {}
+}
+
+function dropLanguageParameter() {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has("lang")) return;
+  url.searchParams.delete("lang");
+  window.history.replaceState(window.history.state, "", url);
 }
 
 export function I18nProvider({
@@ -93,11 +105,13 @@ export function I18nProvider({
 
   const setLocale = useCallback(
     (next: Locale) => {
-      saveLocale(next);
+      keepLocale(next);
       const path = window.location.pathname.slice(BASE_PATH.length) || "/";
-      const target = localePath(barePath(path), next);
-      if (target === path) void swap(next);
-      else window.location.assign(BASE_PATH + target + window.location.hash);
+      const target = localePath(knownPath(barePath(path)), next);
+      if (target === path) {
+        dropLanguageParameter();
+        void swap(next);
+      } else window.location.assign(BASE_PATH + target + window.location.hash);
     },
     [swap]
   );
@@ -150,8 +164,8 @@ export function useT<Name extends keyof Messages>(name: Name): Messages[Name] {
 
 export function useLocale() {
   const { locale, setLocale } = useRoot();
-  const path = usePathname() ?? "/";
-  return { locale, setLocale, path: barePath(path) };
+  const path = knownPath(barePath(usePathname() ?? "/"));
+  return { locale, setLocale, keepLocale, path };
 }
 
 export function useHref() {

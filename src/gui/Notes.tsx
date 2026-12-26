@@ -51,7 +51,7 @@ export function Notes() {
       <div className="sr" role="status">
         {last ? text(last)[1] : ""}
       </div>
-      <div className={styles.notes} aria-hidden="true">
+      <div className={styles.notes} aria-hidden="true" data-hud="">
         {notes.map((note) => {
           const [title, body] = text(note);
           return (

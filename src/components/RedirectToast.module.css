@@ -1,4 +1,6 @@
 .toast {
+  --text: #f4f1f3;
+
   position: fixed;
   right: 14px;
   bottom: 14px;
@@ -26,7 +28,7 @@
 }
 
 .toast[data-state="counting"]::after {
-  animation: drain 3s linear both;
+  animation: drain var(--time) linear both;
 }
 
 .toast[data-state="stopped"]::after {

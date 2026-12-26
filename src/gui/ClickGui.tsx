@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  useId,
   useRef,
   useState,
   type KeyboardEvent,
@@ -53,21 +54,21 @@ export function Explanation({
   return (
     <>
       {about[name]}{" "}
-      <em>{here ? `${gui.here} ${here}` : gui.onlyGame}</em>
+      <em>{here ? fill(gui.here, { text: here }) : gui.onlyGame}</em>
     </>
   );
 }
 
 function Row({
   name,
-  open,
   first,
+  open,
   onOpen,
   ...props
 }: Omit<Props, "panels" | "scroll" | "className"> & {
   name: string;
-  open: boolean;
   first: boolean;
+  open: boolean;
   onOpen: () => void;
 }) {
   const on = useGui((state) => state.on.has(name));
@@ -117,12 +118,10 @@ function Row({
 
 function Panel({
   data,
-  first,
   children,
   scroll,
 }: {
   data: PanelData;
-  first: boolean;
   children: ReactNode;
   scroll?: boolean;
 }) {
@@ -170,7 +169,6 @@ function Panel({
         type="button"
         className={styles.head}
         aria-expanded={!folded}
-        tabIndex={first ? 0 : -1}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
@@ -194,7 +192,7 @@ function Panel({
               <Link
                 className={styles.more}
                 href={href(`/modules/#${data.category}`)}
-                aria-label={fill(common.gui.moreAria, { category: name })}
+                aria-label={`${fill(common.gui.more, { count: data.more })}. ${fill(common.gui.moreAria, { category: name })}`}
                 tabIndex={-1}
               >
                 {fill(common.gui.more, { count: data.more })}
@@ -210,6 +208,7 @@ function Panel({
 export function ClickGui({ panels, about, total, onPoint, scroll, className }: Props) {
   const [open, setOpen] = useState<string | null>(null);
   const gui = useT("common").gui;
+  const help = useId();
 
   const keys = (event: KeyboardEvent<HTMLDivElement>) => {
     const steps: Record<string, [number, number]> = {
@@ -250,16 +249,20 @@ export function ClickGui({ panels, about, total, onPoint, scroll, className }: P
       className={`${styles.gui} ${className ?? ""}`}
       role="group"
       aria-label={gui.title}
+      aria-describedby={help}
       onKeyDown={keys}
       onPointerLeave={() => onPoint?.(null)}
     >
-      {panels.map((data, index) => (
-        <Panel key={data.category} data={data} first={index === 0} scroll={scroll}>
-          {data.names.map((name) => (
+      <p id={help} hidden>
+        {gui.keys}
+      </p>
+      {panels.map((data) => (
+        <Panel key={data.category} data={data} scroll={scroll}>
+          {data.names.map((name, index) => (
             <Row
               key={name}
               name={name}
-              first={false}
+              first={index === 0}
               open={open === name}
               onOpen={() => setOpen(open === name ? null : name)}
               about={about}

@@ -94,6 +94,10 @@
 }
 
 @media (max-width: 860px) {
+  .wall :focus-visible {
+    scroll-margin-bottom: 150px;
+  }
+
   .wall p {
     display: flex;
     flex-wrap: nowrap;
