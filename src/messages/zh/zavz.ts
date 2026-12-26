@@ -16,7 +16,7 @@ const zavz: Messages["zavz"] = {
     {
       title: "自动找到游戏",
       text:
-        "自动检测会查找 Lunar Client、Badlion Client、CheatBreaker、CMCLIENT、Forge 和官方 Minecraft 1.8.9。已经打开的会显示在列表中，由你选择。",
+        "自动检测会查找 Lunar Client、Badlion Client、CheatBreaker、CMCLIENT、Forge 和官方 Minecraft 1.8.9。已经打开的会显示在列表中。FDP Client Inject 只能加载到 Lunar Client，Julia 可以加载到 Lunar Client 或 Forge。",
     },
     {
       title: "也可以等游戏启动",
@@ -24,7 +24,7 @@ const zavz: Messages["zavz"] = {
     },
     {
       title: "设置一次就好",
-      text: "选择进程和 Julia 的注入方式，直播时隐藏昵称，还可以让程序完成后自动关闭。",
+      text: "直播时隐藏昵称，还可以让程序完成后自动关闭。这两项设置 ZAVZ 都会记住。",
     },
   ],
   downloads: "选择下载方式",
@@ -49,7 +49,6 @@ const zavz: Messages["zavz"] = {
   },
   install: {
     title: "使用方法",
-    fdp: "搭配 FDP Client",
     fdpSteps: [
       "下载 FDP Client 的 Inject 版。",
       "打开 Lunar Client 1.8.9，等待主菜单出现。",
@@ -57,7 +56,6 @@ const zavz: Messages["zavz"] = {
       "依次点击 Inject 和 Inject into running Lunar，选择游戏后点击 Inject。",
       "按右 Ctrl 键打开菜单。",
     ],
-    julia: "搭配 Julia",
     juliaSteps: [
       "下载 Julia 的 .jar。",
       "打开 Lunar Client 1.8.9。",
@@ -125,7 +123,6 @@ const zavz: Messages["zavz"] = {
     source: "源代码",
     official: "官方页面",
   },
-  legal: "ZAVZ 不是 Minecraft 官方产品，与 Mojang、Microsoft 以及它所检测的各个客户端均无关联。",
 };
 
 export default zavz;

@@ -2,7 +2,7 @@
 
 import localFont from "next/font/local";
 import Link from "next/link";
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 import { closeDialog, openDialog, useGui, useOn } from "@/gui/store";
 import { asset } from "@/lib/asset";
 import { useHref, useT } from "@/lib/i18n/client";
@@ -26,22 +26,11 @@ export function Demo() {
   const pace = useOn("Speed") ? 0.45 : 1;
   const menuOpen = useGui((state) => state.dialog === "gui");
   const [flow, act] = useReducer(reduce, "fdp" as Project, start);
-  const [near, setNear] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   const { guide, step, jars, tick, saved } = flow;
   const checking = TABS.find((key) => jars[key] === "checking");
   const app = PROJECTS[saved ?? guide];
-
-  useEffect(() => {
-    const node = frame.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), {
-      threshold: 0.6,
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (!checking) return;
@@ -122,7 +111,7 @@ export function Demo() {
               {TABS.map((key) => (
                 <button key={key} type="button" aria-pressed={guide === key} onClick={() => restart(key)}>
                   <img src={asset(PRODUCTS[key].icon)} width={34} height={34} alt="" />
-                  {install[key]}
+                  {PRODUCTS[key].name}
                 </button>
               ))}
             </div>
@@ -148,6 +137,9 @@ export function Demo() {
           <div className={styles.stage}>
             <div className={styles.top}>
               <p role="status">{caption}</p>
+              <button type="button" disabled={!clicks && step === "home"} onClick={() => restart(guide)}>
+                {demo.restart}
+              </button>
               <span
                 className={styles.count}
                 role="img"
@@ -157,9 +149,6 @@ export function Demo() {
                   <i key={index} data-done={index < clicks ? "" : undefined} />
                 ))}
               </span>
-              <button type="button" disabled={!clicks && step === "home"} onClick={() => restart(guide)}>
-                {demo.restart}
-              </button>
             </div>
             <div
               ref={frame}
@@ -168,7 +157,6 @@ export function Demo() {
               aria-label={demo.label}
               tabIndex={-1}
               data-step={step}
-              data-near={near || undefined}
               translate="no"
               onClickCapture={() => {
                 moved.current = true;

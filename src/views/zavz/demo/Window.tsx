@@ -121,7 +121,7 @@ function Card({ project, flow, act }: Props & { project: Project }) {
         <button
           type="button"
           aria-label={`Choose the ${label} JAR`}
-          title="Choose file"
+          data-tip="Choose file"
           data-next={next(flow.guide === project && jar !== "checking" && flow.jars[flow.picked] !== "ready")}
           onClick={() => act({ type: "browse", project })}
         >

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
+import { BuildPanel, Builds } from "@/components/Builds";
 import { FileCheck } from "@/components/FileCheck";
 import { AutoLeave, atDownload } from "@/components/leave/AutoLeave";
 import { DownloadLink } from "@/components/leave/DownloadLink";
@@ -18,6 +19,7 @@ import { fill } from "@/lib/i18n/format";
 import {
   DISCORD,
   ZAVZ_BUG,
+  ZAVZ_ICON,
   ZAVZ_OFFICIAL,
   ZAVZ_RELEASES,
   ZAVZ_REPO,
@@ -66,14 +68,12 @@ export function Zavz() {
               <StarLink product="zavz" />
             </div>
             <p className={styles.works}>
-              {text.works} · <Link href={news}>{version}</Link>
+              <span>{text.works}</span>
+              <Link href={news}>{version}</Link>
               {noBeta ? null : (
-                <>
-                  {" · "}
-                  <DownloadLink product="zavz" kind="beta" look="text">
-                    {text.beta.button}
-                  </DownloadLink>
-                </>
+                <DownloadLink product="zavz" kind="beta" look="text">
+                  {text.beta.button}
+                </DownloadLink>
               )}
             </p>
           </div>
@@ -90,7 +90,7 @@ export function Zavz() {
 
       <Demo />
 
-      <section id="features" className="section">
+      <section id="features" className="section section--joined">
         <div className="wrap">
           <h2 className="title">{text.featuresTitle}</h2>
           <ul className={styles.features} role="list">
@@ -116,55 +116,55 @@ export function Zavz() {
       <section id="download" className="section raised">
         <div className="wrap">
           <h2 className="title">{text.downloads}</h2>
-          <div className={styles.builds}>
-            {(["installer", "portable"] as const).map((kind) => {
-              const build = { installer, portable }[kind];
-              return (
-                <article key={kind}>
-                  <h3 className="title--small">{text[kind].title}</h3>
-                  <p>{text[kind].text}</p>
-                  <div className="actions">
-                    <DownloadLink
-                      product="zavz"
-                      kind={kind}
-                      look={kind === "portable" ? "plain" : "main"}
-                    >
+          <div className={styles.files}>
+            <Builds>
+              {(["installer", "portable"] as const).map((kind) => (
+                <BuildPanel
+                  key={kind}
+                  level="h3"
+                  title={text[kind].title}
+                  icon={ZAVZ_ICON}
+                  text={text[kind].text}
+                  action={
+                    <DownloadLink product="zavz" kind={kind} look={kind === "portable" ? "plain" : "main"}>
                       {text[kind].button}
                     </DownloadLink>
-                    <Link className="link" href={news}>
-                      {fill(common.news, { version })}
-                    </Link>
-                  </div>
+                  }
+                  links={<Link href={news}>{fill(common.news, { version })}</Link>}
+                >
                   <BuildInfo
-                    state={{ status: "ready", build }}
+                    state={{ status: "ready", build: { installer, portable }[kind] }}
                     copy={text[kind].copy}
                     releases={ZAVZ_RELEASES}
                   />
-                </article>
-              );
-            })}
-            {noBeta ? null : (
-              <article className={styles.beta}>
-                <div>
-                  <h3 className="title--small">{text.beta.title}</h3>
-                  <p className={styles.about}>{text.beta.text}</p>
-                  <div className="actions">
-                    <DownloadLink product="zavz" kind="beta">
+                </BuildPanel>
+              ))}
+              {noBeta ? null : (
+                <BuildPanel
+                  level="h3"
+                  title={text.beta.title}
+                  icon={ZAVZ_ICON}
+                  text={text.beta.text}
+                  action={
+                    <DownloadLink product="zavz" kind="beta" look="plain">
                       {text.beta.button}
                     </DownloadLink>
-                    <a className="link" href={`${ZAVZ_REPO}/compare/${version}...main`}>
+                  }
+                  links={
+                    <a href={`${ZAVZ_REPO}/compare/${version}...main`}>
                       {fill(text.beta.changes, { version })}
                     </a>
-                  </div>
-                </div>
-                <BuildInfo
-                  state={beta}
-                  copy={text.beta.copy}
-                  releases={ZAVZ_RELEASES}
-                  official={ZAVZ_OFFICIAL}
-                />
-              </article>
-            )}
+                  }
+                >
+                  <BuildInfo
+                    state={beta}
+                    copy={text.beta.copy}
+                    releases={ZAVZ_RELEASES}
+                    official={ZAVZ_OFFICIAL}
+                  />
+                </BuildPanel>
+              )}
+            </Builds>
           </div>
         </div>
       </section>
@@ -191,7 +191,6 @@ export function Zavz() {
               <a href={ZAVZ_REPO}>{text.help.source}</a>
               <a href={ZAVZ_OFFICIAL}>{text.help.official}</a>
             </p>
-            <p className={styles.legal}>{text.legal}</p>
           </div>
         </div>
       </section>

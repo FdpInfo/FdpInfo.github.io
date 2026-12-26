@@ -15,7 +15,7 @@ const zavz = {
     {
       title: "It finds the game",
       text:
-        "Auto detect looks for Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge and the official Minecraft 1.8.9. The open ones show up in a list for you to choose.",
+        "Auto detect looks for Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge and the official Minecraft 1.8.9. The open ones show up in a list. FDP Client Inject loads into Lunar Client, and Julia into Lunar Client or Forge.",
     },
     {
       title: "Or waits for it",
@@ -25,7 +25,7 @@ const zavz = {
     {
       title: "Set it up once",
       text:
-        "Choose the process and the injection method for Julia, hide your nickname while you stream and let the app close by itself at the end.",
+        "Hide your nickname while you stream and let the app close by itself at the end. ZAVZ keeps both settings for next time.",
     },
   ],
   downloads: "Choose your download",
@@ -50,7 +50,6 @@ const zavz = {
   },
   install: {
     title: "How to use it",
-    fdp: "With FDP Client",
     fdpSteps: [
       "Download the Inject build of FDP Client.",
       "Open Lunar Client 1.8.9 and wait for the main menu.",
@@ -58,7 +57,6 @@ const zavz = {
       "Click Inject, then Inject into running Lunar, select the game and click Inject.",
       "Press Right Ctrl to see the menu.",
     ],
-    julia: "With Julia",
     juliaSteps: [
       "Download the Julia .jar.",
       "Open Lunar Client 1.8.9.",
@@ -128,8 +126,6 @@ const zavz = {
     source: "Source code",
     official: "Official page",
   },
-  legal:
-    "ZAVZ is not an official Minecraft product and is not associated with Mojang, Microsoft or any of the clients it detects.",
 };
 
 export default zavz;

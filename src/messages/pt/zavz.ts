@@ -17,7 +17,7 @@ const zavz: Messages["zavz"] = {
     {
       title: "Ele acha o jogo",
       text:
-        "A detecção automática procura Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge e o Minecraft 1.8.9 oficial. Os que estiverem abertos aparecem em uma lista para você escolher.",
+        "A detecção automática procura Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge e o Minecraft 1.8.9 oficial. Os que estiverem abertos aparecem em uma lista. O FDP Client Inject carrega no Lunar Client, e o Julia no Lunar Client ou no Forge.",
     },
     {
       title: "Ou espera por ele",
@@ -27,7 +27,7 @@ const zavz: Messages["zavz"] = {
     {
       title: "Ajuste uma vez só",
       text:
-        "Escolha o processo e o método de injeção do Julia, esconda o seu nick na live e deixe o app fechar sozinho no final.",
+        "Esconda o seu nick na live e deixe o app fechar sozinho no final. O ZAVZ guarda as duas opções para a próxima vez.",
     },
   ],
   downloads: "Escolha o seu download",
@@ -52,7 +52,6 @@ const zavz: Messages["zavz"] = {
   },
   install: {
     title: "Como usar",
-    fdp: "Com o FDP Client",
     fdpSteps: [
       "Baixe a build Inject do FDP Client.",
       "Abra o Lunar Client 1.8.9 e espere chegar ao menu principal.",
@@ -60,7 +59,6 @@ const zavz: Messages["zavz"] = {
       "Clique em Inject e depois em Inject into running Lunar, selecione o jogo e clique em Inject.",
       "Aperte Ctrl direito para ver o menu.",
     ],
-    julia: "Com o Julia",
     juliaSteps: [
       "Baixe o .jar do Julia.",
       "Abra o Lunar Client 1.8.9.",
@@ -72,7 +70,7 @@ const zavz: Messages["zavz"] = {
     getJulia: "Baixar Julia",
   },
   demo: {
-    lead: "Esta janela funciona como o app de verdade. Clique por ela toda: aqui nada é baixado, instalado nem injetado.",
+    lead: "Esta janela funciona como o app de verdade. Clique à vontade: aqui nada é baixado, instalado nem injetado.",
     label: "Janela do ZAVZ para clicar",
     restart: "Recomeçar",
     progress: "Passo {step} de {total}",
@@ -97,7 +95,7 @@ const zavz: Messages["zavz"] = {
     done: "Pronto. Clique em Close e volte para o jogo.",
   },
   help: {
-    title: "Algo deu errado?",
+    title: "Se algo der errado",
     items: [
       {
         question: "Meu antivírus bloqueia o ZAVZ",
@@ -122,7 +120,7 @@ const zavz: Messages["zavz"] = {
       {
         question: "Posso ser banido?",
         answer:
-          "Depende do que você carrega. A maioria dos servidores públicos proíbe hacked clients como o FDP Client e pode banir a sua conta.",
+          "Depende do que você carrega. A maioria dos servidores de Minecraft proíbe hacked clients como o FDP Client e pode banir a sua conta.",
       },
     ],
     bug: "Reportar um bug",
@@ -130,8 +128,6 @@ const zavz: Messages["zavz"] = {
     source: "Código-fonte",
     official: "Página oficial",
   },
-  legal:
-    "O ZAVZ não é um produto oficial do Minecraft e não tem ligação com a Mojang, a Microsoft ou os clients que ele detecta.",
 };
 
 export default zavz;

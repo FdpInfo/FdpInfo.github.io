@@ -17,7 +17,7 @@ const zavz: Messages["zavz"] = {
     {
       title: "Он сам найдёт игру",
       text:
-        "Автопоиск проверяет Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge и официальный Minecraft 1.8.9. Открытые появятся в списке, останется выбрать нужный.",
+        "Автопоиск проверяет Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge и официальный Minecraft 1.8.9. Открытые появятся в списке. FDP Client Inject загружается в Lunar Client, а Julia в Lunar Client или Forge.",
     },
     {
       title: "Или дождётся её",
@@ -27,7 +27,7 @@ const zavz: Messages["zavz"] = {
     {
       title: "Настройте один раз",
       text:
-        "Выберите процесс и способ инъекции для Julia, скройте ник на стриме и разрешите программе закрываться самой.",
+        "Скройте ник на стриме и разрешите программе закрываться самой. ZAVZ запомнит обе настройки.",
     },
   ],
   downloads: "Выберите файл",
@@ -52,15 +52,13 @@ const zavz: Messages["zavz"] = {
   },
   install: {
     title: "Как пользоваться",
-    fdp: "С FDP Client",
     fdpSteps: [
-      "Скачайте сборку Inject FDP Client.",
+      "Скачайте сборку FDP Client Inject.",
       "Откройте Lunar Client 1.8.9 и дождитесь главного меню.",
       "В ZAVZ нажмите JAR, выберите .jar FDP Client Inject и нажмите Save selection.",
       "Нажмите Inject, затем Inject into running Lunar, выберите игру и нажмите Inject.",
       "Нажмите правый Ctrl, чтобы открыть меню.",
     ],
-    julia: "С Julia",
     juliaSteps: [
       "Скачайте .jar Julia.",
       "Откройте Lunar Client 1.8.9.",
@@ -97,7 +95,7 @@ const zavz: Messages["zavz"] = {
     done: "Готово. Нажмите Close и вернитесь в игру.",
   },
   help: {
-    title: "Если что-то пошло не так",
+    title: "Решение проблем",
     items: [
       {
         question: "Антивирус блокирует ZAVZ",
@@ -130,8 +128,6 @@ const zavz: Messages["zavz"] = {
     source: "Исходный код",
     official: "Официальная страница",
   },
-  legal:
-    "ZAVZ не является официальным продуктом Minecraft и не связан с Mojang, Microsoft и клиентами, которые он находит.",
 };
 
 export default zavz;
