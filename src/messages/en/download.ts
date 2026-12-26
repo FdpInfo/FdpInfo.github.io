@@ -54,14 +54,6 @@ const download = {
     changes: "See what is new",
     source: "Read the source code",
   },
-  toast: {
-    title: "Opening the official page",
-    text: "lucas-lima.xyz, in {seconds} s",
-    stoppedTitle: "You are staying here",
-    stoppedText: "The download buttons keep working.",
-    stop: "Stay here",
-    go: "Go now",
-  },
 };
 
 export default download;

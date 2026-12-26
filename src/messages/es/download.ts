@@ -56,14 +56,6 @@ const download: Messages["download"] = {
     changes: "Ver las novedades",
     source: "Ver el código fuente",
   },
-  toast: {
-    title: "Abriendo la página oficial",
-    text: "lucas-lima.xyz, en {seconds} s",
-    stoppedTitle: "Te quedas aquí",
-    stoppedText: "Los botones de descarga siguen funcionando.",
-    stop: "Quedarme aquí",
-    go: "Ir ahora",
-  },
 };
 
 export default download;

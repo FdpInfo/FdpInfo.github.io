@@ -2,15 +2,18 @@ import {
   CLIENT_BUG,
   CLIENT_CONTRIBUTING,
   CLIENT_IDEA,
+  CLIENT_OFFICIAL,
   CLIENT_RELEASES,
   CLIENT_REPO,
   JULIA_BUG,
   JULIA_CONTRIBUTING,
   JULIA_IDEA,
+  JULIA_OFFICIAL,
   JULIA_REPO,
   ZAVZ_BUG,
   ZAVZ_CONTRIBUTING,
   ZAVZ_IDEA,
+  ZAVZ_OFFICIAL,
   ZAVZ_RELEASES,
   ZAVZ_REPO,
 } from "./links";
@@ -28,6 +31,7 @@ export type Product = {
   name: string;
   home: string;
   icon: string;
+  official: string;
   repo: string;
   bug: string;
   idea: string;
@@ -54,6 +58,7 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     name: "FDP Client",
     home: "/",
     icon: "/media/fdp.svg",
+    official: CLIENT_OFFICIAL,
     repo: CLIENT_REPO,
     bug: CLIENT_BUG,
     idea: CLIENT_IDEA,
@@ -74,6 +79,7 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     name: "Julia",
     home: "/julia/",
     icon: "/media/julia/icon.webp",
+    official: JULIA_OFFICIAL,
     repo: JULIA_REPO,
     bug: JULIA_BUG,
     idea: JULIA_IDEA,
@@ -90,6 +96,7 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     name: "ZAVZ",
     home: "/zavz/",
     icon: "/media/zavz/icon.webp",
+    official: ZAVZ_OFFICIAL,
     repo: ZAVZ_REPO,
     bug: ZAVZ_BUG,
     idea: ZAVZ_IDEA,

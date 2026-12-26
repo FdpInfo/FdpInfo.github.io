@@ -56,14 +56,6 @@ const download: Messages["download"] = {
     changes: "Что нового",
     source: "Посмотреть исходный код",
   },
-  toast: {
-    title: "Открываем официальную страницу",
-    text: "lucas-lima.xyz через {seconds} сек.",
-    stoppedTitle: "Вы остаётесь здесь",
-    stoppedText: "Кнопки скачивания по-прежнему работают.",
-    stop: "Остаться",
-    go: "Перейти",
-  },
 };
 
 export default download;

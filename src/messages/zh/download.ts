@@ -56,14 +56,6 @@ const download: Messages["download"] = {
     changes: "查看新内容",
     source: "查看源代码",
   },
-  toast: {
-    title: "正在打开官方页面",
-    text: "{seconds} 秒后前往 lucas-lima.xyz",
-    stoppedTitle: "已留在本页",
-    stoppedText: "下载按钮照常可用。",
-    stop: "留在本页",
-    go: "立即前往",
-  },
 };
 
 export default download;

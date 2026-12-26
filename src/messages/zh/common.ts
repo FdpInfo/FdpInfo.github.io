@@ -202,6 +202,13 @@ const common: Messages["common"] = {
     copyFailed: "复制失败",
     news: "{version} 更新内容",
   },
+  leave: {
+    label: "正在打开官方页面",
+    text: "{name} 的下载在官方页面，页面会自动打开。",
+    time: "{seconds} 秒后打开。",
+    go: "立即前往",
+    stay: "留在本页",
+  },
   clip: {
     play: "播放",
     pause: "暂停",

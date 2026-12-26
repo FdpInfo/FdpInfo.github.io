@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { BASE_PATH, asset } from "@/lib/asset";
 import { themeByName } from "@/lib/client-data";
 import { localePath, pathLocale } from "@/lib/i18n/config";
+import type { ProductKey } from "@/lib/products";
 import { CYCLE, DEFAULT_THEME, THEME_KEY, themeVars } from "@/lib/theme";
 import {
   DEFAULT_ON,
@@ -19,13 +20,17 @@ export type Note = {
   name: string;
 };
 
-export type Dialog = "gui" | "search" | "menu" | "snake" | null;
+export type Dialog = "gui" | "search" | "menu" | "snake" | "leave" | null;
+
+export type Leaving = { id: number; product: ProductKey; corner: boolean };
 
 type State = {
   on: ReadonlySet<string>;
   theme: string;
   auto: boolean;
   dialog: Dialog;
+  leaving: Leaving | null;
+  stayed: boolean;
   notes: readonly Note[];
   ready: boolean;
 };
@@ -35,6 +40,8 @@ const SERVER: State = {
   theme: DEFAULT_THEME,
   auto: true,
   dialog: null,
+  leaving: null,
+  stayed: false,
   notes: [],
   ready: false,
 };
@@ -43,6 +50,7 @@ const NOTE_LIFE = 2600;
 const listeners = new Set<() => void>();
 let state = SERVER;
 let noteId = 0;
+let leaveId = 0;
 let changes = 0;
 
 function commit(patch: Partial<State>) {
@@ -190,12 +198,35 @@ export function switchAuto() {
   nextTheme();
 }
 
-export function openDialog(dialog: Exclude<Dialog, null>) {
+export function openDialog(dialog: Exclude<Dialog, "leave" | null>) {
+  if (state.dialog === "leave") stayHere();
   commit({ dialog });
 }
 
 export function closeDialog(name = state.dialog) {
-  if (state.dialog === name) commit({ dialog: null });
+  if (state.dialog !== name) return;
+  if (name === "leave") stayHere();
+  else commit({ dialog: null });
+}
+
+export function leave(product: ProductKey, corner = false) {
+  if (corner && (state.stayed || state.dialog === "leave")) return;
+  commit({
+    leaving: { id: ++leaveId, product, corner },
+    dialog: corner ? state.dialog : "leave",
+  });
+}
+
+function endLeave(stayed: boolean) {
+  commit({ leaving: null, stayed, dialog: state.dialog === "leave" ? null : state.dialog });
+}
+
+export function stayHere() {
+  endLeave(true);
+}
+
+export function turnPage() {
+  endLeave(false);
 }
 
 export function panic() {

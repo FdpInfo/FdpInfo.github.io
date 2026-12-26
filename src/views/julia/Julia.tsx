@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
 import { FileCheck } from "@/components/FileCheck";
-import { DownloadIcon } from "@/components/icons";
+import { AutoLeave, atDownload } from "@/components/leave/AutoLeave";
+import { DownloadLink } from "@/components/leave/DownloadLink";
 import { LoopVideo } from "@/components/LoopVideo";
 import { Rich } from "@/components/Rich";
 import { StarLink } from "@/components/StarLink";
@@ -19,7 +20,6 @@ import {
   FORGE_189,
   JAVA_8,
   JULIA_ACTIONS,
-  JULIA_BUILDS_API,
   JULIA_GUIDE,
   JULIA_BUG,
   JULIA_OFFICIAL,
@@ -37,11 +37,6 @@ const MEDIA = [
   { name: "menu", clip: false, width: 1040, height: 585 },
 ];
 
-function linkOf(state: BuildState, loading: string): string {
-  if (state.status === "loading") return loading;
-  return (state.status === "ready" && state.build.download) || JULIA_RELEASES;
-}
-
 function sameFile(a: BuildState, b: BuildState): boolean {
   return (
     a.status === "ready" &&
@@ -58,9 +53,7 @@ export function Julia() {
   const moving = !useOn("Freeze") && animations;
   const href = useHref();
   const { build, release } = useBuilds(JULIA_BUILDS);
-  const releaseHref = linkOf(release, JULIA_RELEASES);
   const version = releaseOf(release);
-  const buildHref = linkOf(build, `${JULIA_BUILDS_API}?kind=build`);
 
   return (
     <>
@@ -78,10 +71,7 @@ export function Julia() {
             </h1>
             <p className="lead">{text.lead}</p>
             <div className="actions">
-              <a className="btn" href={releaseHref} rel="nofollow">
-                <DownloadIcon size={24} />
-                {text.download}
-              </a>
+              <DownloadLink product="julia">{text.download}</DownloadLink>
               <a className="btn btn--plain" href="#install">
                 {text.install.title}
               </a>
@@ -146,10 +136,7 @@ export function Julia() {
               <h3 className="title--small">{text.release.title}</h3>
               <p>{text.release.text}</p>
               <div className="actions">
-                <a className="btn" href={releaseHref} rel="nofollow">
-                  <DownloadIcon size={24} />
-                  {text.download}
-                </a>
+                <DownloadLink product="julia">{text.download}</DownloadLink>
                 {version ? (
                   <Link className="link" href={href(`/julia/changelogs/#${anchor(version)}`)}>
                     {fill(common.news, { version })}
@@ -168,10 +155,9 @@ export function Julia() {
                 {sameFile(build, release) ? <strong>{text.build.same}.</strong> : null}
               </p>
               <div className="actions">
-                <a className="btn btn--plain" href={buildHref} rel="nofollow">
-                  <DownloadIcon size={24} />
+                <DownloadLink product="julia" look="plain">
                   {text.build.button}
-                </a>
+                </DownloadLink>
                 <a className="link" href={JULIA_ACTIONS}>
                   {text.build.all}
                 </a>
@@ -242,6 +228,8 @@ export function Julia() {
           </div>
         </div>
       </section>
+
+      <AutoLeave product="julia" on={atDownload} />
     </>
   );
 }

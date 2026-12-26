@@ -202,6 +202,13 @@ const common: Messages["common"] = {
     copyFailed: "Error al copiar",
     news: "Qué cambia en la {version}",
   },
+  leave: {
+    label: "Abriendo la página oficial",
+    text: "Las descargas de {name} están en la página oficial. Se abre sola.",
+    time: "Se abre en {seconds} segundos.",
+    go: "Ir ahora",
+    stay: "Quedarme aquí",
+  },
   clip: {
     play: "Reproducir",
     pause: "Pausar",

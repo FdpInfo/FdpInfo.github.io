@@ -200,6 +200,13 @@ const common = {
     copyFailed: "Copy failed",
     news: "What’s new in {version}",
   },
+  leave: {
+    label: "Opening the official page",
+    text: "The {name} downloads are on the official page. It opens by itself.",
+    time: "Opens in {seconds} seconds.",
+    go: "Go now",
+    stay: "Stay here",
+  },
   clip: {
     play: "Play",
     pause: "Pause",

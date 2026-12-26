@@ -16,9 +16,10 @@ import { useT } from "@/lib/i18n/client";
 import { stay } from "@/lib/theme";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { Leave } from "./leave/Leave";
 import { Menu } from "./Menu";
 
-type Loaded = Exclude<Dialog, "menu" | null>;
+type Loaded = Exclude<Dialog, "menu" | "leave" | null>;
 
 const DIALOGS: Record<Loaded, () => Promise<{ default: ComponentType }>> = {
   gui: () => import("@/gui/GuiDialog"),
@@ -90,7 +91,7 @@ function Dialogs() {
   );
 
   useEffect(() => {
-    if (!dialog || dialog === "menu") return;
+    if (!dialog || dialog === "menu" || dialog === "leave") return;
     load(dialog).catch(() => closeDialog(dialog));
   }, [dialog, load]);
 
@@ -122,6 +123,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <Footer />
       <Menu />
       <Dialogs />
+      <Leave />
       <Effects />
       <Notes />
     </>

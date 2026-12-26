@@ -4,9 +4,9 @@ import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
 import { CopyButton } from "@/components/CopyButton";
 import { FileCheck } from "@/components/FileCheck";
-import { DownloadIcon } from "@/components/icons";
+import { AutoLeave } from "@/components/leave/AutoLeave";
+import { DownloadLink } from "@/components/leave/DownloadLink";
 import { Panel } from "@/components/Panel";
-import { RedirectToast } from "@/components/RedirectToast";
 import { Scene } from "@/components/Scene";
 import { anchor } from "@/lib/anchors";
 import { FDP_BUILDS } from "@/lib/builds";
@@ -24,7 +24,7 @@ import {
 import { releaseOf, useBuilds, type BuildState } from "@/lib/useBuilds";
 import styles from "./Download.module.css";
 
-const GUIDES = ["#forge", "#inject", "#install", "#install-forge", "#install-inject"];
+const toDownload = (hash: string) => !/^#(install|check|about)/.test(hash);
 const FILE = "FDPClient.zip";
 
 function nameOf(state: BuildState): string | null {
@@ -40,8 +40,6 @@ export function Download({ downloads, modules, themes, newest }: Props) {
   const href = useHref();
   const { forge, inject } = useBuilds(FDP_BUILDS);
   const soon = inject.status === "ready" && inject.build.channel === "unavailable";
-  const injectHref =
-    inject.status === "ready" ? inject.build.download : CLIENT_OFFICIAL;
 
   const news = (state: BuildState) => {
     const version = releaseOf(state)?.toUpperCase() ?? newest;
@@ -69,10 +67,7 @@ export function Download({ downloads, modules, themes, newest }: Props) {
           <div className={styles.builds}>
             <Panel id="forge" title={text.forge.title} icon="/media/forge.webp">
               <p className={styles.text}>{text.forge.text}</p>
-              <a className="btn" href={CLIENT_OFFICIAL}>
-                <DownloadIcon size={24} />
-                {text.forge.button}
-              </a>
+              <DownloadLink product="fdp">{text.forge.button}</DownloadLink>
               <p className={styles.how}>
                 <a href="#install-forge">{text.steps}</a>
                 {news(forge)}
@@ -86,15 +81,12 @@ export function Download({ downloads, modules, themes, newest }: Props) {
             </Panel>
             <Panel id="inject" title={text.inject.title} icon={ZAVZ_ICON}>
               <p className={styles.text}>{text.inject.text}</p>
-              {soon || !injectHref ? (
+              {soon ? (
                 <button type="button" className="btn" disabled>
                   {text.inject.soon}
                 </button>
               ) : (
-                <a className="btn" href={injectHref} rel="nofollow">
-                  <DownloadIcon size={24} />
-                  {text.inject.button}
-                </a>
+                <DownloadLink product="fdp">{text.inject.button}</DownloadLink>
               )}
               <p className={styles.how}>
                 <Link href={href("/zavz/#download")}>{text.inject.zavz}</Link>
@@ -182,7 +174,7 @@ export function Download({ downloads, modules, themes, newest }: Props) {
         </div>
       </section>
 
-      <RedirectToast target={CLIENT_OFFICIAL} skip={GUIDES} />
+      <AutoLeave product="fdp" on={toDownload} />
     </>
   );
 }
