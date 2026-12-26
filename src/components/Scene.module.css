@@ -28,6 +28,24 @@
   object-position: var(--focus);
 }
 
+.air {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+:global(html[data-mods~="Zoom"]) .scene > :is(img, [data-sky]) {
+  scale: 2.1;
+}
+
+:global(html[data-mods~="QuickTurn"]) .scene > :is(img, [data-sky]) {
+  transform: scaleX(-1);
+}
+
+:global(html[data-mods~="NoPitchLimit"]) .scene > :is(img, [data-sky]) {
+  rotate: 180deg;
+}
+
 .scene::after {
   position: absolute;
   inset: 0;

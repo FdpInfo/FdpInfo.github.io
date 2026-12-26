@@ -50,31 +50,6 @@
   rotate: 180deg;
 }
 
-.firefly {
-  position: absolute;
-  top: var(--y);
-  left: var(--x);
-  width: 5px;
-  height: 5px;
-  background: var(--c2);
-  box-shadow: 0 0 9px 3px var(--c1);
-  animation: fly var(--t) var(--d) ease-in-out infinite alternate;
-}
-
-@keyframes fly {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-  35% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(7vw, -12vh);
-    opacity: 0.1;
-  }
-}
-
 .hud {
   position: absolute;
   top: 82px;

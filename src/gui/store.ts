@@ -208,7 +208,7 @@ export function panic() {
 }
 
 function teleport() {
-  const stops = [...document.querySelectorAll<HTMLElement>("main section[id]")];
+  const stops = [...document.querySelectorAll<HTMLElement>("main section")];
   const far = stops.filter(
     (stop) => Math.abs(stop.getBoundingClientRect().top) > window.innerHeight * 0.5
   );

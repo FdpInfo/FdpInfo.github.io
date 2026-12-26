@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { asset } from "@/lib/asset";
+import { Fireflies } from "./Fireflies";
 import { Sky } from "./Sky";
 import styles from "./Scene.module.css";
 
@@ -29,6 +30,9 @@ export function Scene({
         data-plain=""
       />
       <Sky media={image} />
+      <span className={styles.air}>
+        <Fireflies />
+      </span>
       <div className="wrap">{children}</div>
     </section>
   );

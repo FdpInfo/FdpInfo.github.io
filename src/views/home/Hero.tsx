@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState } from "react";
+import { Fireflies } from "@/components/Fireflies";
 import { DownloadIcon } from "@/components/icons";
 import { Logo } from "@/components/Logo";
 import { Sky } from "@/components/Sky";
@@ -20,16 +21,8 @@ import { useDescriptions } from "@/lib/i18n/useDescriptions";
 import styles from "./Hero.module.css";
 import { HERO_PANELS } from "./heroPanels";
 
-const FIREFLIES = Array.from({ length: 16 }, (_, index) => ({
-  "--x": `${(index * 37 + 11) % 97}%`,
-  "--y": `${(index * 53 + 7) % 72}%`,
-  "--t": `${5 + ((index * 7) % 6)}s`,
-  "--d": `${-((index * 13) % 9)}s`,
-}));
-
 function Stage() {
   const sunset = useOn("Ambience");
-  const fireflies = useOn("FireFlies");
   const name = sunset ? "sky-sunset" : "sky";
   const ref = useRef<HTMLVideoElement>(null);
   const { events } = useClip(ref, name);
@@ -50,11 +43,7 @@ function Stage() {
         {...events}
       />
       {sunset ? null : <Sky media={ref} />}
-      {fireflies
-        ? FIREFLIES.map((style, index) => (
-            <i key={index} className={styles.firefly} style={style as CSSProperties} />
-          ))
-        : null}
+      <Fireflies />
     </div>
   );
 }
