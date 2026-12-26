@@ -14,8 +14,9 @@ import {
   type Dialog,
 } from "@/gui/store";
 import { useT } from "@/lib/i18n/client";
+import { isTyping, letterOf } from "@/lib/keys";
 import { stay } from "@/lib/theme";
-import { isTyping } from "@/lib/typing";
+import { useHashHistory } from "@/lib/useHashHistory";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Leave } from "./leave/Leave";
@@ -32,10 +33,15 @@ const DIALOGS: Record<Loaded, () => Promise<{ default: ComponentType }>> = {
 
 function useShortcuts() {
   useEffect(() => {
+    const listening = new AbortController();
+    const early = { capture: true, passive: true, signal: listening.signal };
     let alone = false;
+    const spoil = () => {
+      alone = false;
+    };
     const down = (event: KeyboardEvent) => {
       alone = event.code === "ShiftRight" && !event.repeat;
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      if ((event.ctrlKey || event.metaKey) && letterOf(event) === "k") {
         event.preventDefault();
         openDialog("search");
       }
@@ -44,12 +50,11 @@ function useShortcuts() {
       if (event.code === "ShiftRight" && alone) pressMenuKey(isTyping(event.target));
       alone = false;
     };
-    window.addEventListener("keydown", down);
-    window.addEventListener("keyup", up);
-    return () => {
-      window.removeEventListener("keydown", down);
-      window.removeEventListener("keyup", up);
-    };
+    window.addEventListener("keydown", down, { ...early, passive: false });
+    window.addEventListener("keyup", up, early);
+    window.addEventListener("pointerdown", spoil, early);
+    window.addEventListener("wheel", spoil, early);
+    return () => listening.abort();
   }, []);
 }
 
@@ -103,6 +108,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const nav = useT("common").nav;
   useShortcuts();
   useCycle();
+  useHashHistory();
   useEffect(() => boot(), []);
 
   return (
