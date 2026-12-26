@@ -17,23 +17,29 @@ Leia em <a href="README.pt-BR.md">português</a><br>
 
 ## Demo
 <table>
-<tr><th width="33%">ClickGUI</th><th width="33%">Themes</th><th width="33%">Capes</th></tr>
+<tr><th width="33%">ClickGUI</th><th width="33%">HUD Designer</th><th width="33%">Themes</th></tr>
 <tr>
-<td align="center"><a href="https://fdpinfo.github.io/"><img src="docs/assets/clickgui.webp" alt="The seven ClickGUI panels open over the page, with the search box and the row of themes" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/"><img src="docs/assets/clickgui.webp" alt="The seven ClickGUI panels open over the page, with the options of Animations and its sword" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/#hud"><img src="docs/assets/hud.webp" alt="The HUD Designer with the scoreboard selected and its options open" width="270"></a></td>
 <td align="center"><a href="https://fdpinfo.github.io/#themes"><img src="docs/assets/themes.webp" alt="A wheel with the 67 pairs of colors of the client" width="270"></a></td>
-<td align="center"><a href="https://fdpinfo.github.io/#capes"><img src="docs/assets/capes.webp" alt="A Minecraft player with the Zywl cape, next to the 15 capes" width="270"></a></td>
 </tr>
-<tr><th>Modules</th><th>Download</th><th>Changelog</th></tr>
+<tr><th>Modules</th><th>Capes</th><th>Download</th></tr>
 <tr>
-<td align="center"><a href="https://fdpinfo.github.io/modules/"><img src="docs/assets/modules.webp" alt="The list of modules with search and categories" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/modules/#animations"><img src="docs/assets/modules.webp" alt="Animations open in the list of modules: a sword plays the blocking style next to the 14 options" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/#capes"><img src="docs/assets/capes.webp" alt="A Minecraft player with the Zywl cape, next to the 15 capes" width="270"></a></td>
 <td align="center"><a href="https://fdpinfo.github.io/download/"><img src="docs/assets/download.webp" alt="The Forge and Inject builds with size, date, commit and SHA-256" width="270"></a></td>
-<td align="center"><a href="https://fdpinfo.github.io/changelogs/"><img src="docs/assets/changelog.webp" alt="The changelog with search and filters by type of change" width="270"></a></td>
 </tr>
-<tr><th>Julia</th><th>ZAVZ</th><th>On the phone</th></tr>
+<tr><th>Julia</th><th>Live skies</th><th>ZAVZ</th></tr>
 <tr>
 <td align="center"><a href="https://fdpinfo.github.io/julia/"><img src="docs/assets/julia.webp" alt="The page of Julia, with a recording of the visual mod" width="270"></a></td>
-<td align="center"><a href="https://fdpinfo.github.io/zavz/"><img src="docs/assets/zavz.webp" alt="The page of ZAVZ, with a recording of the injector" width="270"></a></td>
-<td align="center"><a href="https://fdpinfo.github.io/"><img src="docs/assets/phone.webp" alt="Home, themes, ZAVZ and capes on four phone screens" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/julia/#skies"><img src="docs/assets/skies.webp" alt="The Synthwave sky of Julia running on the page, with the list of skies and the settings" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/zavz/#install"><img src="docs/assets/zavz.webp" alt="The ZAVZ window working on the page, with the five steps beside it" width="270"></a></td>
+</tr>
+<tr><th>Changelog</th><th>Community</th><th>On the phone</th></tr>
+<tr>
+<td align="center"><a href="https://fdpinfo.github.io/changelogs/"><img src="docs/assets/changelog.webp" alt="The changelog with search and filters by type of change" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/community/"><img src="docs/assets/community.webp" alt="The community page, with the Discord and the numbers of the GitHub repository" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/"><img src="docs/assets/phone.webp" alt="Home, HUD Designer, live skies and ZAVZ on four phone screens" width="270"></a></td>
 </tr>
 </table>
 

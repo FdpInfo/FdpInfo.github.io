@@ -17,23 +17,29 @@ Read it in <a href="README.md">English</a><br>
 
 ## Demonstração
 <table>
-<tr><th width="33%">ClickGUI</th><th width="33%">Temas</th><th width="33%">Capas</th></tr>
+<tr><th width="33%">ClickGUI</th><th width="33%">HUD Designer</th><th width="33%">Temas</th></tr>
 <tr>
-<td align="center"><a href="https://fdpinfo.github.io/pt/"><img src="docs/assets/clickgui.webp" alt="Os sete painéis do ClickGUI abertos sobre a página, com a busca e a fileira de temas" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/pt/"><img src="docs/assets/clickgui.webp" alt="Os sete painéis do ClickGUI abertos sobre a página, com as opções de Animations e a espada" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/pt/#hud"><img src="docs/assets/hud.webp" alt="O HUD Designer com o placar selecionado e as opções dele abertas" width="270"></a></td>
 <td align="center"><a href="https://fdpinfo.github.io/pt/#themes"><img src="docs/assets/themes.webp" alt="Uma roleta com os 67 pares de cores do client" width="270"></a></td>
-<td align="center"><a href="https://fdpinfo.github.io/pt/#capes"><img src="docs/assets/capes.webp" alt="Um jogador de Minecraft com a capa Zywl, ao lado das 15 capas" width="270"></a></td>
 </tr>
-<tr><th>Módulos</th><th>Download</th><th>Changelog</th></tr>
+<tr><th>Módulos</th><th>Capas</th><th>Download</th></tr>
 <tr>
-<td align="center"><a href="https://fdpinfo.github.io/pt/modules/"><img src="docs/assets/modules.webp" alt="A lista de módulos com busca e categorias" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/pt/modules/#animations"><img src="docs/assets/modules.webp" alt="Animations aberto na lista de módulos: uma espada mostra o estilo de bloqueio ao lado das 14 opções" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/pt/#capes"><img src="docs/assets/capes.webp" alt="Um jogador de Minecraft com a capa Zywl, ao lado das 15 capas" width="270"></a></td>
 <td align="center"><a href="https://fdpinfo.github.io/pt/download/"><img src="docs/assets/download.webp" alt="As builds do Forge e do Inject com tamanho, data, commit e SHA-256" width="270"></a></td>
-<td align="center"><a href="https://fdpinfo.github.io/pt/changelogs/"><img src="docs/assets/changelog.webp" alt="O changelog com busca e filtros por tipo de mudança" width="270"></a></td>
 </tr>
-<tr><th>Julia</th><th>ZAVZ</th><th>No celular</th></tr>
+<tr><th>Julia</th><th>Céus ao vivo</th><th>ZAVZ</th></tr>
 <tr>
 <td align="center"><a href="https://fdpinfo.github.io/pt/julia/"><img src="docs/assets/julia.webp" alt="A página do Julia, com uma gravação do mod visual" width="270"></a></td>
-<td align="center"><a href="https://fdpinfo.github.io/pt/zavz/"><img src="docs/assets/zavz.webp" alt="A página do ZAVZ, com uma gravação do injetor" width="270"></a></td>
-<td align="center"><a href="https://fdpinfo.github.io/pt/"><img src="docs/assets/phone.webp" alt="Início, temas, ZAVZ e capas em quatro telas de celular" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/pt/julia/#skies"><img src="docs/assets/skies.webp" alt="O céu Synthwave do Julia rodando na página, com a lista de céus e os ajustes" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/pt/zavz/#install"><img src="docs/assets/zavz.webp" alt="A janela do ZAVZ funcionando na página, com os cinco passos ao lado" width="270"></a></td>
+</tr>
+<tr><th>Changelog</th><th>Comunidade</th><th>No celular</th></tr>
+<tr>
+<td align="center"><a href="https://fdpinfo.github.io/pt/changelogs/"><img src="docs/assets/changelog.webp" alt="O changelog com busca e filtros por tipo de mudança" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/pt/community/"><img src="docs/assets/community.webp" alt="A página da comunidade, com o Discord e os números do repositório no GitHub" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/pt/"><img src="docs/assets/phone.webp" alt="Início, HUD Designer, céus ao vivo e ZAVZ em quatro telas de celular" width="270"></a></td>
 </tr>
 </table>
 

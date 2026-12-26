@@ -65,6 +65,7 @@ The page of Julia draws 14 of the mod's skies live, with WebGL. The code is in [
 | `catalog.ts` | The skies and their settings, with the same names, limits and default values as in the mod |
 | `engine/` | Draws the sky and the small world in front of it |
 | `preset.ts` | Writes the code that Julia's menu imports |
+| `saved.ts` | Keeps the chosen sky and its settings in the browser |
 
 The engine only loads when the section is near, and rests while nobody sees it. Without WebGL, the section shows pictures of the skies.
 
