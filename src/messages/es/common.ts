@@ -179,8 +179,6 @@ const common: Messages["common"] = {
     zavz: "ZAVZ",
   },
   footer: {
-    client: "Cliente",
-    project: "Proyecto",
     legal: "Legal",
     rights: "Diseñado y desarrollado por {author}.",
     disclaimer:

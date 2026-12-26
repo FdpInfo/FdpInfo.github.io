@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { openDialog } from "@/gui/store";
 import { useHref, useT } from "@/lib/i18n/client";
-import { CLIENT_ISSUE_NEW, CLIENT_RELEASES, CLIENT_REPO, DISCORD, LUCAS } from "@/lib/links";
+import { CLIENT_BUG, DISCORD, LUCAS } from "@/lib/links";
+import { PRODUCT_LIST } from "@/lib/products";
 import styles from "./Footer.module.css";
 import { LanguageLinks } from "./LanguageMenu";
 import { Logo } from "./Logo";
@@ -29,37 +30,31 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={`wrap ${styles.columns}`}>
         <Logo large className={styles.logo} />
-        <div>
-          <h2>{footer.client}</h2>
-          <ul role="list">
-            {pages([
-              ["/download/", targets.download],
-              ["/modules/", targets.modules],
-              ["/changelogs/", targets.changelogs],
-            ])}
-            {links([[CLIENT_RELEASES, targets.releases]])}
-          </ul>
-        </div>
-        <div>
-          <h2>{footer.project}</h2>
-          <ul role="list">
-            {pages([
-              ["/community/", targets.community],
-              ["/julia/", targets.julia],
-              ["/zavz/", targets.zavz],
-              ["/donate/", targets.donate],
-            ])}
-          </ul>
-        </div>
+        {PRODUCT_LIST.map(({ key, name, home, tabs, repo }) => (
+          <div key={key}>
+            <h2>
+              <Link href={href(home)}>{name}</Link>
+            </h2>
+            <ul role="list">
+              {tabs.map(({ key: tab, path, hash = "" }) => (
+                <li key={tab}>
+                  <Link href={`${href(path)}${hash}`}>{nav[tab]}</Link>
+                </li>
+              ))}
+              {links([[repo, "GitHub"]])}
+            </ul>
+          </div>
+        ))}
         <div>
           <h2>{targets.community}</h2>
           <ul role="list">
+            {pages([["/community/", targets.community]])}
             {links([
               [DISCORD, "Discord"],
-              [CLIENT_REPO, "GitHub"],
-              [CLIENT_ISSUE_NEW, targets.bug],
+              [CLIENT_BUG, targets.bug],
               [LUCAS, "lucas-lima.xyz"],
             ])}
+            {pages([["/donate/", targets.donate]])}
           </ul>
         </div>
         <div>

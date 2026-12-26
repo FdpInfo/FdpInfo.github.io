@@ -7,7 +7,7 @@
 
 .columns {
   display: grid;
-  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+  grid-template-columns: auto repeat(6, minmax(0, 1fr));
   gap: 36px 24px;
 }
 
@@ -41,6 +41,11 @@
 .columns a:hover {
   color: var(--text);
   text-decoration: underline;
+}
+
+.columns h2 a {
+  padding-block: 0;
+  color: inherit;
 }
 
 .columns a[aria-current] {

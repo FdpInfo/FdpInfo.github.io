@@ -177,8 +177,6 @@ const common = {
     zavz: "ZAVZ",
   },
   footer: {
-    client: "Client",
-    project: "Project",
     legal: "Legal",
     rights: "Designed and developed by {author}.",
     disclaimer:

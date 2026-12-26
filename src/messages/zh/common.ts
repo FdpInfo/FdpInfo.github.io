@@ -179,8 +179,6 @@ const common: Messages["common"] = {
     zavz: "ZAVZ",
   },
   footer: {
-    client: "客户端",
-    project: "项目",
     legal: "法律信息",
     rights: "由 {author} 设计和开发。",
     disclaimer:
