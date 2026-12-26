@@ -26,11 +26,12 @@ holder and are protected by copyright and other intellectual property laws.
    logos and branding are not licensed and may not be used without written permission.
 
 5. Third-party components.
-   This project depends on third-party software (for example Next.js, React, Swiper and
-   AOS) and may include third-party fonts and assets, each licensed under their own
-   terms. This license applies only to the original code and content authored by the
-   copyright holder, and not to those third-party components, which remain governed by
-   their respective licenses.
+   This project depends on third-party software (for example Next.js and React) and may
+   include third-party fonts and assets, each licensed under their own terms. The names,
+   descriptions, themes and capes of the FDP Client modules come from FDPClient, which is
+   distributed under the GPL-3.0 license. This license applies only to the original code
+   and content authored by the copyright holder, and not to those third-party components,
+   which remain governed by their respective licenses.
 
 6. No warranty.
    The Work is provided "as is", without warranty of any kind, express or implied,
