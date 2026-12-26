@@ -10,7 +10,7 @@ import { Modal } from "../Modal";
 import styles from "./Leave.module.css";
 import { Portal } from "./Portal";
 
-const SECONDS = 5;
+const SECONDS = 4;
 const STEP_MS = 50;
 
 function useCountdown(held: boolean, onEnd: () => void): number {
