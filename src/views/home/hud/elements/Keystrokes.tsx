@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { isTyping } from "@/lib/typing";
 import type { Draw, Font, Options } from "../types";
 import { PIXEL, faceOf, wide, type Face } from "./fonts";
 import { K, follows, paint, paintInk } from "./ink";
@@ -34,10 +35,6 @@ function placesOf(size: number, mouse: boolean): Place[] {
         ]
       : []),
   ];
-}
-
-function isTyping(target: EventTarget | null): boolean {
-  return target instanceof HTMLElement && Boolean(target.closest("input, textarea, select, [contenteditable]"));
 }
 
 function usePresses(root: RefObject<HTMLDivElement | null>) {

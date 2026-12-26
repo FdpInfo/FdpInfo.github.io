@@ -8,12 +8,14 @@ import {
   closeDialog,
   nextTheme,
   openDialog,
+  pressMenuKey,
   useChanging,
   useGui,
   type Dialog,
 } from "@/gui/store";
 import { useT } from "@/lib/i18n/client";
 import { stay } from "@/lib/theme";
+import { isTyping } from "@/lib/typing";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Leave } from "./leave/Leave";
@@ -28,13 +30,6 @@ const DIALOGS: Record<Loaded, () => Promise<{ default: ComponentType }>> = {
   snake: () => import("@/gui/SnakeDialog"),
 };
 
-function typing(target: EventTarget | null): boolean {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
-  );
-}
-
 function useShortcuts() {
   useEffect(() => {
     let alone = false;
@@ -46,9 +41,7 @@ function useShortcuts() {
       }
     };
     const up = (event: KeyboardEvent) => {
-      if (event.code === "ShiftRight" && alone && !typing(event.target)) {
-        openDialog("gui");
-      }
+      if (event.code === "ShiftRight" && alone) pressMenuKey(isTyping(event.target));
       alone = false;
     };
     window.addEventListener("keydown", down);

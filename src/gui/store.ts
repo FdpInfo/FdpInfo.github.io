@@ -218,6 +218,11 @@ export function closeDialog(name = state.dialog) {
   else commit({ dialog: null });
 }
 
+export function pressMenuKey(typing: boolean) {
+  if (state.dialog === "gui") closeDialog("gui");
+  else if (!typing) openDialog("gui");
+}
+
 export function leave(product: ProductKey, corner = false, kind?: FileKind) {
   if (corner && (state.stayed || state.dialog === "leave")) return;
   commit({
