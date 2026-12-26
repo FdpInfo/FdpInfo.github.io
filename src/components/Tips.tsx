@@ -15,6 +15,7 @@ export function Tips() {
     if (!tip?.showPopover) return;
     let timer = 0;
     let owner: HTMLElement | null = null;
+    let around: HTMLElement | null = null;
 
     const hide = () => {
       window.clearTimeout(timer);
@@ -22,7 +23,7 @@ export function Tips() {
       if (tip.matches(":popover-open")) tip.hidePopover();
     };
     const show = () => {
-      const at = owner?.isConnected ? owner.getBoundingClientRect() : null;
+      const at = around?.isConnected ? around.getBoundingClientRect() : null;
       if (!at?.width || !owner?.dataset.tip) return hide();
       tip.textContent = owner.dataset.tip;
       tip.style.translate = "0 0";
@@ -30,8 +31,9 @@ export function Tips() {
       const { width, height } = tip.getBoundingClientRect();
       const { clientWidth, clientHeight } = document.documentElement;
       const left = Math.min(at.left + at.width / 2 - width / 2, clientWidth - width - EDGE);
-      const below = at.bottom + GAP + height + EDGE <= clientHeight;
-      tip.style.translate = `${Math.max(EDGE, left)}px ${below ? at.bottom + GAP : at.top - GAP - height}px`;
+      const [over, under] = [at.top - GAP - height, at.bottom + GAP];
+      const above = around === owner ? under + height + EDGE > clientHeight : over >= EDGE;
+      tip.style.translate = `${Math.max(EDGE, left)}px ${above ? over : under}px`;
     };
     const point = ({ target, pointerType }: PointerEvent) => {
       const next =
@@ -41,14 +43,15 @@ export function Tips() {
       if (next === owner) return;
       hide();
       owner = next;
+      around = next;
       if (next) timer = window.setTimeout(show, WAIT);
     };
     const focus = ({ target }: FocusEvent) => {
       hide();
-      if (!(target instanceof HTMLElement) || !target.dataset.tip) return;
-      if (!target.matches(":focus-visible")) return;
-      owner = target;
-      timer = window.setTimeout(show, WAIT);
+      if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+      around = target.dataset.tip ? target : target.closest<HTMLElement>("[data-tips]");
+      owner = target.dataset.tip ? target : (around?.querySelector<HTMLElement>("[data-tip]") ?? null);
+      if (owner) timer = window.setTimeout(show, WAIT);
     };
 
     document.addEventListener("pointerover", point);

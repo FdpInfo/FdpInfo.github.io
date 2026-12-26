@@ -222,7 +222,10 @@ export function SnakeGame({ autoFocus }: { autoFocus?: boolean }) {
           </button>
         )}
       </div>
-      <p className={styles.help}>{text.help}</p>
+      <p className={styles.help}>
+        <span className="if-mouse">{text.help}</span>
+        <span className="if-touch">{text.helpTouch}</span>
+      </p>
     </div>
   );
 }

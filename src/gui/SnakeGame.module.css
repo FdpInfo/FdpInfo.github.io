@@ -31,7 +31,7 @@
 
 .modes button[aria-pressed="true"] {
   color: var(--on);
-  background: var(--c1);
+  background: var(--c1-top);
 }
 
 .frame {
@@ -48,7 +48,7 @@
 
 .start {
   position: absolute;
-  top: 50%;
+  top: 72%;
   left: 50%;
   translate: -50% -50%;
 }

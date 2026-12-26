@@ -3,7 +3,7 @@
 
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   height: 100dvh;
   overflow: hidden;
   color: #f4f1f3;
@@ -38,21 +38,23 @@
   place-items: center;
   width: 46px;
   height: 46px;
+  background: var(--gui-head);
 }
 
 .close:hover {
-  background: rgb(255 255 255 / 0.12);
+  background: #3a3a3a;
 }
 
 .panels {
-  --panel: clamp(164px, (100vw - 2 * var(--edge) - 72px) / 7, 176px);
-
   padding: 6px var(--edge) 24px;
   overflow: auto;
   scrollbar-width: thin;
+  container-type: inline-size;
 }
 
 .panels > * {
+  --panel: clamp(150px, (100cqw - 72px) / 7, 176px);
+
   width: max-content;
   height: 100%;
   margin-inline: auto;

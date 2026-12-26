@@ -43,6 +43,7 @@ export function Sword({ read, wide }: { read: Read; wide: boolean }) {
   const [first] = useState(now);
   const [blocks, setBlocks] = useState(true);
   const [works, setWorks] = useState(true);
+  const [round, setRound] = useState(1);
 
   if (worn !== now) {
     const [old, fresh] = [JSON.parse(worn), JSON.parse(now)] as Held[];
@@ -54,19 +55,22 @@ export function Sword({ read, wide }: { read: Read; wide: boolean }) {
 
   useEffect(() => {
     const canvas = document.createElement("canvas");
+    const again = () => setRound(round + 1);
+    canvas.addEventListener("webglcontextrestored", again);
     holder.current?.append(canvas);
     hand.current = holdSword(canvas, JSON.parse(first));
     if (!hand.current) setWorks(false);
     return () => {
+      canvas.removeEventListener("webglcontextrestored", again);
       hand.current?.stop();
       hand.current = null;
       canvas.remove();
     };
-  }, [first]);
+  }, [first, round]);
 
-  useEffect(() => hand.current?.wear(JSON.parse(worn)), [worn]);
+  useEffect(() => hand.current?.wear(JSON.parse(worn)), [worn, round]);
 
-  useEffect(() => hand.current?.block(blocks), [blocks]);
+  useEffect(() => hand.current?.block(blocks), [blocks, round]);
 
   useEffect(() => {
     hand.current?.draw();
@@ -75,7 +79,7 @@ export function Sword({ read, wide }: { read: Read; wide: boolean }) {
       if (!calm() && !isOn("Freeze")) hand.current?.draw();
     }, 170);
     return () => window.clearInterval(timer);
-  }, [theme]);
+  }, [theme, round]);
 
   const down = (event: PointerEvent<HTMLDivElement>) => {
     const now = press.current;

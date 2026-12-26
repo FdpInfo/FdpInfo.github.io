@@ -45,6 +45,7 @@ function Area({ label, className, now, most, text, x, y, up, onMove }: AreaProps
     const step = event.shiftKey ? 0.1 : 0.01;
     const across = x === undefined ? 0 : step;
     const along = x === undefined ? (up ? -step : step) : 0;
+    const whole: [number, number] = x === undefined ? [0, up ? -1 : 1] : [1, 0];
     const moves: Record<string, [number, number]> = {
       ArrowRight: [across, along],
       ArrowLeft: [-across, -along],
@@ -52,8 +53,8 @@ function Area({ label, className, now, most, text, x, y, up, onMove }: AreaProps
       ArrowUp: [0, -step],
       PageDown: [0, 0.1],
       PageUp: [0, -0.1],
-      Home: [0, -1],
-      End: [0, 1],
+      Home: [-whole[0], -whole[1]],
+      End: whole,
     };
     const move = moves[event.key];
     if (!move) return;

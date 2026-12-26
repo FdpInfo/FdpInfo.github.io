@@ -1,3 +1,4 @@
+import { onSight } from "@/lib/sight";
 import { program } from "../gl";
 import { calm, isOn } from "../store";
 import { lens, Matrix } from "./matrix";
@@ -124,11 +125,6 @@ export function holdSword(canvas: HTMLCanvasElement, start: Held): Hand | null {
     gl.uniformMatrix4fv(uniforms.lens, false, lens(70, canvas.width / canvas.height, 0.05, 400));
     draw();
   });
-  const sight = new IntersectionObserver(([entry]) => {
-    seen = entry.isIntersecting;
-    last = 0;
-    draw();
-  });
   const lost = (event: Event) => {
     event.preventDefault();
     alive = false;
@@ -136,7 +132,11 @@ export function holdSword(canvas: HTMLCanvasElement, start: Held): Hand | null {
   };
 
   size.observe(canvas);
-  sight.observe(canvas);
+  const forget = onSight(canvas, ({ isIntersecting }) => {
+    seen = isIntersecting;
+    last = 0;
+    draw();
+  });
   canvas.addEventListener("webglcontextlost", lost);
 
   return {
@@ -160,7 +160,7 @@ export function holdSword(canvas: HTMLCanvasElement, start: Held): Hand | null {
       alive = false;
       cancelAnimationFrame(frame);
       size.disconnect();
-      sight.disconnect();
+      forget();
       canvas.removeEventListener("webglcontextlost", lost);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     },

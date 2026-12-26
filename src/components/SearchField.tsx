@@ -21,11 +21,11 @@ export function SearchField({
   return (
     <label className={styles.search}>
       <SearchIcon size={22} />
-      <span className="sr">{label}</span>
       <input
         ref={input}
         type="text"
         inputMode="search"
+        aria-label={label}
         placeholder={label}
         autoComplete="off"
         spellCheck="false"

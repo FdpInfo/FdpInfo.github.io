@@ -12,6 +12,7 @@ import {
 import type { Category } from "@/lib/client-data";
 import { useHref, useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
+import { letterOf } from "@/lib/keys";
 import styles from "./ClickGui.module.css";
 import { CategoryIcon } from "./icons";
 import { LIVE_NAMES, displayName, isActionName } from "./live";
@@ -221,6 +222,17 @@ function Panel({
   );
 }
 
+function holdScale(gui: HTMLElement) {
+  const listening = new AbortController();
+  const free = () => {
+    gui.style.removeProperty("--gui-scale");
+    listening.abort();
+  };
+  gui.style.setProperty("--gui-scale", String(given("ClickGUI", "Scale", 1)));
+  window.addEventListener("pointerup", free, { signal: listening.signal });
+  window.addEventListener("pointercancel", free, { signal: listening.signal });
+}
+
 export function ClickGui({ panels, about, total, onPoint, scroll, className }: Props) {
   const [open, setOpen] = useState<string | null>(null);
   const gui = useT("common").gui;
@@ -235,7 +247,8 @@ export function ClickGui({ panels, about, total, onPoint, scroll, className }: P
     };
     const target = event.target as HTMLElement;
     const row = target.closest<HTMLElement>("[data-row]");
-    if ((event.key === "i" || event.key === "I") && row) {
+    const alone = !event.ctrlKey && !event.metaKey && !event.altKey;
+    if (row && alone && letterOf(event) === "i") {
       setOpen(open === row.dataset.row ? null : row.dataset.row!);
       return;
     }
@@ -267,6 +280,7 @@ export function ClickGui({ panels, about, total, onPoint, scroll, className }: P
       aria-label={gui.title}
       aria-describedby={help}
       onKeyDown={keys}
+      onPointerDown={(event) => holdScale(event.currentTarget)}
       onPointerLeave={() => onPoint?.(null)}
     >
       <p id={help} hidden>

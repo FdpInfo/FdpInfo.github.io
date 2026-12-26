@@ -224,8 +224,8 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
   const change = (next: Value) => bench.change(option, next);
   const name = <Name option={option} bench={bench} />;
   const about =
-    bench.wide && bench.english && option.about ? (
-      <span className={styles.about} id={id}>
+    bench.english && option.about ? (
+      <span className={styles.about} id={id} hidden={!bench.wide}>
         {option.about}
       </span>
     ) : null;
@@ -234,7 +234,7 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
   switch (option.kind) {
     case "switch":
       return (
-        <div className={styles.option}>
+        <div className={styles.option} data-tips="">
           <button
             type="button"
             role="switch"
@@ -252,7 +252,7 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
     case "whole":
     case "decimal":
       return (
-        <div className={styles.option}>
+        <div className={styles.option} data-tips="">
           <label>
             <span className={styles.line}>
               {name}
@@ -270,7 +270,7 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
     case "decimals": {
       const [low, high] = value as [number, number];
       return (
-        <div className={styles.option} role="group" aria-label={option.name}>
+        <div className={styles.option} data-tips="" role="group" aria-label={option.name}>
           <span className={styles.line}>
             {name}
             <output>
@@ -285,7 +285,7 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
     }
     case "choice":
       return (
-        <div className={styles.option}>
+        <div className={styles.option} data-tips="">
           <span className={styles.line}>{name}</span>
           <Select
             label={option.name}
@@ -300,7 +300,7 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
     case "choices": {
       const chosen = value as string[];
       return (
-        <div className={styles.option} role="group" aria-label={option.name}>
+        <div className={styles.option} data-tips="" role="group" aria-label={option.name}>
           <span className={styles.line}>{name}</span>
           <span className={styles.many}>
             {option.choices.map((choice) => (
@@ -323,7 +323,7 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
     }
     case "color":
       return (
-        <div className={styles.option}>
+        <div className={styles.option} data-tips="">
           <span className={styles.line}>
             {name}
             <ColorField
@@ -338,7 +338,7 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
       );
     case "text":
       return (
-        <div className={styles.option}>
+        <div className={styles.option} data-tips="">
           <label>
             <span className={styles.line}>{name}</span>
             <input
@@ -357,7 +357,7 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
       );
     default:
       return (
-        <div className={styles.option}>
+        <div className={styles.option} data-tips="">
           <span className={styles.line}>
             {name}
             <em>{text.inGame}</em>

@@ -35,7 +35,7 @@
 
 .select[aria-expanded="true"] {
   color: var(--on);
-  background: linear-gradient(var(--c1), var(--c1-low));
+  background: linear-gradient(var(--c1-top), var(--c1-low));
   box-shadow: none;
 }
 
@@ -93,7 +93,7 @@
 
 .list > [aria-selected="true"] {
   color: var(--on);
-  background: linear-gradient(var(--c1), var(--c1-low));
+  background: linear-gradient(var(--c1-top), var(--c1-low));
 }
 
 .list > [aria-selected="true"][data-active] {

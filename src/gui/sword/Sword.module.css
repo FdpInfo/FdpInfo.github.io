@@ -65,7 +65,7 @@
 
 .keys button[aria-pressed="true"] {
   color: var(--on);
-  background: var(--c1);
+  background: var(--c1-top);
   box-shadow: none;
 }
 

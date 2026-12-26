@@ -7,6 +7,7 @@
   --o-thumb: #fff;
   --o-gap: 9px;
   --o-row: 26px;
+  --o-covered: 160px;
 
   color: var(--o-text);
   font: 500 0.75rem/1.35 var(--font-gui), system-ui, sans-serif;
@@ -36,6 +37,10 @@
   gap: var(--o-gap);
 }
 
+.options[data-preview] .list :focus-visible {
+  scroll-margin-top: var(--o-covered);
+}
+
 .options[data-wide] .list {
   display: block;
   columns: 250px;
@@ -51,6 +56,10 @@
 
 .options[data-wide][data-preview] > :first-child {
   grid-row: 1 / span 2;
+}
+
+.options[data-wide][data-preview]:has(> .list:first-child) {
+  display: block;
 }
 
 .option {
@@ -72,7 +81,8 @@
 
 .line {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 2px 8px;
   align-items: center;
   justify-content: space-between;
   width: 100%;
@@ -81,8 +91,9 @@
 }
 
 .name {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: min-content;
+  overflow-wrap: break-word;
 }
 
 .name[data-found] {
@@ -259,7 +270,7 @@
 
 .many button[aria-pressed="true"] {
   color: var(--on);
-  background: var(--c1);
+  background: var(--c1-top);
   box-shadow: none;
 }
 
@@ -397,6 +408,7 @@
 
   .options[data-wide] {
     --o-row: 38px;
+    --o-covered: calc(50vw + var(--below-bar, 12px) + 72px);
   }
 
   .options[data-wide][data-preview] {

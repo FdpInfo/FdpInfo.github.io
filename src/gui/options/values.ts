@@ -27,12 +27,17 @@ export function onOptions(listener: () => void) {
   return () => void listeners.delete(listener);
 }
 
-export function bootOptions() {
+function read() {
   try {
     const known = JSON.parse(window.localStorage.getItem(KEY) ?? "{}");
     const modules = Object.entries(known).filter(([, value]) => value && typeof value === "object");
     commit(Object.fromEntries(modules) as typeof saved);
   } catch {}
+}
+
+export function bootOptions() {
+  read();
+  window.addEventListener("storage", ({ key }) => key === KEY && read());
 }
 
 export function useChanged(module: string): Changed {
