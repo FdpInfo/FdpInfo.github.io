@@ -1,21 +1,23 @@
+"use client";
+
 import { useRef } from "react";
+import { useT } from "@/lib/i18n/client";
 import { CloseIcon, SearchIcon } from "./icons";
 import styles from "./SearchField.module.css";
 
 export function SearchField({
   label,
-  clear,
   value,
   onChange,
   onFocus,
 }: {
   label: string;
-  clear: string;
   value: string;
   onChange: (value: string) => void;
   onFocus?: () => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
+  const { clear } = useT("common").gui;
   return (
     <label className={styles.search}>
       <SearchIcon size={22} />

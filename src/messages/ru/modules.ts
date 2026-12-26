@@ -7,7 +7,6 @@ const modules: Messages["modules"] = {
   options: "Настройки: {count}",
   found: "Найдено: {count} из {total}",
   none: "По запросу «{query}» модулей нет.",
-  clear: "Очистить поиск",
   categories: "Категории",
   use: "Запустить {name}",
   source: "Список взят из исходного кода клиента, коммит {commit}.",

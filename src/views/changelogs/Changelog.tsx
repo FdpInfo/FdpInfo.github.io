@@ -146,7 +146,7 @@ export function Changelog({ product, versions, sources, issues }: Props) {
       </Scene>
       <div className={styles.bar}>
         <div className="wrap">
-          <SearchField label={text.search} clear={text.clear} value={search} onChange={setSearch} />
+          <SearchField label={text.search} value={search} onChange={setSearch} />
           <div className={styles.filters} role="group" aria-label={text.filter}>
             {filters.map((name) => (
               <button

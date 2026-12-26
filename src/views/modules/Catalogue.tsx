@@ -184,7 +184,6 @@ export function Catalogue({ about: first, commit }: { about: Descriptions; commi
         <div className="wrap">
           <SearchField
             label={text.search}
-            clear={text.clear}
             value={search}
             onChange={setSearch}
             onFocus={() => setWanted(true)}

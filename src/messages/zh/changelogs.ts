@@ -18,7 +18,6 @@ const changelogs: Messages["changelogs"] = {
   count: "{count} 项改动",
   found: "找到 {count} 项",
   none: "没有与“{query}”匹配的内容。",
-  clear: "清除搜索",
   issues: {
     title: "已知问题与近期修复",
     text: "从 {version} 开始记录，其中很多已在本页列出的版本中修复。发现了其他问题？请到 GitHub 上报告。",

@@ -16,7 +16,6 @@ const changelogs = {
   count: "{count} changes",
   found: "{count} found",
   none: "Nothing matches “{query}”.",
-  clear: "Clear search",
   issues: {
     title: "Known issues and recent fixes",
     text: "Tracked since {version}. Many of these are already fixed in the versions on this page. Found something else? Report it on GitHub.",

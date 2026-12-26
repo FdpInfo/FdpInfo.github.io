@@ -7,7 +7,6 @@ const modules: Messages["modules"] = {
   options: "Opções: {count}",
   found: "{count} de {total}",
   none: "Nenhum módulo com “{query}”.",
-  clear: "Limpar busca",
   categories: "Categorias",
   use: "Usar {name}",
   source: "Esta lista vem do código-fonte do cliente, no commit {commit}.",

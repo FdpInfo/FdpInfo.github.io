@@ -5,7 +5,6 @@ const modules = {
   options: "Options: {count}",
   found: "{count} of {total}",
   none: "No module matches “{query}”.",
-  clear: "Clear search",
   categories: "Categories",
   use: "Use {name}",
   source: "This list comes from the source code of the client, at commit {commit}.",

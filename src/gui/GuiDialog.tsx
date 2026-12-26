@@ -1,8 +1,9 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState } from "react";
-import { CloseIcon, SearchIcon } from "@/components/icons";
+import { CloseIcon } from "@/components/icons";
 import { Modal } from "@/components/Modal";
+import { SearchField } from "@/components/SearchField";
 import { Split } from "@/components/Split";
 import { CATEGORIES, MODULES, modulesIn } from "@/lib/client-data";
 import { useT } from "@/lib/i18n/client";
@@ -38,18 +39,7 @@ function FullGui() {
   return (
     <>
       <div className={styles.bar}>
-        <label className={styles.search}>
-          <SearchIcon />
-          <span className="sr">{gui.search}</span>
-          <input
-            type="search"
-            placeholder={gui.search}
-            autoComplete="off"
-            spellCheck="false"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-          />
-        </label>
+        <SearchField label={gui.search} value={text} onChange={setText} />
         <button type="button" className={styles.close} aria-label={nav.close} onClick={() => closeDialog()}>
           <CloseIcon size={24} />
         </button>
