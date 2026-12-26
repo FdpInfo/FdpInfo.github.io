@@ -1,0 +1,45 @@
+import type { Messages } from "@/messages";
+
+const skies: Messages["skies"] = {
+  title: "Elige un cielo",
+  lead: "Julia cambia el cielo de tu Minecraft por uno de estos. Son los shaders del mod, en vivo: arrastra para mirar alrededor, mueve un control y cambia al instante.",
+  list: "Cielos",
+  count: "{count} de {total}",
+  more: "más en Julia",
+  look: "{name}: gira la vista con las flechas del teclado",
+  hint: "Arrastra para mirar alrededor",
+  compass: "N NE E SE S SO O NO",
+  star: "Estrella fugaz",
+  back: "Volver a la vista inicial",
+  play: "Animar el cielo",
+  pause: "Pausar el cielo",
+  settings: "Ajustes",
+  reset: "Restablecer",
+  colors: "Usar los colores del sitio",
+  still: "Este navegador no puede ejecutar los cielos, así que aquí tienes imágenes de ellos. Para verlos en movimiento necesitas WebGL y una tarjeta gráfica.",
+  land: "El terreno de delante se hizo para esta página. En el juego, el cielo está sobre tu propio mundo.",
+  take: {
+    title: "Llévalo al juego",
+    text: "Este código guarda el cielo con tus cambios. Cópialo, abre Presets en el menú de Julia (el icono de capas junto a Settings), pulsa Import code y luego Load.",
+    keep: "Load reemplaza toda tu configuración. Para conservar la tuya, antes escribe un nombre y pulsa Save as new.",
+    copy: "Copiar el código de {name}",
+  },
+  about: {
+    black_hole: "Un agujero negro que curva la luz",
+    aurora_night: "Auroras boreales en una noche estrellada",
+    synthwave: "Atardecer de neón sobre una cuadrícula a toda velocidad",
+    golden_hour: "Un atardecer que nunca termina",
+    the_watcher: "Un ojo gigante hecho de puntos que te observa",
+    void_rift: "Una grieta negra en energía violeta hirviente",
+    firefall: "Fuego que llueve de un cielo en brasas",
+    neon_lotus: "Una flor de luz neón en el horizonte",
+    code_rain: "Símbolos brillantes que caen como lluvia",
+    anime_sky: "Azul intenso con nubes en cel shading",
+    molten_marble: "Mármol rojo líquido que fluye en ondas",
+    kaleidoscope: "Estrellas de neón que florecen en el cielo",
+    cherry_blossom: "Cielo rosa con pétalos al viento",
+    liquid_vortex: "Franjas brillantes que giran en lo alto",
+  },
+};
+
+export default skies;

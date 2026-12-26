@@ -1,0 +1,124 @@
+.cards {
+  grid-area: cards;
+  padding: 0 12px 12px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  margin: 0 -12px 12px;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+  background: linear-gradient(#242424, #1a1a1a);
+}
+
+.head span {
+  color: #b9b5b9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.grid > div {
+  display: contents;
+}
+
+.card,
+.more {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #17161a;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card span {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  padding: 18px 7px 6px;
+  font: 600 0.75rem/1.1 var(--font-gui), system-ui, sans-serif;
+  text-align: left;
+  letter-spacing: -0.01em;
+  background: linear-gradient(transparent, rgb(8 7 9 / 0.48) 46%, rgb(8 7 9 / 0.8));
+}
+
+.card:hover span {
+  background: linear-gradient(transparent, rgb(8 7 9 / 0.96));
+}
+
+.card[aria-checked="true"] {
+  box-shadow: 0 0 0 2px var(--ink-on-dark);
+}
+
+.card[aria-checked="true"] span {
+  padding-block: 5px 6px;
+  color: var(--on);
+  background: linear-gradient(var(--c1), var(--c1-low));
+}
+
+.card[data-changed]::after {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  background: var(--ink-on-dark);
+  outline: 2px solid rgb(8 7 9 / 0.7);
+  content: "";
+}
+
+.more {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  color: #cfcbd1;
+  font: 500 0.75rem/1.2 var(--font-gui), system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+
+.more b {
+  color: #fff;
+  font: 900 1.625rem/1 var(--display);
+}
+
+.more:hover {
+  color: #fff;
+  background: #2b2d32;
+}
+
+@media (min-width: 960px) and (max-width: 1239px) {
+  .card span {
+    padding-inline: 5px;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 959px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 959px) {
+  .cards {
+    grid-area: auto;
+    padding-inline: var(--edge);
+  }
+
+  .head {
+    margin-inline: calc(var(--edge) * -1);
+    padding-inline: var(--edge);
+  }
+}

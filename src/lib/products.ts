@@ -88,7 +88,7 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     changelog: "/julia/changelogs/",
     community: "/julia/#support",
     support: "/julia/#support",
-    play: "/julia/#changes",
+    play: "/julia/#skies",
     tabs: own("/julia/", "#changes"),
   },
   zavz: {

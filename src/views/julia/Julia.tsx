@@ -28,6 +28,7 @@ import {
 } from "@/lib/links";
 import { releaseOf, useBuilds, type BuildState } from "@/lib/useBuilds";
 import styles from "./Julia.module.css";
+import { Skies } from "./skies/Skies";
 
 const MEDIA = [
   { name: "skies", clip: true, width: 480, height: 270 },
@@ -89,6 +90,8 @@ export function Julia() {
           />
         </div>
       </section>
+
+      <Skies />
 
       <section id="changes" className="section">
         <div className="wrap">

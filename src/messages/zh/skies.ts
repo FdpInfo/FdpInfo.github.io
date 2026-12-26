@@ -1,0 +1,45 @@
+import type { Messages } from "@/messages";
+
+const skies: Messages["skies"] = {
+  title: "选一片天空",
+  lead: "Julia 可以把你 Minecraft 世界的天空换成其中任意一种。这些就是模组自带的着色器，正在实时运行：拖动画面环顾四周，移动滑块，天空立刻随之改变。",
+  list: "天空",
+  count: "{count} / {total}",
+  more: "Julia 里还有更多",
+  look: "{name}：用方向键转动视角",
+  hint: "拖动画面，环顾四周",
+  compass: "北 东北 东 东南 南 西南 西 西北",
+  star: "流星",
+  back: "回到初始视角",
+  play: "播放天空",
+  pause: "暂停天空",
+  settings: "设置",
+  reset: "重置",
+  colors: "使用网站配色",
+  still: "此浏览器无法运行这些天空，因此这里显示的是图片。要看到动态效果，需要 WebGL 和显卡支持。",
+  land: "前方的地形是专为本页制作的。在游戏中，天空会出现在你自己的世界上方。",
+  take: {
+    title: "带进游戏",
+    text: "这段代码保存了这片天空和你的改动。复制后，在 Julia 菜单中打开 Presets（Settings 旁边的图层图标），点击 Import code，再点击 Load。",
+    keep: "Load 会替换你的全部设置。想保留现有设置，请先输入名称，再点击 Save as new。",
+    copy: "复制 {name} 的代码",
+  },
+  about: {
+    black_hole: "让光线弯曲的黑洞",
+    aurora_night: "繁星之夜的北极光",
+    synthwave: "飞驰网格之上的霓虹落日",
+    golden_hour: "永不结束的日落",
+    the_watcher: "由网点组成的巨眼，一直盯着你",
+    void_rift: "沸腾的紫色能量中的黑色裂隙",
+    firefall: "火焰从阴燃的天空中如雨落下",
+    neon_lotus: "地平线上绽放的霓虹之光",
+    code_rain: "发光的字符如雨落下",
+    anime_sky: "鲜艳的蓝天与赛璐璐风格的云",
+    molten_marble: "如波浪般流动的红色液态大理石",
+    kaleidoscope: "在天空中绽放的霓虹之星",
+    cherry_blossom: "花瓣飘落的粉色天空",
+    liquid_vortex: "在头顶盘旋的光泽条带",
+  },
+};
+
+export default skies;

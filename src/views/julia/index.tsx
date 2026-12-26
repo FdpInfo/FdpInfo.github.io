@@ -5,12 +5,12 @@ import { juliaJsonLd } from "@/lib/seo";
 import { Julia } from "./Julia";
 
 export async function JuliaView({ locale }: { locale: Locale }) {
-  const [{ julia, check }, { meta }] = await Promise.all([
-    loadMessages(locale, ["julia", "check"]),
+  const [{ julia, check, skies }, { meta }] = await Promise.all([
+    loadMessages(locale, ["julia", "check", "skies"]),
     loadMessages(locale, ["meta"]),
   ]);
   return (
-    <PageMessages messages={{ julia, check }}>
+    <PageMessages messages={{ julia, check, skies }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

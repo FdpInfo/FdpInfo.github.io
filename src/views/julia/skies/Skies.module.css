@@ -1,0 +1,53 @@
+.skies {
+  scroll-margin-top: calc(84px - var(--gap));
+}
+
+.top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 46em);
+  gap: 16px clamp(28px, 5vw, 88px);
+  align-items: end;
+  justify-content: space-between;
+}
+
+.top > p {
+  max-width: none;
+  margin-top: 0;
+}
+
+.piece {
+  position: relative;
+  display: grid;
+  grid-template: "cards view" auto "take view" auto "take set" 1fr / minmax(0, 0.46fr) minmax(0, 1fr);
+  isolation: isolate;
+  margin-top: clamp(20px, 1.9vw, 28px);
+  color: #fff;
+  font: 500 0.8125rem/1.3 var(--font-gui), system-ui, sans-serif;
+  background: var(--gui-set);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c1) 55%, transparent);
+}
+
+.piece :focus-visible {
+  outline-color: #fff;
+}
+
+.land {
+  margin-top: 14px;
+  color: var(--faint);
+  font-size: 1rem;
+}
+
+@media (max-width: 959px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .piece {
+    grid-template: none / minmax(0, 1fr);
+    margin-inline: calc(var(--edge) * -1);
+  }
+
+  .piece > :not(:first-child) :focus-visible {
+    scroll-margin-top: calc(100vw * 9 / 16 + 88px);
+  }
+}

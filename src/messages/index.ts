@@ -11,6 +11,7 @@ import type modules from "./en/modules";
 import type notFound from "./en/notFound";
 import type privacy from "./en/privacy";
 import type refund from "./en/refund";
+import type skies from "./en/skies";
 import type terms from "./en/terms";
 import type tos from "./en/tos";
 import type zavz from "./en/zavz";
@@ -29,6 +30,7 @@ export type Messages = {
   notFound: typeof notFound;
   privacy: typeof privacy;
   refund: typeof refund;
+  skies: typeof skies;
   terms: typeof terms;
   tos: typeof tos;
   zavz: typeof zavz;
