@@ -34,6 +34,9 @@ export type Product = {
   guide: string;
   releases: string;
   changelog: string;
+  community: string;
+  support: string;
+  play: string | null;
   tabs: Tab[];
 };
 
@@ -57,6 +60,9 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     guide: CLIENT_CONTRIBUTING,
     releases: CLIENT_RELEASES,
     changelog: "/changelogs/",
+    community: "/community/",
+    support: "/#support",
+    play: null,
     tabs: [
       { key: "download", path: "/download/" },
       { key: "modules", path: "/modules/" },
@@ -74,6 +80,9 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     guide: JULIA_CONTRIBUTING,
     releases: `${JULIA_REPO}/releases`,
     changelog: "/julia/changelogs/",
+    community: "/julia/#support",
+    support: "/julia/#support",
+    play: "/julia/#changes",
     tabs: own("/julia/", "#changes"),
   },
   zavz: {
@@ -87,6 +96,9 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     guide: ZAVZ_CONTRIBUTING,
     releases: ZAVZ_RELEASES,
     changelog: "/zavz/changelogs/",
+    community: "/zavz/#support",
+    support: "/zavz/#support",
+    play: "/zavz/#install",
     tabs: own("/zavz/", "#features"),
   },
 };

@@ -59,8 +59,13 @@
   color: var(--c1);
   font: 900 clamp(5rem, 24.5vw, 30rem) / 0.72 var(--display);
   text-align: center;
+  text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.word[data-short] {
+  font-size: clamp(8rem, 36vw, 44rem);
 }
 
 .word span {

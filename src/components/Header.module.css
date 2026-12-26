@@ -113,6 +113,7 @@
 
 .tool {
   display: grid;
+  text-decoration: none;
   place-items: center;
   min-width: 44px;
   height: 44px;

@@ -20,6 +20,7 @@ const common: Messages["common"] = {
     language: "语言",
     gui: "打开 ClickGUI",
     rightShift: "右 Shift",
+    tryIt: "试一试",
   },
   support: {
     star: "在 GitHub 点星标",
@@ -28,6 +29,7 @@ const common: Messages["common"] = {
     tab: "在新标签页中打开",
     count: "{done}/{total}",
     got: "成就达成！",
+    known: "先看看已知问题",
     quests: {
       star: {
         title: "点个星标",
@@ -148,21 +150,15 @@ const common: Messages["common"] = {
     open: "打开",
     close: "关闭",
     pages: "页面",
-    sections: "首页板块",
     modules: "模块",
     themes: "主题",
-    links: "链接",
   },
   targets: {
     home: "首页",
     download: "下载",
     modules: "模块",
     changelogs: "更新日志",
-    juliaChangelogs: "Julia 更新日志",
-    zavzChangelogs: "ZAVZ 更新日志",
-    julia: "Julia",
     community: "社区",
-    donate: "捐赠",
     privacy: "隐私政策",
     tos: "服务条款",
     terms: "条款与条件",
@@ -176,7 +172,11 @@ const common: Messages["common"] = {
     source: "源代码",
     bug: "报告 Bug",
     discord: "Discord 服务器",
-    zavz: "ZAVZ",
+    features: "功能",
+    check: "核对你的文件",
+    help: "遇到问题",
+    support: "支持项目",
+    official: "官方页面",
   },
   footer: {
     legal: "法律信息",
@@ -200,6 +200,7 @@ const common: Messages["common"] = {
     copy: "复制",
     copied: "已复制",
     copyFailed: "复制失败",
+    news: "{version} 更新内容",
   },
   clip: {
     play: "播放",

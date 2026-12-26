@@ -5,14 +5,11 @@ export const OWNER = "https://github.com/opZywl";
 
 export const CLIENT_REPO = "https://github.com/SkidderMC/FDPClient";
 export const CLIENT_RELEASES = `${CLIENT_REPO}/releases`;
-export const CLIENT_ISSUES = `${CLIENT_REPO}/issues`;
-export const CLIENT_ISSUE_NEW = `${CLIENT_REPO}/issues/new`;
 export const CLIENT_IDEA = `${CLIENT_REPO}/discussions/new?category=ideas`;
 export const CLIENT_BUG = `${CLIENT_REPO}/issues/new?template=bug_report.md`;
 export const CLIENT_CONTRIBUTORS = `${CLIENT_REPO}/graphs/contributors`;
 export const CLIENT_CONTRIBUTING = `${CLIENT_REPO}/blob/main/docs/NOTECONTRIBUTIONS.md`;
 export const CLIENT_LUNAR_GUIDE = `${CLIENT_REPO}/blob/main/docs/ZAVZ.md#lunar-client-189`;
-export const CLIENT_LICENSE = `${CLIENT_REPO}/blob/main/LICENSE`;
 export const CLIENT_OFFICIAL = `${LUCAS}/archives/fdpclient`;
 export const CLIENT_BUILDS = `${LUCAS}/api/mods/fdpclient/latest-build`;
 

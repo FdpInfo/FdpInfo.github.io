@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { openDialog } from "@/gui/store";
-import { useHref, useT } from "@/lib/i18n/client";
-import { CLIENT_BUG, DISCORD, LUCAS } from "@/lib/links";
-import { PRODUCT_LIST } from "@/lib/products";
+import { useHref, useLocale, useT } from "@/lib/i18n/client";
+import { DISCORD, LUCAS } from "@/lib/links";
+import { PRODUCT_LIST, productAt } from "@/lib/products";
 import styles from "./Footer.module.css";
 import { LanguageLinks } from "./LanguageMenu";
 import { Logo } from "./Logo";
@@ -13,6 +13,8 @@ import { Split } from "./Split";
 export function Footer() {
   const { footer, targets, nav } = useT("common");
   const href = useHref();
+  const { path } = useLocale();
+  const product = productAt(path);
   const pages = (list: [string, string][]) =>
     list.map(([path, label]) => (
       <li key={path}>
@@ -48,13 +50,13 @@ export function Footer() {
         <div>
           <h2>{targets.community}</h2>
           <ul role="list">
-            {pages([["/community/", targets.community]])}
+            {product.community === product.support ? null : pages([[product.community, targets.community]])}
+            {pages([[product.support, targets.support]])}
             {links([
               [DISCORD, "Discord"],
-              [CLIENT_BUG, targets.bug],
+              [product.bug, targets.bug],
               [LUCAS, "lucas-lima.xyz"],
             ])}
-            {pages([["/donate/", targets.donate]])}
           </ul>
         </div>
         <div>
@@ -75,17 +77,25 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <button type="button" className={styles.word} onClick={() => openDialog("gui")} aria-label={`FDP Client: ${nav.gui}`}>
-        <span aria-hidden="true">FDP Client</span>
-      </button>
+      {product.play ? (
+        <Link href={href(product.play)} className={styles.word} aria-label={`${product.name}: ${nav.tryIt}`} data-short="">
+          <span aria-hidden="true">{product.name}</span>
+        </Link>
+      ) : (
+        <button type="button" className={styles.word} onClick={() => openDialog("gui")} aria-label={`${product.name}: ${nav.gui}`}>
+          <span aria-hidden="true">{product.name}</span>
+        </button>
+      )}
       <div className={`wrap ${styles.end}`}>
         <p>
           <Split text={footer.rights} slot={<a href={LUCAS}>Zywl</a>} />
         </p>
         <p>{footer.disclaimer}</p>
-        <p className={styles.hint}>
-          <Split text={footer.hint} slot={<kbd className="key">{nav.rightShift}</kbd>} />
-        </p>
+        {product.play ? null : (
+          <p className={styles.hint}>
+            <Split text={footer.hint} slot={<kbd className="key">{nav.rightShift}</kbd>} />
+          </p>
+        )}
       </div>
     </footer>
   );

@@ -20,6 +20,7 @@ const common: Messages["common"] = {
     language: "Язык",
     gui: "Открыть ClickGUI",
     rightShift: "Правый Shift",
+    tryIt: "Попробовать",
   },
   support: {
     star: "Звезда на GitHub",
@@ -28,6 +29,7 @@ const common: Messages["common"] = {
     tab: "откроется в новой вкладке",
     count: "{done} из {total}",
     got: "Достижение получено!",
+    known: "Сначала посмотрите известные проблемы",
     quests: {
       star: {
         title: "Поставьте звезду",
@@ -148,21 +150,15 @@ const common: Messages["common"] = {
     open: "открыть",
     close: "закрыть",
     pages: "Страницы",
-    sections: "На главной странице",
     modules: "Модули",
     themes: "Темы",
-    links: "Ссылки",
   },
   targets: {
     home: "Главная",
     download: "Скачать",
     modules: "Модули",
     changelogs: "Изменения",
-    juliaChangelogs: "Изменения Julia",
-    zavzChangelogs: "Изменения ZAVZ",
-    julia: "Julia",
     community: "Сообщество",
-    donate: "Донаты",
     privacy: "Политика конфиденциальности",
     tos: "Условия использования сайта",
     terms: "Условия использования клиента",
@@ -176,7 +172,11 @@ const common: Messages["common"] = {
     source: "Исходный код",
     bug: "Сообщить об ошибке",
     discord: "Сервер Discord",
-    zavz: "ZAVZ",
+    features: "Возможности",
+    check: "Проверьте файл",
+    help: "Решение проблем",
+    support: "Как помочь",
+    official: "Официальная страница",
   },
   footer: {
     legal: "Правовая информация",
@@ -200,6 +200,7 @@ const common: Messages["common"] = {
     copy: "Копировать",
     copied: "Скопировано",
     copyFailed: "Не удалось",
+    news: "Что нового в {version}",
   },
   clip: {
     play: "Воспроизвести",

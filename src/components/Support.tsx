@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 import { notify } from "@/gui/store";
 import { asset } from "@/lib/asset";
-import { useT } from "@/lib/i18n/client";
+import { useHref, useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
 import { OWNER } from "@/lib/links";
 import { PRODUCTS, type ProductKey } from "@/lib/products";
@@ -27,6 +28,7 @@ function read(): string[] {
 
 export function Support({ product, stars }: { product: ProductKey; stars?: number }) {
   const { support } = useT("common");
+  const href = useHref();
   const { name, repo, idea, bug, guide } = PRODUCTS[product];
   const [done, setDone] = useState<ReadonlySet<string>>(new Set());
   const links: Record<Quest, string> = { star: repo, follow: OWNER, idea, bug, code: guide };
@@ -71,7 +73,12 @@ export function Support({ product, stars }: { product: ProductKey; stars?: numbe
                 <strong>{support.quests[quest].title}</strong>
                 <span className="sr"> ({support.tab})</span>
               </a>
-              <p>{support.quests[quest].text}</p>
+              <p>
+                {support.quests[quest].text}{" "}
+                {quest === "bug" && product === "fdp" ? (
+                  <Link href={href("/changelogs/#issues")}>{support.known}</Link>
+                ) : null}
+              </p>
             </li>
           ))}
         </ul>

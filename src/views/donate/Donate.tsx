@@ -2,10 +2,10 @@
 
 import { Scene } from "@/components/Scene";
 import { useT } from "@/lib/i18n/client";
-import { CLIENT_CONTRIBUTING, CLIENT_ISSUE_NEW, CLIENT_REPO, LUCAS } from "@/lib/links";
+import { CLIENT_BUG, CLIENT_CONTRIBUTING, CLIENT_REPO, LUCAS } from "@/lib/links";
 import styles from "./Donate.module.css";
 
-const TARGETS = [CLIENT_REPO, CLIENT_ISSUE_NEW, CLIENT_CONTRIBUTING];
+const TARGETS = [CLIENT_REPO, CLIENT_BUG, CLIENT_CONTRIBUTING];
 
 export function Donate() {
   const text = useT("donate");

@@ -20,6 +20,7 @@ const common: Messages["common"] = {
     language: "Idioma",
     gui: "Abrir la ClickGUI",
     rightShift: "Shift derecho",
+    tryIt: "Probar",
   },
   support: {
     star: "Dar estrella en GitHub",
@@ -28,6 +29,7 @@ const common: Messages["common"] = {
     tab: "se abre en una pestaña nueva",
     count: "{done} de {total}",
     got: "¡Logro conseguido!",
+    known: "Mira antes los problemas conocidos",
     quests: {
       star: {
         title: "Dale una estrella",
@@ -148,21 +150,15 @@ const common: Messages["common"] = {
     open: "abrir",
     close: "cerrar",
     pages: "Páginas",
-    sections: "En la página de inicio",
     modules: "Módulos",
     themes: "Temas",
-    links: "Enlaces",
   },
   targets: {
     home: "Inicio",
     download: "Descargar",
     modules: "Módulos",
     changelogs: "Changelog",
-    juliaChangelogs: "Changelog de Julia",
-    zavzChangelogs: "Changelog de ZAVZ",
-    julia: "Julia",
     community: "Comunidad",
-    donate: "Donar",
     privacy: "Política de privacidad",
     tos: "Términos de servicio",
     terms: "Términos y condiciones",
@@ -176,7 +172,11 @@ const common: Messages["common"] = {
     source: "Código fuente",
     bug: "Reportar un bug",
     discord: "Servidor de Discord",
-    zavz: "ZAVZ",
+    features: "Funciones",
+    check: "Revisa tu archivo",
+    help: "Solución de problemas",
+    support: "Cómo ayudar",
+    official: "Página oficial",
   },
   footer: {
     legal: "Legal",
@@ -200,6 +200,7 @@ const common: Messages["common"] = {
     copy: "Copiar",
     copied: "Copiado",
     copyFailed: "Error al copiar",
+    news: "Qué cambia en la {version}",
   },
   clip: {
     play: "Reproducir",

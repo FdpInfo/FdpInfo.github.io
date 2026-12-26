@@ -8,7 +8,8 @@ import { MODULES, THEMES } from "@/lib/client-data";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import { loadDescriptions, type Descriptions } from "@/lib/i18n/descriptions";
 import { fill } from "@/lib/i18n/format";
-import { LINKS, PAGES, SECTIONS, normalize, score, type Target } from "@/lib/search";
+import { PRODUCT_LIST, productAt } from "@/lib/products";
+import { PAGES, PLACES, normalize, score, type Target } from "@/lib/search";
 import { CloseIcon, SearchIcon } from "./icons";
 import { Modal } from "./Modal";
 import styles from "./Palette.module.css";
@@ -23,11 +24,12 @@ type Item = {
 };
 
 const LIMIT = 7;
+const FIRST = 10;
 
 function Search() {
   const common = useT("common");
   const { nav, palette, targets, categories } = common;
-  const { locale } = useLocale();
+  const { locale, path } = useLocale();
   const router = useRouter();
   const href = useHref();
   const id = useId();
@@ -57,13 +59,18 @@ function Search() {
         .filter((item) => item.score > 0)
         .sort((a, b) => b.score - a.score)
         .slice(0, LIMIT);
-    const fromTargets = (list: Target[]): Item[] =>
+    const fromTargets = (list: Target[], owner = ""): Item[] =>
       list.map(({ key, href: url, words }) => ({
-        id: key,
-        label: targets[key],
-        score: query ? score(query, targets[key], words) : 1,
+        id: `${owner}-${key}`,
+        label: owner && key === "home" ? owner : targets[key],
+        score: query ? Math.max(score(query, targets[key], words), key === "home" ? score(query, owner) : 0) : 1,
         run: go(url),
       }));
+    const here = productAt(path);
+    const products = [here, ...PRODUCT_LIST.filter(({ key }) => key !== here.key)].map(({ key, name }) => {
+      const all = fromTargets(PLACES[key], name);
+      return { label: name, items: query ? rank(all) : key === here.key ? all.slice(0, FIRST) : all.slice(0, 1) };
+    });
     const enough = query.length > 2 || /\p{Script=Han}/u.test(query);
     const modules: Item[] = query
       ? MODULES.map(({ name, category }) => ({
@@ -87,13 +94,14 @@ function Search() {
         }))
       : [];
     return [
-      { label: palette.pages, items: rank(fromTargets(query ? PAGES : PAGES.slice(0, 7))) },
+      ...products,
       { label: palette.modules, items: rank(modules) },
       { label: palette.themes, items: rank(themes) },
-      { label: palette.sections, items: rank(fromTargets(SECTIONS)) },
-      { label: palette.links, items: rank(fromTargets(LINKS)) },
-    ].filter(({ items }) => items.length);
-  }, [about, categories, href, palette, query, router, targets]);
+      { label: palette.pages, items: rank(fromTargets(query ? PAGES : PAGES.slice(0, 3))) },
+    ]
+      .filter(({ items }) => items.length)
+      .sort((a, b) => b.items[0].score - a.items[0].score);
+  }, [about, categories, href, palette, path, query, router, targets]);
 
   const items = groups.flatMap((group) => group.items);
   const selected = Math.min(active, items.length - 1);

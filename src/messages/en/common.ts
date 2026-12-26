@@ -18,6 +18,7 @@ const common = {
     language: "Language",
     gui: "Open the ClickGUI",
     rightShift: "Right Shift",
+    tryIt: "Try it",
   },
   support: {
     star: "Star on GitHub",
@@ -26,6 +27,7 @@ const common = {
     tab: "opens in a new tab",
     count: "{done} of {total} done",
     got: "Achievement get!",
+    known: "See the known issues first",
     quests: {
       star: {
         title: "Give it a star",
@@ -146,21 +148,15 @@ const common = {
     open: "open",
     close: "close",
     pages: "Pages",
-    sections: "On the home page",
     modules: "Modules",
     themes: "Themes",
-    links: "Links",
   },
   targets: {
     home: "Home",
     download: "Download",
     modules: "Modules",
     changelogs: "Changelog",
-    juliaChangelogs: "Julia changelog",
-    zavzChangelogs: "ZAVZ changelog",
-    julia: "Julia",
     community: "Community",
-    donate: "Donate",
     privacy: "Privacy policy",
     tos: "Terms of service",
     terms: "Terms & conditions",
@@ -174,7 +170,11 @@ const common = {
     source: "Source code",
     bug: "Report a bug",
     discord: "Discord server",
-    zavz: "ZAVZ",
+    features: "Features",
+    check: "Check your file",
+    help: "Troubleshooting",
+    support: "Ways to help",
+    official: "Official page",
   },
   footer: {
     legal: "Legal",
@@ -198,6 +198,7 @@ const common = {
     copy: "Copy",
     copied: "Copied",
     copyFailed: "Copy failed",
+    news: "What’s new in {version}",
   },
   clip: {
     play: "Play",

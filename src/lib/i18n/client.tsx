@@ -107,8 +107,10 @@ export function I18nProvider({
     (next: Locale) => {
       keepLocale(next);
       const path = window.location.pathname.slice(BASE_PATH.length) || "/";
-      const target = localePath(knownPath(barePath(path)), next);
-      if (target === path) {
+      const page = barePath(path);
+      const known = knownPath(page);
+      const target = localePath(known, next);
+      if (target === path || known !== page.replace(/\/?$/, "/")) {
         dropLanguageParameter();
         void swap(next);
       } else window.location.assign(BASE_PATH + target + window.location.hash);

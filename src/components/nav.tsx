@@ -35,9 +35,9 @@ export function useNav() {
     })),
     {
       key: "community",
-      href: href("/community/"),
+      href: href(product.community),
       label: nav.community,
-      current: path === "/community/",
+      current: path === product.community,
     },
   ];
   return { product, items };

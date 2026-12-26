@@ -79,14 +79,20 @@ export function Header() {
             <GitHubIcon size={22} />
             <span aria-hidden="true">GitHub</span>
           </a>
-          <button
-            type="button"
-            className={`${styles.tool} ${styles.gui}`}
-            aria-label={`${nav.gui} (${nav.rightShift})`}
-            onClick={() => openDialog("gui")}
-          >
-            <span className="key">{nav.rightShift}</span>
-          </button>
+          {product.play ? (
+            <Link className={`${styles.tool} ${styles.gui}`} href={href(product.play)}>
+              <span className="key">{nav.tryIt}</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className={`${styles.tool} ${styles.gui}`}
+              aria-label={`${nav.gui} (${nav.rightShift})`}
+              onClick={() => openDialog("gui")}
+            >
+              <span className="key">{nav.rightShift}</span>
+            </button>
+          )}
           <button
             type="button"
             className={`${styles.tool} ${styles.menu}`}

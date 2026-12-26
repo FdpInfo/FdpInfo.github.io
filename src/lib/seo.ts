@@ -11,6 +11,8 @@ export type { PageName };
 const IMAGES: Partial<Record<PageName, string>> = {
   julia: "/media/julia/og.jpg",
   zavz: "/media/zavz/og.jpg",
+  juliaChangelogs: "/media/julia/og.jpg",
+  zavzChangelogs: "/media/zavz/og.jpg",
 };
 
 const OPEN_GRAPH_LOCALE: Record<Locale, string> = {
