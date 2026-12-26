@@ -71,6 +71,7 @@
 .group ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  grid-auto-flow: row dense;
   gap: 0 clamp(20px, 3vw, 48px);
   margin: 26px 0 0;
   padding: 0;
@@ -88,8 +89,17 @@
   box-shadow: inset 0 3px 0 var(--c1);
 }
 
+.head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
 .group h3 {
+  min-width: 0;
   font: 700 1.125rem/1.35 var(--body);
+  overflow-wrap: anywhere;
   text-transform: none;
 }
 
@@ -111,6 +121,66 @@
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.5;
+}
+
+.more {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  height: 30px;
+  margin-block: -2px;
+  padding: 0 9px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg-2);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.more::before {
+  position: absolute;
+  inset: -8px -6px;
+  content: "";
+}
+
+.more:hover {
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--c1);
+}
+
+.more svg {
+  transition: rotate 0.2s;
+}
+
+.more[aria-expanded="true"] {
+  color: var(--on);
+  background: var(--c1);
+  box-shadow: none;
+}
+
+.more[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+.found {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.group ul > .sheet {
+  grid-column: 1 / -1;
+  margin-bottom: 26px;
+  padding: 22px clamp(16px, 2vw, 28px) 18px;
+  background: var(--bg-2);
+  border-top: 2px solid var(--c1);
 }
 
 .live {

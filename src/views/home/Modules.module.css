@@ -80,7 +80,7 @@
   text-transform: uppercase;
 }
 
-.about span {
+.about p > span {
   display: -webkit-box;
   overflow: hidden;
   line-height: 1.45;
@@ -136,7 +136,7 @@
     min-height: 6.2em;
   }
 
-  .about span {
+  .about p > span {
     -webkit-line-clamp: 3;
   }
 

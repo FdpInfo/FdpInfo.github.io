@@ -2,8 +2,9 @@ import type { Messages } from "@/messages";
 
 const modules: Messages["modules"] = {
   title: "Модули",
-  lead: "Здесь все модули FDP Client с описанием, всего их {count}.",
-  search: "Поиск по названию или описанию",
+  lead: "Здесь все модули FDP Client с описанием, всего их {count}. Откройте любой, чтобы увидеть его настройки: в сумме их {options}.",
+  search: "Поиск модулей и настроек",
+  options: "Настройки: {count}",
   found: "Найдено: {count} из {total}",
   none: "По запросу «{query}» модулей нет.",
   clear: "Очистить поиск",

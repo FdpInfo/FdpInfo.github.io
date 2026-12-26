@@ -7,11 +7,13 @@ export function SearchField({
   clear,
   value,
   onChange,
+  onFocus,
 }: {
   label: string;
   clear: string;
   value: string;
   onChange: (value: string) => void;
+  onFocus?: () => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
   return (
@@ -26,6 +28,7 @@ export function SearchField({
         autoComplete="off"
         spellCheck="false"
         value={value}
+        onFocus={onFocus}
         onChange={(event) => onChange(event.target.value)}
       />
       {value ? (

@@ -5,6 +5,7 @@
   font-family: var(--font-gui), system-ui, sans-serif;
   font-size: 0.8125rem;
   letter-spacing: 0;
+  zoom: var(--gui-scale, 1);
 }
 
 .panel {
@@ -126,8 +127,9 @@
 }
 
 .settings {
-  margin: 0;
-  padding: 9px 10px 11px;
+  display: grid;
+  gap: 11px;
+  padding: 9px 10px 12px;
   color: #d9d6d9;
   font: 400 0.8125rem/1.45 var(--font-text), system-ui, sans-serif;
   background: linear-gradient(rgb(0 0 0 / 0.35), transparent 8px), var(--gui-set);

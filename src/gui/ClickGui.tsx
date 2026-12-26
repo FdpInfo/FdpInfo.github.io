@@ -15,6 +15,8 @@ import { fill } from "@/lib/i18n/format";
 import styles from "./ClickGui.module.css";
 import { CategoryIcon } from "./icons";
 import { LIVE_NAMES, displayName, isActionName } from "./live";
+import { Options } from "./options/Options";
+import { given } from "./options/values";
 import { toggle, useGui } from "./store";
 
 export type PanelData = {
@@ -53,7 +55,7 @@ export function Explanation({
   const here = useHere(total)(name);
   return (
     <>
-      {about[name]}{" "}
+      <span data-about="">{about[name]} </span>
       <em>{here ? fill(gui.here, { text: here }) : gui.onlyGame}</em>
     </>
   );
@@ -74,6 +76,7 @@ function Row({
   const on = useGui((state) => state.on.has(name));
   const gui = useT("common").gui;
   const action = isActionName(name);
+  const settings = useId();
   return (
     <li data-on={on || undefined}>
       <div className={styles.row}>
@@ -97,6 +100,7 @@ function Row({
           type="button"
           className={styles.arrow}
           aria-expanded={open}
+          aria-controls={open ? settings : undefined}
           aria-label={fill(gui.explain, { name: displayName(name) })}
           tabIndex={-1}
           data-live={LIVE_NAMES.has(name) || undefined}
@@ -108,9 +112,12 @@ function Row({
         </button>
       </div>
       {open ? (
-        <p className={styles.settings}>
-          <Explanation name={name} about={props.about} total={props.total} />
-        </p>
+        <div id={settings} className={styles.settings}>
+          <p>
+            <Explanation name={name} about={props.about} total={props.total} />
+          </p>
+          <Options name={name} />
+        </div>
       ) : null}
     </li>
   );
@@ -129,22 +136,31 @@ function Panel({
   const href = useHref();
   const [folded, setFolded] = useState(false);
   const panel = useRef<HTMLElement>(null);
-  const drag = useRef({ x: 0, y: 0, startX: 0, startY: 0, active: false, moved: false });
+  const drag = useRef({
+    x: 0,
+    y: 0,
+    startX: 0,
+    startY: 0,
+    scale: 1,
+    active: false,
+    moved: false,
+  });
 
   const down = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0 || !window.matchMedia(DRAG).matches) return;
     const current = drag.current;
     current.active = true;
     current.moved = false;
-    current.startX = event.clientX - current.x;
-    current.startY = event.clientY - current.y;
+    current.scale = given("ClickGUI", "Scale", 1);
+    current.startX = event.clientX - current.x * current.scale;
+    current.startY = event.clientY - current.y * current.scale;
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const move = (event: ReactPointerEvent) => {
     const current = drag.current;
     if (!current.active || !panel.current) return;
-    const x = event.clientX - current.startX;
-    const y = event.clientY - current.startY;
+    const x = (event.clientX - current.startX) / current.scale;
+    const y = (event.clientY - current.startY) / current.scale;
     if (!current.moved && Math.hypot(x - current.x, y - current.y) < 4) return;
     current.moved = true;
     current.x = x;

@@ -1,7 +1,8 @@
 const modules = {
   title: "Modules",
-  lead: "Every one of the {count} modules in FDP Client, with what it does.",
-  search: "Search by name or by what it does",
+  lead: "All {count} modules in FDP Client and what each one does. Open any of them to see its options, {options} in total.",
+  search: "Search modules and options",
+  options: "Options: {count}",
   found: "{count} of {total}",
   none: "No module matches “{query}”.",
   clear: "Clear search",

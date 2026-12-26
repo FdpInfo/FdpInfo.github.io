@@ -24,7 +24,7 @@ export const PLACES: Record<ProductKey, Target[]> = {
   fdp: [
     { key: "home", href: "/", words: "start landing main inicio início" },
     { key: "download", href: "/download/", words: "get baixar descargar скачать 下载 jar zip forge inject lunar latest build" },
-    { key: "modules", href: "/modules/", words: "list all hacks cheats features combat movement visual lista" },
+    { key: "modules", href: "/modules/", words: "list all hacks cheats features combat movement visual lista options settings values opções opciones настройки 选项 设置" },
     { key: "changelogs", href: "/changelogs/", words: `${NOTES} known issues bugs` },
     { key: "install", href: "/#install", words: `${STEPS} forge inject lunar java` },
     { key: "check", href: "/download/#check", words: HASH },
