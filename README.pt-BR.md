@@ -40,14 +40,14 @@ Read it in <a href="README.md">English</a><br>
 As imagens mostram o site em inglês.
 
 ## A ideia
-O [FDP Client](https://github.com/SkidderMC/FDPClient) é um hacked client gratuito e de código aberto para o Minecraft 1.8.9, e quem já usou lembra do menu. Por isso o site também tem esse menu. Dos 359 módulos do client, 36 também fazem alguma coisa aqui: o Scaffold coloca blocos embaixo do cursor, o XRay mostra o esqueleto da página e o Fullbright é o modo claro.
+O [FDP Client](https://github.com/SkidderMC/FDPClient) é um hacked client gratuito e de código aberto para o Minecraft 1.8.9, e quem já usou lembra do menu. Por isso o site também tem esse menu. Dos 359 módulos do client, 37 também fazem alguma coisa aqui: o Scaffold coloca blocos embaixo do cursor, o XRay mostra o esqueleto da página e o Fullbright é o modo claro.
 
 Aperte o <kbd>Shift direito</kbd>, a mesma tecla do jogo, e os 359 abrem em qualquer página. Cada um abre com as opções de verdade, 5.226 no total, e 78 delas mudam a página: o estilo da mira, a hora do céu, a velocidade dos golpes do KillAura. No Animations, uma espada mostra os oito estilos de bloqueio do client enquanto você mexe.
 
 ## O que tem no site
 | Página | O que tem |
 |---|---|
-| [Início](https://fdpinfo.github.io/pt/) | O ClickGUI sobre uma cena real do jogo, as duas formas de instalar, a roleta de 67 temas, todos os módulos, 15 capas para testar na sua própria skin, um minuto de SkyWars e as dúvidas mais comuns |
+| [Início](https://fdpinfo.github.io/pt/) | O ClickGUI sobre uma cena real do jogo, as duas formas de instalar, a roleta de 67 temas, o HUD Designer com os 20 elementos, todos os módulos, 15 capas para testar na sua própria skin, um minuto de SkyWars e as dúvidas mais comuns |
 | [Download](https://fdpinfo.github.io/pt/download/) | As builds mais recentes do Forge e do Inject, com tamanho, data, commit e SHA-256, o passo a passo e como conferir o arquivo |
 | [Módulos](https://fdpinfo.github.io/pt/modules/) | O que cada um dos 359 módulos faz e todas as opções dele, com busca e categorias |
 | [Changelog](https://fdpinfo.github.io/pt/changelogs/) | Todas as versões desde a B4, com busca, filtros e os problemas conhecidos |
@@ -66,7 +66,7 @@ O site inteiro está em inglês, português, espanhol, russo e chinês simplific
 | Visual | Ambience, Breadcrumbs, ChineseHat, Crosshair, ESP, FireFlies, Fullbright, JumpCircle, NoRender, SmoothCamera, Tracers, XRay e Zoom |
 | Exploit | Ghost, NoPitchLimit (vira a cena do jogo de cabeça para baixo) e Teleport |
 | Other | FakePlayer, Notebot, Spammer e Panic, que desliga tudo |
-| Client | Animations, CapeManager, ClickGUI, HUD e SnakeGame |
+| Client | Animations, CapeManager, ClickGUI, HUD, HudDesigner (leva até o editor) e SnakeGame |
 
 - **Teclado:** <kbd>Shift direito</kbd> abre o ClickGUI, <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> no Mac) busca páginas, módulos e temas, e as setas andam pelo menu.
 - **Cores:** o site começa no Purplin, o roxo do client, e passa sozinho por nove temas. O botão no cabeçalho para a troca, e a roleta deixa escolher um.

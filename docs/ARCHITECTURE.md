@@ -43,6 +43,19 @@ To make one more option change the page, add its name to `acts.ts` and read it w
 
 A module can also show a live preview above its options: add it to `PREVIEWS` in `Options.tsx`. Animations does it with [`src/gui/sword`](../src/gui/sword), a small WebGL view of the sword in the hand. `poses.ts` repeats the math of the client's `Animations.kt` step by step, `mesh.ts` builds the sword from a 16×16 drawing and `hand.ts` paints it.
 
+## HUD Designer
+The home page has the client's HUD editor, with the same 20 elements, options and rules. The code is in [`src/views/home/hud`](../src/views/home/hud):
+
+| File | What it does |
+|---|---|
+| `data.json` | The elements and their options, read from the client's source |
+| `elements/` | Draws each element the way the client does |
+| `geometry.ts` | Turns a place on the screen into the numbers that the client saves, and snaps the elements |
+| `layouts.ts` | The four ready layouts. The first one is the client's default |
+| `state.ts` and `save.ts` | Undo and redo, and the layout kept in the browser |
+
+The editor only loads when the section is near.
+
 ## The skies of Julia
 The page of Julia draws 14 of the mod's skies live, with WebGL. The code is in [`src/views/julia/skies`](../src/views/julia/skies):
 

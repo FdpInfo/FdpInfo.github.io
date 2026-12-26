@@ -38,14 +38,14 @@ Leia em <a href="README.pt-BR.md">português</a><br>
 </table>
 
 ## The idea
-[FDP Client](https://github.com/SkidderMC/FDPClient) is a free, open-source hacked client for Minecraft 1.8.9, and everyone who has used it remembers the menu. So the website has that menu too. Of the client's 359 modules, 36 also do something here: Scaffold places blocks under your cursor, XRay shows the skeleton of the page and Fullbright is the light mode.
+[FDP Client](https://github.com/SkidderMC/FDPClient) is a free, open-source hacked client for Minecraft 1.8.9, and everyone who has used it remembers the menu. So the website has that menu too. Of the client's 359 modules, 37 also do something here: Scaffold places blocks under your cursor, XRay shows the skeleton of the page and Fullbright is the light mode.
 
 Press <kbd>Right Shift</kbd>, the same key as in the game, and all 359 open on any page. Each one opens with its real options, 5,226 in total, and 78 of them change the page: the style of the crosshair, the time of the sky, how fast KillAura hits. In Animations, a sword plays the client's eight blocking styles while you change them.
 
 ## What's inside
 | Page | What is there |
 |---|---|
-| [Home](https://fdpinfo.github.io/) | The ClickGUI over a real game scene, both ways to install, the wheel of 67 themes, every module, 15 capes that you can try on your own skin, one minute of SkyWars and answers to common questions |
+| [Home](https://fdpinfo.github.io/) | The ClickGUI over a real game scene, both ways to install, the wheel of 67 themes, the HUD Designer with its 20 elements, every module, 15 capes that you can try on your own skin, one minute of SkyWars and answers to common questions |
 | [Download](https://fdpinfo.github.io/download/) | The latest Forge and Inject builds, with size, date, commit and SHA-256, the installation steps and how to check the file |
 | [Modules](https://fdpinfo.github.io/modules/) | What each of the 359 modules does and all of its options, with search and categories |
 | [Changelog](https://fdpinfo.github.io/changelogs/) | Every version since B4, with search, filters and the known issues |
@@ -64,7 +64,7 @@ The whole site is in English, Portuguese, Spanish, Russian and Simplified Chines
 | Visual | Ambience, Breadcrumbs, ChineseHat, Crosshair, ESP, FireFlies, Fullbright, JumpCircle, NoRender, SmoothCamera, Tracers, XRay and Zoom |
 | Exploit | Ghost, NoPitchLimit (turns the game view upside down) and Teleport |
 | Other | FakePlayer, Notebot, Spammer and Panic, which turns everything off |
-| Client | Animations, CapeManager, ClickGUI, HUD and SnakeGame |
+| Client | Animations, CapeManager, ClickGUI, HUD, HudDesigner (takes you to the editor) and SnakeGame |
 
 - **Keyboard:** <kbd>Right Shift</kbd> opens the ClickGUI, <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> on a Mac) searches pages, modules and themes, and the arrow keys walk through the menu.
 - **Colors:** the site starts in Purplin, the client's purple, and walks through nine themes by itself. The button in the header stops it, and the wheel lets you pick one.
