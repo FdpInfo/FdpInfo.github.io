@@ -59,7 +59,7 @@ function Name({ option, bench }: { option: Option; bench: Bench }) {
   const { options: text } = useT("common");
   const acts = bench.acts.includes(keyOf(option));
   const found = bench.query && normalize(option.name).includes(bench.query);
-  const parts = option.name.split(/(?<=[a-z\d])(?=[A-Z])|(?<=[-_.])/);
+  const parts = option.name.replace(/([a-z\d])(?=[A-Z])|([-_.])/g, "$&\n").split("\n");
   return (
     <span
       className={styles.name}
