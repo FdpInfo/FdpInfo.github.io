@@ -7,6 +7,7 @@ const home: Messages["home"] = {
     source: "Código-fonte",
     gui: "Este menu funciona. Ligue um módulo e veja a página mudar.",
   },
+  servers: "Servidores de Minecraft",
   numbers:
     "{downloads} downloads, {stars} estrelas e {commits} commits de {people} pessoas. Tudo em código aberto.",
   install: {

@@ -5,6 +5,7 @@ const home = {
     source: "Source code",
     gui: "This menu works. Turn a module on and watch the page.",
   },
+  servers: "Minecraft servers",
   numbers:
     "{downloads} downloads, {stars} stars and {commits} commits by {people} people. All of it in the open.",
   install: {

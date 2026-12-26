@@ -7,6 +7,7 @@ const home: Messages["home"] = {
     source: "源代码",
     gui: "这个菜单真的能用。开启一个模块，看看页面有什么变化。",
   },
+  servers: "Minecraft 服务器",
   numbers:
     "{downloads} 次下载，{stars} 个 Star，{people} 人贡献了 {commits} 次提交。全部公开。",
   install: {

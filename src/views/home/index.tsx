@@ -13,6 +13,7 @@ import { HERO_MODULES } from "./heroPanels";
 import { Install } from "./Install";
 import { Modules } from "./Modules";
 import { Questions } from "./Questions";
+import { Servers } from "./Servers";
 import { Showcase } from "./Showcase";
 import { Statement } from "./Statement";
 import { Themes } from "./Themes";
@@ -58,6 +59,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
         }}
       />
       <Hero about={about} />
+      <Servers />
       <Statement stats={stats} />
       <Duo />
       <Install />

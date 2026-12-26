@@ -7,6 +7,7 @@ const home: Messages["home"] = {
     source: "Исходный код",
     gui: "Это меню работает. Включите модуль, и страница изменится.",
   },
+  servers: "Серверы Minecraft",
   numbers:
     "Скачиваний: {downloads}, звёзд: {stars}, коммитов: {commits}, авторов: {people}. И всё в\u00a0открытую.",
   install: {
