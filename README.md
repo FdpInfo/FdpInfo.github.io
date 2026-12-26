@@ -1,52 +1,150 @@
 <div align="center">
-<h1><a href="https://fdpinfo.github.io/"><img src="docs/assets/fdpinfo-banner.svg" alt="FdpInfo — official FDP Client website" width="100%"></a></h1>
+<a href="https://fdpinfo.github.io/"><img src="docs/assets/fdpinfo-banner.svg" alt="FDP Client over a purple Minecraft sky. A cursor turns on ChineseHat, Zoom and NoPitchLimit in the client's menu, the scene reacts and the theme changes color, until Panic turns everything off" width="100%"></a>
+<h3>The FDP Client website works like the client.</h3>
+<p>Open the ClickGUI, turn a module on and watch the page react.</p>
 
-<p><strong>The official site for FDP Client builds, installation guides, and changelogs.</strong></p>
+<a href="https://fdpinfo.github.io/"><img src="https://img.shields.io/badge/open-fdpinfo.github.io-8036cc?style=flat-square&labelColor=161418" alt="Open fdpinfo.github.io"></a>
+<a href="https://github.com/FdpInfo/FdpInfo.github.io/actions/workflows/deploy.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/FdpInfo/FdpInfo.github.io/deploy.yml?branch=main&label=deploy&color=8036cc&style=flat-square&labelColor=161418" alt="Deploy"></a>
+<img src="https://img.shields.io/badge/languages-5-2b2d32?style=flat-square&labelColor=161418" alt="Five languages">
+<img src="https://img.shields.io/badge/Next.js-15-2b2d32?style=flat-square&labelColor=161418" alt="Next.js 15">
+<img src="https://img.shields.io/badge/TypeScript-5-2b2d32?style=flat-square&labelColor=161418" alt="TypeScript 5">
 
-<a href="https://github.com/FdpInfo/FdpInfo.github.io/actions/workflows/deploy.yml"><img src="https://github.com/FdpInfo/FdpInfo.github.io/actions/workflows/deploy.yml/badge.svg?branch=main" alt="Website build and deploy status"></a>
-<a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-15-a855f7?style=flat-square&labelColor=111827" alt="Next.js 15"></a>
-<a href="https://pages.github.com/"><img src="https://img.shields.io/badge/hosting-GitHub%20Pages-a855f7?style=flat-square&labelColor=111827" alt="Hosted on GitHub Pages"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/website%20license-Proprietary-a855f7?style=flat-square&labelColor=111827" alt="Proprietary website license"></a>
-
-Website · <a href="https://fdpinfo.github.io/">fdpinfo.github.io</a><br>
-Latest builds · <a href="https://fdpinfo.github.io/download/">Forge</a> · <a href="https://fdpinfo.github.io/download/#inject">Inject</a> · <a href="https://fdpinfo.github.io/julia/">Julia</a><br>
-Discord · <a href="https://discord.gg/3XRFGeqEYD">Join the FDP Client community</a><br>
+Download the client: <a href="https://fdpinfo.github.io/download/">Forge</a> · <a href="https://fdpinfo.github.io/download/#inject">Inject</a> <br>
+For the same Minecraft: <a href="https://fdpinfo.github.io/zavz/">ZAVZ</a>, the injector · <a href="https://fdpinfo.github.io/julia/">Julia</a>, the visual mod<br>
+Discord: <a href="https://discord.gg/3XRFGeqEYD">discord.gg/3XRFGeqEYD</a><br>
+Leia em <a href="README.pt-BR.md">português</a><br>
 </div>
 
-## Installing FDP Client
+## Demo
+<table>
+<tr><th width="33%">ClickGUI</th><th width="33%">Themes</th><th width="33%">Capes</th></tr>
+<tr>
+<td align="center"><a href="https://fdpinfo.github.io/"><img src="docs/assets/clickgui.webp" alt="The seven ClickGUI panels open over the page, with the search box and the row of themes" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/#themes"><img src="docs/assets/themes.webp" alt="A wheel with the 67 pairs of colors of the client" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/#capes"><img src="docs/assets/capes.webp" alt="A Minecraft player with the Zywl cape, next to the 15 capes" width="270"></a></td>
+</tr>
+<tr><th>Modules</th><th>Download</th><th>Changelog</th></tr>
+<tr>
+<td align="center"><a href="https://fdpinfo.github.io/modules/"><img src="docs/assets/modules.webp" alt="The list of modules with search and categories" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/download/"><img src="docs/assets/download.webp" alt="The Forge and Inject builds with size, date, commit and SHA-256" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/changelogs/"><img src="docs/assets/changelog.webp" alt="The changelog with search and filters by type of change" width="270"></a></td>
+</tr>
+<tr><th>Julia</th><th>ZAVZ</th><th>On the phone</th></tr>
+<tr>
+<td align="center"><a href="https://fdpinfo.github.io/julia/"><img src="docs/assets/julia.webp" alt="The page of Julia, with a recording of the visual mod" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/zavz/"><img src="docs/assets/zavz.webp" alt="The page of ZAVZ, with a recording of the injector" width="270"></a></td>
+<td align="center"><a href="https://fdpinfo.github.io/"><img src="docs/assets/phone.webp" alt="Home, themes, ZAVZ and capes on four phone screens" width="270"></a></td>
+</tr>
+</table>
 
-Choose the Forge build or FDP Client Inject with ZAVZ. [Installation and download guide](docs/INSTALLING.md).
+## The idea
+[FDP Client](https://github.com/SkidderMC/FDPClient) is a free, open-source hacked client for Minecraft 1.8.9, and everyone who has used it remembers the menu. So the website has that menu too. Of the client's 359 modules, 36 also do something here: Scaffold places blocks under your cursor, XRay shows the skeleton of the page and Fullbright is the light mode.
 
-## Features
+Press <kbd>Right Shift</kbd>, the same key as in the game, and all 359 open on any page.
 
-- **Build downloads** for Forge and FDP Client Inject, with SHA-256 checksums when available. [Downloads](https://fdpinfo.github.io/download/).
-- **Guided setup** for each build, including a ZAVZ walkthrough for Inject. [Inject guide](https://fdpinfo.github.io/download/#install-inject).
-- **Julia**, a visual mod for Minecraft 1.8.9, with its release, latest build, checksums, and setup guide. [Julia](https://fdpinfo.github.io/julia/).
-- **Release notes** with build history and known issues. [Changelogs](https://fdpinfo.github.io/changelogs/).
-- **Search and localization** with Ctrl/Cmd + K search and text in English, Portuguese, Spanish, Simplified Chinese, and Russian.
-- **Related projects** maintained in their own repositories. [FDPClient source and releases](https://github.com/SkidderMC/FDPClient) · [Julia source and releases](https://github.com/opZywl/JuliaVisuals) · [ZAVZ source](https://github.com/opZywl/Zavz) · [ZAVZ downloads](https://lucas-lima.xyz/archives/zavz-inject).
+## What's inside
+| Page | What is there |
+|---|---|
+| [Home](https://fdpinfo.github.io/) | The ClickGUI over a real game scene, both ways to install, the wheel of 67 themes, every module, 15 capes that you can try on your own skin, one minute of SkyWars and answers to common questions |
+| [Download](https://fdpinfo.github.io/download/) | The latest Forge and Inject builds, with size, date, commit and SHA-256, the installation steps and how to check the file |
+| [Modules](https://fdpinfo.github.io/modules/) | What each of the 359 modules does, with search and categories |
+| [Changelog](https://fdpinfo.github.io/changelogs/) | Every version since B4, with search, filters and the known issues |
+| [Julia](https://fdpinfo.github.io/julia/) | A visual mod for the same Minecraft 1.8.9: skies, 3D weapons, trails and a HUD |
+| [ZAVZ](https://fdpinfo.github.io/zavz/) | The injector that loads FDP Client or Julia into an open Minecraft: downloads with SHA-256, step by step and troubleshooting |
+| [Community](https://fdpinfo.github.io/community/) | Discord, GitHub, who makes the client and how to report a bug |
 
-## The staff team
+The whole site is in English, Portuguese, Spanish, Russian and Simplified Chinese.
 
-[Website maintainer and project contacts](docs/TEAM.md).
+### Modules that work here
+| Category | On the page |
+|---|---|
+| Combat | AutoClicker, Criticals, KillAura (hits a training dummy) and SpinBot |
+| Movement | AutoWalk (scrolls by itself), Freeze, HighJump, Speed and Step |
+| Player | QuickTurn and Scaffold |
+| Visual | Ambience, Breadcrumbs, ChineseHat, Crosshair, ESP, FireFlies, Fullbright, JumpCircle, NoRender, SmoothCamera, Tracers, XRay and Zoom |
+| Exploit | Ghost, NoPitchLimit (turns the game view upside down) and Teleport |
+| Other | FakePlayer, Notebot, Spammer and Panic, which turns everything off |
+| Client | Animations, CapeManager, ClickGUI, HUD and SnakeGame |
 
-## Issues
+- **Keyboard:** <kbd>Right Shift</kbd> opens the ClickGUI, <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> on a Mac) searches pages, modules and themes, and the arrow keys walk through the menu.
+- **Colors:** the site starts in Purplin, the client's purple, and walks through nine themes by itself. The button in the header stops it, and the wheel lets you pick one.
+- **Mouse:** drag a panel by its title. Right click a module to read what it does.
+- **Less motion:** if your system asks for reduced motion, the page starts still. The Animations module turns motion on or off at any time.
+- **Lost page:** open an address that doesn't exist and play a round of SnakeGame.
 
-Describe the page or build, what happened, and how to reproduce it. For download or website help, start in the community. Report client or executor bugs in the corresponding repository. [Community](https://fdpinfo.github.io/community/) · [FDPClient issues](https://github.com/SkidderMC/FDPClient/issues) · [ZAVZ issues](https://github.com/opZywl/Zavz/issues) · [Julia issues](https://github.com/opZywl/JuliaVisuals/issues).
+## Getting started
+You need [Git](https://git-scm.com/downloads) and [Node.js 22](https://nodejs.org) or newer.
 
-## License
+```bash
+git clone https://github.com/FdpInfo/FdpInfo.github.io.git
+cd FdpInfo.github.io
+npm ci
+npm run dev
+```
 
-The website code and original assets are proprietary under the [website license](LICENSE). FDPClient and ZAVZ are distributed under their respective GPL-3.0 licenses. [FDPClient license](https://github.com/SkidderMC/FDPClient/blob/main/LICENSE) · [ZAVZ license](https://github.com/opZywl/Zavz/blob/main/LICENSE).
+Then open [localhost:3000](http://localhost:3000). There is no database, no key and no `.env` file: the site shows its last known numbers when GitHub doesn't answer.
 
-## Setting up a workspace
+## How it works
+```mermaid
+flowchart LR
+  C["FDPClient<br>source code"] -- "npm run sync:client" --> D["Modules, themes, capes<br>and descriptions"]
+  D --> B["Next.js<br>static export"]
+  G["GitHub<br>stars, commits, downloads"] -- "on each deploy" --> B
+  B -- "GitHub Actions" --> P["GitHub Pages"]
+  P --> V["Visitor"]
+  L["lucas-lima.xyz<br>latest builds"] -- "live" --> V
+```
 
-Use Node.js 22 and npm to run the site locally. [Workspace setup](docs/WORKSPACE.md).
+- **Client data:** `npm run sync:client` reads the client's own source code, so the names, categories, colors and capes are never typed by hand.
+- **Pages:** all of them are plain HTML files, one set per language, with nothing running on a server.
+- **Builds:** the browser asks for the latest builds when the page opens. A new build of the client appears without publishing the site again.
+- **Effects:** each module that is on becomes a word in `data-mods`, on the `<html>` element. CSS does most of the work from there, and the other effects are one small function each.
+- **Sky:** a small WebGL shader repaints only the sky of each game scene with the colors of the theme. Without WebGL, the scene stays purple.
+- **Languages:** English lives at the root and the others in `/pt/`, `/es/`, `/ru/` and `/zh/`. Each page only carries its own texts.
+
+## Development
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the site for development |
+| `npm run build` | Exports the website to `out/` |
+| `npm run typecheck` | Checks the types |
+| `npm run check:messages` | Makes sure that the five languages have the same texts and fields |
+| `npm run check:assets` | Looks for broken references to files in `out/` |
+| `npm run sync:client -- <folder>` | Updates the client data from an FDPClient checkout |
+
+```
+src/app/                routes, one tree for English and one for the other languages
+src/views/              the content of each page
+src/gui/                ClickGUI, HUD, notifications, themes and the effect of each module
+src/components/         header, footer, search, dialogs and shared pieces
+src/messages/           texts, one folder per language
+src/data/               modules, themes, capes and descriptions read from the client
+src/lib/                builds, changelog, languages, links and search engines
+public/media/           videos, images and icons of the site
+public/database/        lists that the client reads online
+public/pictures/        images that the client reads online
+public/cloud/           fonts that the client downloads
+scripts/                the checks and the sync with the client
+```
+
+Careful with `public/database`, `public/pictures` and `public/cloud`: FDP Client reads those files while the game is open, so they can't be moved or renamed.
+
+Every push to `main` checks the translations, builds the site, looks for broken files and publishes to GitHub Pages.
+
+### Guides
+- **To use the client:** [installation](docs/INSTALLING.md).
+- **To work on the site:** [architecture](docs/ARCHITECTURE.md), [workspace](docs/WORKSPACE.md), [build and deployment](BUILD.md) and [contributing](docs/CONTRIBUTING.md).
+- **Who to talk to:** [team and contacts](docs/TEAM.md).
 
 ## Contributing
+Found a mistake on the site or in a translation? See [how to contribute](docs/CONTRIBUTING.md). Bugs in the client go to [FDPClient](https://github.com/SkidderMC/FDPClient/issues), in the injector to [ZAVZ](https://github.com/opZywl/Zavz/issues) and in the visual mod to [Julia](https://github.com/opZywl/JuliaVisuals/issues).
 
-Check the site in development, run the static build, and include screenshots for visual changes. [Contribution notes](docs/CONTRIBUTING.md) · [Build and deployment](BUILD.md) · [Architecture](docs/ARCHITECTURE.md).
+## License
+The website is proprietary: you can read the code, but not reuse it. See the [license](LICENSE). The names, descriptions, themes and capes of the client come from [FDPClient](https://github.com/SkidderMC/FDPClient), under the [GPL-3.0](https://github.com/SkidderMC/FDPClient/blob/main/LICENSE).
+
+FDP Client is not affiliated with Mojang, Microsoft or Lunar Client. Most public servers forbid hacked clients and can ban your account.
 
 <p align="center">
-<img src="docs/assets/fdp-logo-animated.svg" alt="FDP Client" width="112"><br>
-<sub>Website designed and maintained by <a href="https://lucas-lima.xyz">Lucas Lima (Zywl)</a> · <a href="https://github.com/FdpInfo">FdpInfo on GitHub</a></sub>
+<img src="docs/assets/fdp-logo-animated.svg" alt="The FDP Client mark: a rainbow flower inside three rings, with a violet orbit around it" width="144"><br>
+<sub>Created by <a href="https://lucas-lima.xyz">Lucas Lima (Zywl)</a> · <a href="https://github.com/opZywl">@opZywl</a></sub>
 </p>
