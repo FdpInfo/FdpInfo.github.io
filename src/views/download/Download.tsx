@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
+import { BuildPanel, Builds } from "@/components/Builds";
 import { CopyButton } from "@/components/CopyButton";
 import { FileCheck } from "@/components/FileCheck";
 import { AutoLeave } from "@/components/leave/AutoLeave";
 import { DownloadLink } from "@/components/leave/DownloadLink";
-import { Panel } from "@/components/Panel";
 import { Scene } from "@/components/Scene";
 import { anchor } from "@/lib/anchors";
 import { FDP_BUILDS } from "@/lib/builds";
@@ -31,9 +31,15 @@ function nameOf(state: BuildState): string | null {
   return state.status === "ready" ? state.build.name : null;
 }
 
-type Props = { downloads: number; modules: number; themes: number; newest: string };
+type Props = {
+  downloads: number;
+  modules: number;
+  themes: number;
+  newest: string;
+  beta: boolean;
+};
 
-export function Download({ downloads, modules, themes, newest }: Props) {
+export function Download({ downloads, modules, themes, newest, beta }: Props) {
   const text = useT("download");
   const { build: common } = useT("common");
   const { locale } = useLocale();
@@ -42,9 +48,12 @@ export function Download({ downloads, modules, themes, newest }: Props) {
   const soon = inject.status === "ready" && inject.build.channel === "unavailable";
 
   const news = (state: BuildState) => {
-    const version = releaseOf(state)?.toUpperCase() ?? newest;
+    const release = releaseOf(state)?.toUpperCase();
+    const version = release ?? (beta ? `${newest} beta` : newest);
     return (
-      <Link href={href(`/changelogs/#${anchor(version)}`)}>{fill(common.news, { version })}</Link>
+      <Link href={href(`/changelogs/#${anchor(release ?? newest)}`)}>
+        {fill(common.news, { version })}
+      </Link>
     );
   };
 
@@ -63,48 +72,64 @@ export function Download({ downloads, modules, themes, newest }: Props) {
         <p className="lead">{text.lead}</p>
       </Scene>
       <section className={styles.files}>
-        <div className="wrap">
-          <div className={styles.builds}>
-            <Panel id="forge" title={text.forge.title} icon="/media/forge.webp">
-              <p className={styles.text}>{text.forge.text}</p>
-              <DownloadLink product="fdp" kind="forge">
-                {text.forge.button}
-              </DownloadLink>
-              <p className={styles.how}>
-                <a href="#install-forge">{text.steps}</a>
-                {news(forge)}
-              </p>
+        <div className={`wrap ${styles.over}`}>
+          <Builds>
+            <BuildPanel
+              id="forge"
+              title={text.forge.title}
+              icon="/media/forge.webp"
+              text={text.forge.text}
+              action={
+                <DownloadLink product="fdp" kind="forge">
+                  {text.forge.button}
+                </DownloadLink>
+              }
+              links={
+                <>
+                  <a href="#install-forge">{text.steps}</a>
+                  {news(forge)}
+                </>
+              }
+            >
               <BuildInfo
                 state={forge}
                 copy={text.forge.copy}
                 releases={CLIENT_RELEASES}
                 official={CLIENT_OFFICIAL}
               />
-            </Panel>
-            <Panel id="inject" title={text.inject.title} icon={ZAVZ_ICON}>
-              <p className={styles.text}>{text.inject.text}</p>
-              {soon ? (
-                <button type="button" className="btn" disabled>
-                  {text.inject.soon}
-                </button>
-              ) : (
-                <DownloadLink product="fdp" kind="inject">
-                  {text.inject.button}
-                </DownloadLink>
-              )}
-              <p className={styles.how}>
-                <Link href={href("/zavz/#download")}>{text.inject.zavz}</Link>
-                <a href="#install-inject">{text.steps}</a>
-                {news(inject)}
-              </p>
+            </BuildPanel>
+            <BuildPanel
+              id="inject"
+              title={text.inject.title}
+              icon={ZAVZ_ICON}
+              text={text.inject.text}
+              action={
+                soon ? (
+                  <button type="button" className="btn" disabled>
+                    {text.inject.soon}
+                  </button>
+                ) : (
+                  <DownloadLink product="fdp" kind="inject">
+                    {text.inject.button}
+                  </DownloadLink>
+                )
+              }
+              links={
+                <>
+                  <Link href={href("/zavz/#download")}>{text.inject.zavz}</Link>
+                  <a href="#install-inject">{text.steps}</a>
+                  {news(inject)}
+                </>
+              }
+            >
               <BuildInfo
                 state={inject}
                 copy={text.inject.copy}
                 releases={CLIENT_RELEASES}
                 official={CLIENT_OFFICIAL}
               />
-            </Panel>
-          </div>
+            </BuildPanel>
+          </Builds>
           <p className={styles.count}>
             {fill(text.downloads, { count: number(downloads, locale) })}{" "}
             <a href={CLIENT_RELEASES}>{text.release}</a>

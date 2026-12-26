@@ -11,9 +11,10 @@ export type FileKind =
   | "installer"
   | "portable"
   | "beta";
-export type DirectFile = { kind: FileKind; name: string; size: number | null; url: string };
+type DirectFile = { kind: FileKind; name: string; size: number | null; url: string };
+export type DirectFiles = { files: DirectFile[]; release?: string };
 
-const asked = new Map<ProductKey, Promise<DirectFile[]>>();
+const asked = new Map<ProductKey, Promise<DirectFiles>>();
 
 function ready(build: Build<FileKind> | null): DirectFile[] {
   if (!build?.name || !build.download) return [];
@@ -47,26 +48,30 @@ function kindOf(product: ProductKey, name: string): FileKind {
   return "release";
 }
 
-export async function releasedFiles(product: ProductKey): Promise<DirectFile[]> {
-  const files = await published().catch(() => []);
-  const mine = files.filter((file) => file.product === product);
-  return mine
-    .filter(({ version }) => version === mine[0].version)
-    .map(({ name, version }) => ({
+export async function releasedFiles(product: ProductKey): Promise<DirectFiles> {
+  const all = await published().catch(() => []);
+  const mine = all.filter((file) => file.product === product);
+  const release = mine[0]?.version;
+  const files = mine
+    .filter(({ version }) => version === release)
+    .map(({ name }) => ({
       kind: kindOf(product, name),
       name,
       size: null,
-      url: `${PRODUCTS[product].repo}/releases/download/${encodeURIComponent(version)}/${name}`,
+      url: `${PRODUCTS[product].repo}/releases/download/${encodeURIComponent(release)}/${name}`,
     }));
+  return { files, release };
 }
 
-export function directFiles(product: ProductKey): Promise<DirectFile[]> {
+export function directFiles(product: ProductKey): Promise<DirectFiles> {
   const known = asked.get(product);
   if (known) return known;
-  const files = newest(product)
+  const found = newest(product)
     .catch(() => [])
-    .then((found) => (found.length ? found : releasedFiles(product)));
-  asked.set(product, files);
-  void files.then((found) => found.length || asked.delete(product));
-  return files;
+    .then((files): DirectFiles | Promise<DirectFiles> =>
+      files.length ? { files } : releasedFiles(product)
+    );
+  asked.set(product, found);
+  void found.then(({ files, release }) => (files.length && !release) || asked.delete(product));
+  return found;
 }

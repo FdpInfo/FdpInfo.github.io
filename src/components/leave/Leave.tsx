@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { stayHere, stopLeaving, useGui, type Leaving } from "@/gui/store";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { depart, stayHere, stopLeaving, useGui, type Leaving } from "@/gui/store";
 import { directFiles } from "@/lib/direct";
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
@@ -34,13 +34,17 @@ function useCountdown(held: boolean, onEnd: () => void): number {
   return left;
 }
 
+function stayIfElsewhere({ button, ctrlKey, metaKey, shiftKey }: MouseEvent) {
+  if (button === 1 || ctrlKey || metaKey || shiftKey) window.setTimeout(stopLeaving);
+}
+
 function Trip({ product, corner }: Leaving) {
   const { leave: text } = useT("common");
   const { name, official } = PRODUCTS[product];
   const held = useGui((state) => corner && state.dialog !== null);
   const left = useCountdown(
     held,
-    useCallback(() => window.location.assign(official), [official])
+    useCallback(() => depart(official), [official])
   );
 
   useEffect(() => void directFiles(product), [product]);
@@ -64,7 +68,13 @@ function Trip({ product, corner }: Leaving) {
         <i />
       </div>
       <div className={styles.choice}>
-        <a className="btn" href={official} data-focus="">
+        <a
+          className="btn"
+          href={official}
+          data-focus=""
+          onClick={stayIfElsewhere}
+          onAuxClick={stayIfElsewhere}
+        >
           {text.go}
         </a>
         <button type="button" className="btn btn--plain" onClick={stayHere}>

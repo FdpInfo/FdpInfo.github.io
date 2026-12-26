@@ -114,7 +114,7 @@
 
 .tip {
   grid-column: 1 / -1;
-  min-height: 158px;
+  min-height: 112px;
   margin: 26px calc(clamp(20px, 2.8vw, 40px) * -0.5) -40px;
   padding: 14px 18px 16px;
   color: #bdb8c2;
@@ -183,7 +183,7 @@
   }
 
   .tip {
-    min-height: 190px;
+    min-height: 124px;
   }
 }
 

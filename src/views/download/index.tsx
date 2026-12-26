@@ -11,13 +11,15 @@ export async function DownloadView({ locale }: { locale: Locale }) {
     loadMessages(locale, ["download", "check"]),
     getStats(),
   ]);
+  const [{ name, note }] = getChangelog();
   return (
     <PageMessages messages={{ download, check }}>
       <Download
         downloads={stats.downloads}
         modules={MODULES.length}
         themes={THEMES.length}
-        newest={getChangelog()[0].name}
+        newest={name}
+        beta={/beta/i.test(note)}
       />
     </PageMessages>
   );

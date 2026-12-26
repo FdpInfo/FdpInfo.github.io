@@ -13,6 +13,8 @@ const SCOPES = {
   "release JAR": "scopeRelease",
 } as const satisfies Record<HashScope, string>;
 
+const HALF = 32;
+
 type Props = {
   state: BuildState;
   copy: string;
@@ -75,7 +77,11 @@ export function BuildInfo({ state, copy, releases, official }: Props) {
             {text.checksum} {build.hashScope ? text[SCOPES[build.hashScope]] : null}
           </p>
           <p className={styles.hash}>
-            <code translate="no">{build.sha256}</code>
+            <code translate="no">
+              {build.sha256.slice(0, HALF)}
+              <wbr />
+              {build.sha256.slice(HALF)}
+            </code>
             <CopyButton text={build.sha256} label={copy} />
           </p>
         </>

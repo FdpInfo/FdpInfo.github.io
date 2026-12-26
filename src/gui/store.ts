@@ -53,11 +53,13 @@ const SERVER: State = {
 };
 
 const NOTE_LIFE = 2600;
+const REDUCED = "(prefers-reduced-motion: reduce)";
 const listeners = new Set<() => void>();
 let state = SERVER;
 let noteId = 0;
 let leaveId = 0;
 let changes = 0;
+let departing = false;
 
 function commit(patch: Partial<State>) {
   state = { ...state, ...patch };
@@ -93,11 +95,22 @@ export function useChanging(): boolean {
   return useGui(changing);
 }
 
+const reduced = () => window.matchMedia(REDUCED).matches;
+
 export function calm(): boolean {
-  return (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    !state.on.has("Animations")
-  );
+  return reduced() || !state.on.has("Animations");
+}
+
+function watchReduced(listener: () => void) {
+  const query = window.matchMedia(REDUCED);
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+}
+
+export function useCalm(): boolean {
+  const animations = useOn("Animations");
+  const quiet = useSyncExternalStore(watchReduced, reduced, () => false);
+  return quiet || !animations;
 }
 
 function save(key: string, value: string | null) {
@@ -107,6 +120,23 @@ function save(key: string, value: string | null) {
   } catch {}
 }
 
+function savedMods(): string[] | null {
+  try {
+    const mods = window.localStorage.getItem(MODS_KEY);
+    return mods === null ? null : mods.split(" ").filter((name) => REMEMBERED.has(name));
+  } catch {
+    return null;
+  }
+}
+
+function followTabs({ key }: StorageEvent) {
+  const kept = key === MODS_KEY ? savedMods() : null;
+  if (!kept) return;
+  const on = [...kept, ...[...state.on].filter((name) => !REMEMBERED.has(name))];
+  document.documentElement.dataset.mods = on.join(" ");
+  commit({ on: new Set(on) });
+}
+
 function writeMods(on: ReadonlySet<string>) {
   document.documentElement.dataset.mods = [...on].join(" ");
   save(MODS_KEY, [...on].filter((name) => REMEMBERED.has(name)).join(" "));
@@ -114,13 +144,10 @@ function writeMods(on: ReadonlySet<string>) {
 
 export function boot() {
   if (state.ready) return;
-  const quiet = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let on: readonly string[] = quiet ? QUIET_ON : DEFAULT_ON;
+  const on = savedMods() ?? (reduced() ? QUIET_ON : DEFAULT_ON);
   let theme: string = DEFAULT_THEME;
   let auto = true;
   try {
-    const mods = window.localStorage.getItem(MODS_KEY);
-    if (mods !== null) on = mods.split(" ").filter((name) => REMEMBERED.has(name));
     const saved = window.localStorage.getItem(THEME_KEY)?.split("|")[0];
     if (saved && themeByName(saved)) {
       theme = saved;
@@ -131,6 +158,8 @@ export function boot() {
   bootOptions();
   bootPaint();
   commit({ on: new Set(on), theme, auto, ready: true });
+  window.addEventListener("storage", followTabs);
+  if (!auto && !document.documentElement.style.getPropertyValue("--c1-top")) wear(theme, false);
 }
 
 export function notify(kind: Note["kind"], name: string) {
@@ -231,7 +260,18 @@ export function leave(product: ProductKey, corner = false, kind?: FileKind) {
   });
 }
 
+export function depart(url: string) {
+  departing = true;
+  window.location.assign(url);
+}
+
+function remain() {
+  if (departing) window.stop();
+  departing = false;
+}
+
 export function stayHere() {
+  remain();
   commit({ stayed: true, here: true });
 }
 
@@ -240,6 +280,7 @@ export function filesHere(): boolean {
 }
 
 export function stopLeaving(stayed = true) {
+  remain();
   commit({ leaving: null, stayed, dialog: state.dialog === "leave" ? null : state.dialog });
 }
 

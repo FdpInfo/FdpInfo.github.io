@@ -26,7 +26,7 @@ const download: Messages["download"] = {
     forgeSteps: [
       "安装 Java 8 和 Forge 1.8.9。在 Minecraft 启动器中选择 Forge，启动一次游戏后关闭。",
       "如果是更新，请先删除旧的 FDP Client .jar。",
-      "解压下载的文件，把 FDP Client 的 .jar 放入 %appdata%\\.minecraft 中的 mods 文件夹。",
+      "把 FDP Client 的 .jar 放入 %appdata%\\.minecraft 中的 mods 文件夹。如果下载的是 .zip，请先解压。",
       "再次启动 Forge，按右 Shift 键打开菜单。",
     ],
     inject: "在 Lunar Client 上使用 ZAVZ",

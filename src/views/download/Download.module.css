@@ -7,37 +7,9 @@
   background: var(--bg-2);
 }
 
-.builds {
+.over {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(20px, 2.4vw, 36px);
   margin-top: calc(clamp(60px, 7vw, 112px) * -1);
-}
-
-.text {
-  min-height: 3.2em;
-  margin-bottom: 20px;
-  color: var(--muted);
-}
-
-.builds :global(.btn) {
-  min-height: 62px;
-  font-size: 1.75rem;
-}
-
-.how {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
-  align-self: center;
-  justify-content: center;
-  padding-block: 8px;
-  font-weight: 600;
-}
-
-.how a {
-  padding-block: 6px;
 }
 
 .count {
@@ -110,13 +82,8 @@
 }
 
 @media (max-width: 860px) {
-  .builds,
   .ways,
   .about {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .text {
-    min-height: 0;
   }
 }

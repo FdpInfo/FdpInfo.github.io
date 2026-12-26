@@ -26,7 +26,7 @@ const download: Messages["download"] = {
     forgeSteps: [
       "Instala Java 8 y Forge 1.8.9. En el launcher de Minecraft, elige Forge, abre el juego una vez y ciérralo.",
       "¿Vas a actualizar? Borra antes el .jar anterior de FDP Client.",
-      "Descomprime el archivo descargado y pon el .jar de FDP Client en la carpeta mods, dentro de %appdata%\\.minecraft.",
+      "Pon el .jar de FDP Client en la carpeta mods, dentro de %appdata%\\.minecraft. Si se descargó un .zip, descomprímelo antes.",
       "Abre Forge otra vez y pulsa Shift derecho para ver el menú.",
     ],
     inject: "Con ZAVZ, en Lunar Client",
@@ -52,7 +52,7 @@ const download: Messages["download"] = {
   about: {
     title: "¿Qué es FDP Client?",
     text: "FDP Client es un cliente de hacks gratis y de código abierto para Minecraft 1.8.9. Nació a partir de LiquidBounce, cuando ese proyecto dejó la 1.8.9, y creció hasta convertirse en un cliente independiente, con {modules} módulos, {themes} temas y un menú que puedes arrastrar por la pantalla. Todo el código fuente está en GitHub con licencia GPL-3.0.",
-    ban: "La mayoría de los servidores públicos prohíben los hacks y pueden banear tu cuenta. Úsalo donde esté permitido o con una cuenta que no te importe perder.",
+    ban: "La mayoría de los servidores de Minecraft prohíben los hacks y pueden banear tu cuenta. Úsalo donde esté permitido o con una cuenta que no te importe perder.",
     changes: "Ver las novedades",
     source: "Ver el código fuente",
   },

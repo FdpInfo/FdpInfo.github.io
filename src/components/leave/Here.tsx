@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { stopLeaving, type Leaving } from "@/gui/store";
-import { directFiles, releasedFiles, type DirectFile, type FileKind } from "@/lib/direct";
+import { directFiles, releasedFiles, type DirectFiles, type FileKind } from "@/lib/direct";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
-import { megabytes } from "@/lib/i18n/format";
+import { fill, megabytes } from "@/lib/i18n/format";
 import { PRODUCTS } from "@/lib/products";
 import { DownloadIcon } from "../icons";
 import styles from "./Leave.module.css";
@@ -17,17 +17,21 @@ export function Here({ product, corner, kind }: Leaving) {
   const { leave: text, build: common, nav } = useT("common");
   const { locale } = useLocale();
   const href = useHref();
-  const [files, setFiles] = useState<readonly DirectFile[] | null>(null);
+  const [{ files, release }, setFound] = useState<Partial<DirectFiles>>({});
   const [taken, setTaken] = useState<FileKind | null>(null);
   const head = useRef<HTMLParagraphElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const { home, official, releases } = PRODUCTS[product];
 
   useEffect(() => {
     let current = true;
-    const show = (found: DirectFile[]) => current && setFiles(found);
+    const show = (found: DirectFiles) => {
+      const used = list.current?.querySelector("a:is(:hover, :focus)");
+      if (current && !used) setFound(found);
+    };
     const timer = window.setTimeout(() => {
       void releasedFiles(product).then(
-        (found) => current && found.length && setFiles((now) => now ?? found)
+        (found) => current && found.files.length && setFound((now) => (now.files ? now : found))
       );
     }, SLOW);
     void directFiles(product).then(show);
@@ -56,10 +60,10 @@ export function Here({ product, corner, kind }: Leaving) {
             </Link>
           </p>
         ) : (
-          <p>{text.same}</p>
+          <p>{release ? fill(text.released, { version: release }) : text.same}</p>
         )}
       </div>
-      <div className={styles.files}>
+      <div ref={list} className={styles.files}>
         {files?.map(({ kind: each, name, size, url }) => (
           <a
             key={each}

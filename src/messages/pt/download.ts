@@ -26,7 +26,7 @@ const download: Messages["download"] = {
     forgeSteps: [
       "Instale o Java 8 e o Forge 1.8.9. No launcher do Minecraft, escolha o Forge, abra o jogo uma vez e feche.",
       "Vai atualizar? Apague antes o .jar anterior do FDP Client.",
-      "Extraia o ZIP que você baixou e coloque o .jar do FDP Client na pasta mods, dentro de %appdata%\\.minecraft.",
+      "Coloque o .jar do FDP Client na pasta mods, dentro de %appdata%\\.minecraft. Se veio um .zip, extraia antes.",
       "Abra o Forge de novo e aperte Shift direito para ver o menu.",
     ],
     inject: "Com ZAVZ, no Lunar Client",

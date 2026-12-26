@@ -24,7 +24,7 @@ const download = {
     forgeSteps: [
       "Install Java 8 and Forge 1.8.9. Choose Forge in the Minecraft launcher, open the game once and close it.",
       "Updating? Delete the previous FDP Client .jar first.",
-      "Unzip the download and put the FDP Client .jar in the mods folder, inside %appdata%\\.minecraft.",
+      "Put the FDP Client .jar in the mods folder, inside %appdata%\\.minecraft. If you got a .zip, unzip it first.",
       "Open Forge again and press Right Shift to see the menu.",
     ],
     inject: "With ZAVZ, on Lunar Client",
