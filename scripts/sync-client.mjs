@@ -1,0 +1,118 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const client = process.argv[2];
+if (!client || !existsSync(join(client, "src/main/java/net/ccbluex/liquidbounce"))) {
+  console.error("Usage: node scripts/sync-client.mjs <path to an FDPClient checkout>");
+  process.exit(1);
+}
+
+const DATA = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "data");
+const SOURCE = join(client, "src/main/java/net/ccbluex/liquidbounce");
+const LANG = join(client, "src/main/resources/assets/minecraft/fdpclient/lang");
+const LOCALES = { en: "en_US", pt: "pt_BR", ru: "ru_RU", zh: "zh_CN", es: null };
+
+const read = (path) => readFileSync(path, "utf8");
+const walk = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]
+  );
+const hex = (rgb) => `#${rgb.map((n) => Number(n).toString(16).padStart(2, "0")).join("")}`;
+const block = (text, start) => {
+  const from = text.indexOf(start);
+  if (from < 0) throw new Error(`Not found in the client source: ${start}`);
+  const open = text.indexOf("(", from + start.length - 1);
+  let depth = 0;
+  for (let i = open; i < text.length; i++) {
+    if (text[i] === "(") depth++;
+    if (text[i] === ")" && --depth === 0) return text.slice(open + 1, i);
+  }
+  throw new Error(`Unclosed block: ${start}`);
+};
+const strings = (text) => [...text.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+
+const groups = Object.fromEntries(
+  [...read(join(SOURCE, "features/module/Category.kt")).matchAll(/^\s+([A-Z_]+)\("([^"]+)", "[^"]+"\)[,;]/gm)].map(
+    (match) => [match[1], match[2]]
+  )
+);
+const forced = {};
+const modules = walk(join(SOURCE, "features/module/modules"))
+  .filter((file) => file.endsWith(".kt"))
+  .flatMap((file) => {
+    const source = read(file);
+    return [
+      ...source.matchAll(
+        /object\s+\w+\s*:\s*Module\(\s*"([^"]+)"\s*,\s*Category\.(\w+)(?:\s*,\s*Category\.SubCategory\.(\w+))?/g
+      ),
+    ].map(({ index, 1: name, 2: category, 3: group }) => {
+      const own = block(source.slice(index), "Module(").match(/forcedDescription\s*=\s*"([^"]+)"/);
+      if (own) forced[name] = own[1];
+      return {
+        name,
+        category: category.toLowerCase(),
+        group: groups[group] ?? "General",
+      };
+    });
+  })
+  .sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+
+const themeSource = read(join(SOURCE, "utils/client/ClientThemesUtils.kt"));
+const pairs = {};
+for (const text of [block(themeSource, "val colorMap = mapOf("), themeSource.slice(themeSource.indexOf("fun themeGradient"))]) {
+  for (const match of text.matchAll(
+    /"(\w+)"\s*(?:to|->)\s*Pair\(\s*Color\(([\d,\s]+)\)\s*,\s*Color\(([\d,\s]+)\)\s*\)/g
+  )) {
+    pairs[match[1]] ??= [match[2], match[3]].map((rgb) => hex(rgb.split(",")));
+  }
+}
+const animated = { rainbow: ["#ff0000", "#80ff00"], astolfo: ["#ff66ff", "#66ffff"] };
+const themes = strings(
+  block(read(join(SOURCE, "ui/client/clickgui/sidegui/managers/SideGuiColorManager.kt")), "private val themeColors = arrayOf(")
+).map((name) => {
+  const pair = pairs[name.toLowerCase()] ?? animated[name.toLowerCase()];
+  if (!pair) throw new Error(`Theme without colors: ${name}`);
+  return { name, from: pair[0], to: pair[1], animated: name.toLowerCase() in animated };
+});
+
+const capes = strings(
+  read(join(SOURCE, "ui/client/gui/GuiCapeManager.kt")).match(/"Mode",\s*arrayOf\(([\s\S]*?)\)/)[1]
+);
+
+const flatten = (value, prefix = "") =>
+  Object.entries(value).flatMap(([key, item]) =>
+    item && typeof item === "object" ? flatten(item, `${prefix}${key}.`) : [[`${prefix}${key}`, item]]
+  );
+const official = (locale) =>
+  Object.fromEntries(
+    flatten(JSON.parse(read(join(LANG, `${locale}.json`))))
+      .map(([key, value]) => [key.match(/^(?:translations\.)?module\.([^.]+)\.description$/)?.[1]?.toLowerCase(), value])
+      .filter(([key, value]) => key && value)
+  );
+
+const corrections = JSON.parse(read(join(DATA, "descriptions", "corrections.json")));
+const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
+for (const [locale, file] of Object.entries(LOCALES)) {
+  const path = join(DATA, "descriptions", `${locale}.json`);
+  const known = existsSync(path) ? JSON.parse(read(path)) : {};
+  const fresh = file ? official(file) : {};
+  const result = {};
+  const missing = [];
+  for (const { name } of modules) {
+    const text =
+      corrections[name]?.[locale] ??
+      (locale === "en" ? forced[name] : undefined) ??
+      fresh[name.toLowerCase()] ??
+      known[name];
+    if (text) result[name] = text.trim();
+    else missing.push(name);
+  }
+  writeFileSync(path, json(result));
+  console.log(`${locale}: ${Object.keys(result).length}/${modules.length}${missing.length ? ` missing ${missing.length}` : ""}`);
+}
+
+const commit = execFileSync("git", ["-C", client, "rev-parse", "--short=7", "HEAD"], { encoding: "utf8" }).trim();
+writeFileSync(join(DATA, "client.json"), json({ commit, modules, themes, capes }));
+console.log(`${modules.length} modules, ${themes.length} themes, ${capes.length} capes from ${commit}`);

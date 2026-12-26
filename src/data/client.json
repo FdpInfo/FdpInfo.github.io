@@ -1,0 +1,2200 @@
+{
+  "commit": "50a15b7",
+  "modules": [
+    {
+      "name": "AbortBreaking",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "AiAim",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "Aimbot",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "AirJump",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "AirPlace",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "AirStuck",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "Ambience",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "Anchor",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "Animations",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "AntiAFK",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AntiAim",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "AntiBlind",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "AntiBot",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "AntiBounce",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "AntiCactus",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "AntiCheatDetector",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "AntiCheatMirror",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "AntiExploit",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "AntiFire",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "AntiHunger",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "AntiReducedDebugInfo",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "AntiVoid",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "ArmorFilter",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "ArmorSwap",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "ArrowDodger",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "Aspect",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "AutoAccount",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "AutoAddStaff",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "AutoArmor",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "AutoBlock",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "AutoBow",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "AutoBreak",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoBuff",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoBuild",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "AutoChatGame",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "AutoClicker",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "AutoConfig",
+      "category": "client",
+      "group": "Configs"
+    },
+    {
+      "name": "AutoCrafter",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoDisable",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "AutoDodge",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "AutoEagle",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoEat",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "AutoEnderPearl",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoExtinguish",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoF5",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "AutoFarm",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "AutoFish",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoJump",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "AutoLeave",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoMobHeal",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoPearl",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoPlay",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoPot",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "AutoProjectile",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "AutoQueue",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoRespawn",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoRod",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "AutoShoot",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "AutoShop",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "AutoSoup",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "AutoTool",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoTrap",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "AutoUse",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "AutoWalk",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "AutoWater",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "AutoWeapon",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "AvoidHazards",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "Backtrack",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "BedDefender",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "BedPlates",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "BedProtectionESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "BetterChat",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "BetterInventory",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "BetterTitle",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "Blink",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "BlockBounce",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "BlockESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "BlockIn",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "BlockMarker",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "BlockOverlay",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "BlockTraceESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "BlockTrap",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "BlockWalk",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "BookBot",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "Booster",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "BowBoost",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "BrandSpoofer",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "Breadcrumbs",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "BridgeClickController",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "BugUp",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "CameraView",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "CapeManager",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "Chams",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "ChatControl",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "ChestAura",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "ChestCleaner",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "ChestStealer",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "ChineseHat",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "ChunkAnimator",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "CivBreak",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "ClickGUI",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "ClickTp",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "Clip",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "CombatPearl",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "CombatVisuals",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "CombineMobs",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "ComboCounter",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "CornerTrap",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "Criticals",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "Crosshair",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "CrystalView",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "CustomHitSound",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "CustomModel",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "Damage",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "DamageParticle",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "DankBobbing",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "DashTrail",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "DebugOverlay",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "DebugRecorder",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "DelayRemover",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "Derp",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "Disabler",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "DiscordRPC",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "Eagle",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "EasyPearl",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "EntityControl",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "ESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "ESP2D",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "ExplosionModifier",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "Extinguish",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "FailedScaffold",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "FakeLag",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "FakePlayer",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "FastAccel",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "FastBow",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "FastBreak",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "FastClimb",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "FastPlace",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "FastStop",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "FastUse",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "FightBot",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "FireFlies",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "FlagCheck",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "Flight",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "ForceUnicodeChat",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "ForwardTrack",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "FreeCam",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "FreeLook",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "Freeze",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "Fucker",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "Fullbright",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "FXAA",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "GameDetector",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "GameFixes",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "Gapple",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "Ghost",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "GhostHand",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "Glint",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "GlStateDiffDebugger",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "GommeMode",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "GommeMode2",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "GuiClicker",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "GUICloser",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "HandDerp",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "HeadHitter",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "HealthWarn",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "HideAppearance",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "HideClans",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "HighJump",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "HitBox",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "HitBubbles",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "HitFX",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "HitSelect",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "HoleESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "HoleFiller",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "HUD",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "HudDesigner",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "IceSpeed",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "Ignite",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "InstantStop",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "InventoryCleaner",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "InventoryClicker",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "InventoryTracker",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "InvMove",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "IRC",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "ItemChams",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "ItemESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "ItemPhysics",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "ItemScroller",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "ItemTags",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "ItemTeleport",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "Jesus",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "JumpCircle",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "JumpEffect",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "JumpOnSlime",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "JumpReset",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "KBDisplacement",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "KeepAlive",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "KeepSprint",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "KeepTabList",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "Kick",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "KillAura",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "KillMessage",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "LagRange",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "LightningDetect",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "LineGlyphs",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "LiquidFiller",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "LiquidPlace",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "LogoffSpot",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "LongJump",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "Macros",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "MiddleClick",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "MlgHelper",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "MobOwners",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "MoreCarry",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "MotionBlur",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "MotionModifier",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "MoveHelper",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "MovementRecorder",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "MultiActions",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "MurderDetector",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "MurderMystery",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "NameCollector",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "NameProtect",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "NameTags",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "NewChunks",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "NoBlockInteract",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "NoBob",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "NoBooks",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "NoClip",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "NoEntityInteract",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "NoFall",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "NoFluid",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "NoFOV",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "NoHurtCam",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "NoInterpolation",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "NoJumpDelay",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "NoMiningTrace",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "NoMissCooldown",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "NoPitchLimit",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "NoPlaceDelay",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "NoPush",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "NoRender",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "NoRotateSet",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "NoScreenClosing",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "NoSlotSet",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "NoSlow",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "NoSlowBreak",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "NoSwing",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "Notebot",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "Notifier",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "NoWeb",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "Nuker",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "OverrideRaycast",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "PacketDebugger",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "PacketMine",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "Panic",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "Parkour",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "Particles",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "PerfectHit",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "Phase",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "PingFix",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "PingSpoof",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "Plugins",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "PointerESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "PortalMenu",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "PotionSaver",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "PotionSpoof",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "ProjectileAimbot",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "ProjectilePuncher",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "Projectiles",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "ProphuntESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "ProtectionZones",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "PulseBlink",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "QuickPerspectiveSwap",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "QuickTurn",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "Radar",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "Reach",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "Refill",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "RemoveEffect",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "Replenish",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "ReportHelper",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "ResetVL",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "ResourcePackSpoof",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "ReverseAutoArmor",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "ReverseStep",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "Rotations",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "SafeWalk",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "SaveMoveKeys",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "Scaffold",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "SelfDamage",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "ServerCrasher",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "ServerLag",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "SilentHotbar",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "SilentMurder",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "SkeletonESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "SkinChanger",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "SkinDerp",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "SleepWalker",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "SmartClicking",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "SmartEat",
+      "category": "player",
+      "group": "Assist"
+    },
+    {
+      "name": "SmartRaytrace",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "SmoothCamera",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "SnakeGame",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "SnapTap",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "Sneak",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "Spammer",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "Speed",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "Spider",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "SpinBot",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "Spotify",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "Sprint",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "StaffDetector",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "Step",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "StorageESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "Strafe",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "StrongholdFinder",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "SuperKnockback",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "Surround",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "SwordBlock",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "TabGUI",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "Target",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "TargetArea",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "TargetFocus",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "TargetLock",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "TargetStrafe",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "Teams",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "Teleport",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "TextFieldProtect",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "ThrowPots",
+      "category": "player",
+      "group": "Counterattack"
+    },
+    {
+      "name": "ThrowRod",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "TickBase",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "TimeManipulation",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "Timer",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "TimerRange",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "TimeShift",
+      "category": "exploit",
+      "group": "Extras"
+    },
+    {
+      "name": "TNTBlock",
+      "category": "combat",
+      "group": "Legit"
+    },
+    {
+      "name": "TNTESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "TNTTimer",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "TNTTrails",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "Tracers",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "Trajectories",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "TrueSight",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "Twerk",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "UnlimitedValues",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
+      "name": "VehicleBoost",
+      "category": "movement",
+      "group": "Extras"
+    },
+    {
+      "name": "VehicleControl",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "VehicleOneHit",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "Velocity",
+      "category": "combat",
+      "group": "Rage"
+    },
+    {
+      "name": "VoidESP",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "Vomit",
+      "category": "visual",
+      "group": "Self"
+    },
+    {
+      "name": "WallClimb",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "WaterSpeed",
+      "category": "movement",
+      "group": "Main"
+    },
+    {
+      "name": "Wings",
+      "category": "client",
+      "group": "Client"
+    },
+    {
+      "name": "XRay",
+      "category": "visual",
+      "group": "Overlay"
+    },
+    {
+      "name": "Zoom",
+      "category": "visual",
+      "group": "Self"
+    }
+  ],
+  "themes": [
+    {
+      "name": "FDP",
+      "from": "#ff64ff",
+      "to": "#64ffff",
+      "animated": false
+    },
+    {
+      "name": "Zywl",
+      "from": "#ce3a62",
+      "to": "#d7aba8",
+      "animated": false
+    },
+    {
+      "name": "Water",
+      "from": "#234594",
+      "to": "#6caacf",
+      "animated": false
+    },
+    {
+      "name": "Magic",
+      "from": "#ffb4ff",
+      "to": "#b58bc2",
+      "animated": false
+    },
+    {
+      "name": "DarkNight",
+      "from": "#5d5f5f",
+      "to": "#cbc8cc",
+      "animated": false
+    },
+    {
+      "name": "Sun",
+      "from": "#ff8f00",
+      "to": "#fccd2c",
+      "animated": false
+    },
+    {
+      "name": "Tree",
+      "from": "#129b26",
+      "to": "#4cff66",
+      "animated": false
+    },
+    {
+      "name": "Flower",
+      "from": "#b855c7",
+      "to": "#b68cc3",
+      "animated": false
+    },
+    {
+      "name": "Loyoi",
+      "from": "#ff8300",
+      "to": "#ff837c",
+      "animated": false
+    },
+    {
+      "name": "Cero",
+      "from": "#aa00aa",
+      "to": "#aaffaa",
+      "animated": false
+    },
+    {
+      "name": "May",
+      "from": "#ff50ff",
+      "to": "#ffffff",
+      "animated": false
+    },
+    {
+      "name": "Mint",
+      "from": "#55ff8c",
+      "to": "#55ffff",
+      "animated": false
+    },
+    {
+      "name": "Azure",
+      "from": "#005aff",
+      "to": "#00b4ff",
+      "animated": false
+    },
+    {
+      "name": "Rainbow",
+      "from": "#ff0000",
+      "to": "#80ff00",
+      "animated": true
+    },
+    {
+      "name": "Astolfo",
+      "from": "#ff66ff",
+      "to": "#66ffff",
+      "animated": true
+    },
+    {
+      "name": "Pumpkin",
+      "from": "#ffd8a9",
+      "to": "#f1a662",
+      "animated": false
+    },
+    {
+      "name": "Polarized",
+      "from": "#002040",
+      "to": "#adefd1",
+      "animated": false
+    },
+    {
+      "name": "Sundae",
+      "from": "#1c1c1b",
+      "to": "#ce4a7e",
+      "animated": false
+    },
+    {
+      "name": "Terminal",
+      "from": "#191e19",
+      "to": "#0f9b0f",
+      "animated": false
+    },
+    {
+      "name": "Coral",
+      "from": "#348597",
+      "to": "#f4a896",
+      "animated": false
+    },
+    {
+      "name": "Fire",
+      "from": "#ff2d1e",
+      "to": "#ff7b0f",
+      "animated": false
+    },
+    {
+      "name": "Aqua",
+      "from": "#50ffff",
+      "to": "#50beff",
+      "animated": false
+    },
+    {
+      "name": "Peony",
+      "from": "#ff78ff",
+      "to": "#ffbeff",
+      "animated": false
+    },
+    {
+      "name": "Magics",
+      "from": "#59c173",
+      "to": "#5d26c1",
+      "animated": false
+    },
+    {
+      "name": "EveningSunshine",
+      "from": "#b92b27",
+      "to": "#1565c0",
+      "animated": false
+    },
+    {
+      "name": "LightOrange",
+      "from": "#ffb75e",
+      "to": "#ed8f03",
+      "animated": false
+    },
+    {
+      "name": "Reef",
+      "from": "#00d2ff",
+      "to": "#3a7bd5",
+      "animated": false
+    },
+    {
+      "name": "Amin",
+      "from": "#8e2de2",
+      "to": "#4a00e0",
+      "animated": false
+    },
+    {
+      "name": "MangoPulp",
+      "from": "#f09819",
+      "to": "#edde5d",
+      "animated": false
+    },
+    {
+      "name": "MoonPurple",
+      "from": "#4e54c8",
+      "to": "#8f94fb",
+      "animated": false
+    },
+    {
+      "name": "Aqualicious",
+      "from": "#50c9c3",
+      "to": "#96deda",
+      "animated": false
+    },
+    {
+      "name": "Stripe",
+      "from": "#1fa2ff",
+      "to": "#a6ffcb",
+      "animated": false
+    },
+    {
+      "name": "Shifter",
+      "from": "#bc4e9c",
+      "to": "#f80759",
+      "animated": false
+    },
+    {
+      "name": "Quepal",
+      "from": "#11998e",
+      "to": "#38ef7d",
+      "animated": false
+    },
+    {
+      "name": "Orca",
+      "from": "#44a08d",
+      "to": "#093637",
+      "animated": false
+    },
+    {
+      "name": "SublimeVivid",
+      "from": "#fc466b",
+      "to": "#3f5efb",
+      "animated": false
+    },
+    {
+      "name": "MoonAsteroid",
+      "from": "#0f2027",
+      "to": "#2c5364",
+      "animated": false
+    },
+    {
+      "name": "SummerDog",
+      "from": "#a8ff78",
+      "to": "#78ffd6",
+      "animated": false
+    },
+    {
+      "name": "PinkFlavour",
+      "from": "#800080",
+      "to": "#ffc0cb",
+      "animated": false
+    },
+    {
+      "name": "SinCityRed",
+      "from": "#ed213a",
+      "to": "#93291e",
+      "animated": false
+    },
+    {
+      "name": "Timber",
+      "from": "#fc00ff",
+      "to": "#00dbde",
+      "animated": false
+    },
+    {
+      "name": "PinotNoir",
+      "from": "#4b6cb7",
+      "to": "#182848",
+      "animated": false
+    },
+    {
+      "name": "DirtyFog",
+      "from": "#b993d6",
+      "to": "#8ca6db",
+      "animated": false
+    },
+    {
+      "name": "Piglet",
+      "from": "#ee9ca7",
+      "to": "#ffdde1",
+      "animated": false
+    },
+    {
+      "name": "LittleLeaf",
+      "from": "#76b852",
+      "to": "#8dc26f",
+      "animated": false
+    },
+    {
+      "name": "Nelson",
+      "from": "#f2709c",
+      "to": "#ff9472",
+      "animated": false
+    },
+    {
+      "name": "TurquoiseFlow",
+      "from": "#136a8a",
+      "to": "#267871",
+      "animated": false
+    },
+    {
+      "name": "Purplin",
+      "from": "#6a3093",
+      "to": "#a044ff",
+      "animated": false
+    },
+    {
+      "name": "Martini",
+      "from": "#fdfc47",
+      "to": "#24fe41",
+      "animated": false
+    },
+    {
+      "name": "SoundCloud",
+      "from": "#fe8c00",
+      "to": "#f83600",
+      "animated": false
+    },
+    {
+      "name": "Inbox",
+      "from": "#457fca",
+      "to": "#5691c8",
+      "animated": false
+    },
+    {
+      "name": "Amethyst",
+      "from": "#9d50bb",
+      "to": "#6e48aa",
+      "animated": false
+    },
+    {
+      "name": "Blush",
+      "from": "#b24592",
+      "to": "#f15f79",
+      "animated": false
+    },
+    {
+      "name": "MochaRose",
+      "from": "#f5c2e7",
+      "to": "#f38ba8",
+      "animated": false
+    },
+    {
+      "name": "Crimson",
+      "from": "#c8143c",
+      "to": "#780028",
+      "animated": false
+    },
+    {
+      "name": "Glacier",
+      "from": "#8cdcff",
+      "to": "#2878c8",
+      "animated": false
+    },
+    {
+      "name": "Venom",
+      "from": "#78ff28",
+      "to": "#148c3c",
+      "animated": false
+    },
+    {
+      "name": "Ember",
+      "from": "#ff5a14",
+      "to": "#b41e14",
+      "animated": false
+    },
+    {
+      "name": "Twilight",
+      "from": "#5a28a0",
+      "to": "#dc5ac8",
+      "animated": false
+    },
+    {
+      "name": "Steel",
+      "from": "#788ca0",
+      "to": "#283246",
+      "animated": false
+    },
+    {
+      "name": "Gold",
+      "from": "#ffd25a",
+      "to": "#c88c14",
+      "animated": false
+    },
+    {
+      "name": "Abyss",
+      "from": "#0a143c",
+      "to": "#2850a0",
+      "animated": false
+    },
+    {
+      "name": "Lime",
+      "from": "#b4ff50",
+      "to": "#50c828",
+      "animated": false
+    },
+    {
+      "name": "RoseGlow",
+      "from": "#ff78a0",
+      "to": "#dc2878",
+      "animated": false
+    },
+    {
+      "name": "Cyber",
+      "from": "#00ffc8",
+      "to": "#008cff",
+      "animated": false
+    },
+    {
+      "name": "Lava",
+      "from": "#ff8c00",
+      "to": "#c80000",
+      "animated": false
+    }
+  ],
+  "capes": [
+    "classic",
+    "classic2",
+    "aurora",
+    "forest",
+    "rose",
+    "lavender",
+    "ocean",
+    "modern1",
+    "modern2",
+    "lava",
+    "citrus",
+    "fire",
+    "blue",
+    "abstract",
+    "owner"
+  ]
+}

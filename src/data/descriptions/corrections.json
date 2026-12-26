@@ -1,0 +1,222 @@
+{
+  "Anchor": {
+    "pt": "Trava você na posição atual, cancelando o movimento horizontal."
+  },
+  "AntiExploit": {
+    "ru": "Не даёт серверу крашнуть вас."
+  },
+  "AntiReducedDebugInfo": {
+    "pt": "Impede que o servidor force o modo de debug reduzido, mantendo visíveis as coordenadas do F3 e os dados de entidades."
+  },
+  "ArmorFilter": {
+    "en": "Ranks your armor pieces and drops the worn-out ones.",
+    "pt": "Classifica as suas peças de armadura e descarta as que estão gastas.",
+    "es": "Clasifica tus piezas de armadura y suelta las que están gastadas.",
+    "ru": "Оценивает вашу броню и выбрасывает изношенные части.",
+    "zh": "为你的盔甲排序，并丢弃磨损严重的部件。"
+  },
+  "Aspect": {
+    "pt": "Ajusta a proporção da tela renderizada para esticar ou comprimir a sua visão."
+  },
+  "AutoBuff": {
+    "pt": "Bebe automaticamente as poções benéficas da sua hotbar quando o efeito não está ativo."
+  },
+  "AutoBuild": {
+    "pt": "Constrói automaticamente um padrão de blocos ao seu redor."
+  },
+  "AutoConfig": {
+    "pt": "Baixa e aplica automaticamente uma config para o servidor em que você entra."
+  },
+  "AutoCrafter": {
+    "pt": "Cria automaticamente um item configurado usando a grade de criação."
+  },
+  "AutoF5": {
+    "pt": "Força uma perspectiva de câmera escolhida e volta para a primeira pessoa ao atacar."
+  },
+  "AutoShoot": {
+    "pt": "Carrega e solta o arco automaticamente em alvos próximos."
+  },
+  "AutoTrap": {
+    "pt": "Prende o alvo de combate colocando teia nos pés dele."
+  },
+  "BetterInventory": {
+    "pt": "Melhora a tela de inventário com ajustes como destacar o slot clicado."
+  },
+  "BetterTitle": {
+    "pt": "Personaliza como títulos e subtítulos do servidor são exibidos, incluindo o tempo."
+  },
+  "BlockWalk": {
+    "en": "Lets you walk on water and lava.",
+    "pt": "Permite andar sobre a água e a lava.",
+    "es": "Te permite caminar sobre el agua y la lava.",
+    "ru": "Позволяет ходить по воде и лаве.",
+    "zh": "让你可以在水和岩浆上行走。"
+  },
+  "BugUp": {
+    "en": "Takes you back to the last safe spot after a short fall.",
+    "pt": "Leva você de volta ao último lugar seguro depois de uma queda curta.",
+    "es": "Te devuelve al último lugar seguro después de una caída corta.",
+    "ru": "Возвращает вас на последнее безопасное место после небольшого падения.",
+    "zh": "短距离坠落后，将你送回上一个安全位置。"
+  },
+  "ChestCleaner": {
+    "pt": "Descarta automaticamente itens indesejados de um baú aberto."
+  },
+  "ClickTp": {
+    "pt": "Teleporta você para o bloco que está olhando com uma tecla."
+  },
+  "Crosshair": {
+    "pt": "Renderiza uma mira estática customizável."
+  },
+  "DankBobbing": {
+    "pt": "Aumenta a oscilação da câmera para um balanço exagerado e estilizado."
+  },
+  "DebugOverlay": {
+    "pt": "Mostra diagnósticos de movimento, rotação, rede e servidor em tempo real."
+  },
+  "EasyPearl": {
+    "pt": "Mira a pérola jogada à mão para cair onde você está olhando."
+  },
+  "EntityControl": {
+    "pt": "Permite guiar porcos e cavalos sem sela e ajustar a força do pulo do cavalo.",
+    "es": "Te permite guiar cerdos y caballos sin silla y ajustar la fuerza de salto del caballo.",
+    "ru": "Позволяет управлять свиньями и лошадьми без седла и настраивать силу прыжка лошади.",
+    "zh": "让你无需鞍就能骑控猪和马，并可调节马的跳跃强度。"
+  },
+  "Extinguish": {
+    "pt": "Apaga automaticamente os blocos de fogo próximos."
+  },
+  "Freeze": {
+    "pt": "Mantém você parado, suprimindo os pacotes de movimento enviados e zerando a sua velocidade."
+  },
+  "HandDerp": {
+    "pt": "Aleatoriza a animação local da mão em primeira pessoa."
+  },
+  "HideAppearance": {
+    "pt": "Oculta temporariamente o HUD e os menus do cliente para stream ou emergência."
+  },
+  "HitFX": {
+    "pt": "Gera efeitos de partícula nativos na entidade que você acerta."
+  },
+  "HoleESP": {
+    "pt": "Destaca buracos 1x1 seguros (bedrock/obsidiana) perto de você."
+  },
+  "HoleFiller": {
+    "pt": "Preenche automaticamente os lados abertos do buraco onde você está."
+  },
+  "InventoryTracker": {
+    "pt": "Rastreia e mostra mudanças recentes nos slots do inventário."
+  },
+  "ItemChams": {
+    "pt": "Aplica cor e renderização através de paredes ao item na mão."
+  },
+  "ItemScroller": {
+    "pt": "Segure um botão do mouse e arraste pelos slots para mover cada pilha por onde passar."
+  },
+  "JumpEffect": {
+    "pt": "Solta partículas quando você pula."
+  },
+  "LineGlyphs": {
+    "en": "Draws animated lines that grow through the world around you.",
+    "pt": "Desenha linhas animadas que crescem pelo mundo ao seu redor.",
+    "es": "Dibuja líneas animadas que crecen por el mundo a tu alrededor.",
+    "ru": "Рисует анимированные линии, которые растут в мире вокруг вас.",
+    "zh": "在你周围的世界中绘制不断延伸的动态线条。"
+  },
+  "LiquidFiller": {
+    "pt": "Preenche fontes de água e lava próximas com blocos sólidos."
+  },
+  "LiquidPlace": {
+    "pt": "Permite colocar blocos contra superfícies de líquido como se fossem sólidas."
+  },
+  "NoBlockInteract": {
+    "pt": "Impede interagir com blocos como baús, portas, botões e alavancas."
+  },
+  "NoInterpolation": {
+    "pt": "Desativa a interpolação de posição de outras entidades, fazendo com que elas pulem para as posições do servidor."
+  },
+  "NoPush": {
+    "pt": "Impede que você seja empurrado por blocos e líquidos."
+  },
+  "NoSlowBreak": {
+    "pt": "Restaura a velocidade de mineração no ar, na água e sob fadiga."
+  },
+  "Particles": {
+    "pt": "Exibe partículas quando você ataca uma entidade."
+  },
+  "PortalMenu": {
+    "pt": "Permite abrir telas de inventário/GUI dentro de um portal do Nether."
+  },
+  "ProjectilePuncher": {
+    "pt": "Prevê e rebate as bolas de fogo antes que elas cheguem até você.",
+    "es": "Predice y devuelve a golpes las bolas de fuego antes de que te alcancen.",
+    "ru": "Предугадывает и отбивает летящие огненные шары до того, как они долетят до вас.",
+    "zh": "预判飞来的火球，并在它们碰到你之前将其击回。"
+  },
+  "ProtectionZones": {
+    "pt": "Renderiza caixas de região/proteção configuradas no mundo."
+  },
+  "QuickPerspectiveSwap": {
+    "pt": "Troca a câmera para a terceira pessoa enquanto ativo, com visão traseira opcional."
+  },
+  "Radar": {
+    "pt": "Um HUD de radar circular que mostra jogadores próximos como pontos, girando conforme a direção que você olha."
+  },
+  "Replenish": {
+    "pt": "Reabastece automaticamente o item na mão a partir de uma pilha igual no inventário."
+  },
+  "ResetVL": {
+    "pt": "Reseta o seu nível de violação do anticheat com um truque de pacote."
+  },
+  "ReverseStep": {
+    "pt": "Permite descer degraus e saliências suavemente, puxando você para baixo durante a queda."
+  },
+  "SkinChanger": {
+    "pt": "Troca a sua skin visível pela de outro jogador ou por um arquivo de imagem local."
+  },
+  "SleepWalker": {
+    "en": "Gets you up as soon as you lie down in a bed and closes the sleep screen.",
+    "pt": "Levanta você assim que você deita na cama e fecha a tela de dormir.",
+    "es": "Te levanta en cuanto te acuestas en la cama y cierra la pantalla de dormir.",
+    "ru": "Поднимает вас, как только вы легли в кровать, и закрывает экран сна.",
+    "zh": "你一躺上床就会立刻起身，并关闭睡觉界面。"
+  },
+  "SmoothCamera": {
+    "pt": "Ativa a câmera cinemática padrão para suavizar o movimento da mira."
+  },
+  "Surround": {
+    "pt": "Cerca você com blocos em todos os lados abertos para proteção."
+  },
+  "SwordBlock": {
+    "pt": "Mantém a animação de bloqueio da espada ativa ao atacar."
+  },
+  "TabGUI": {
+    "en": "Changes the player list on Tab: heads, ping, health, order and size.",
+    "pt": "Muda a lista de jogadores do Tab: cabeças, ping, vida, ordem e tamanho.",
+    "es": "Cambia la lista de jugadores del Tab: cabezas, ping, vida, orden y tamaño.",
+    "ru": "Меняет список игроков на Tab: головы, пинг, здоровье, порядок и размер.",
+    "zh": "自定义 Tab 玩家列表：头像、延迟、血量、排序和大小。"
+  },
+  "TargetLock": {
+    "pt": "Trava no seu alvo de combate atual e o mantém selecionado."
+  },
+  "TextFieldProtect": {
+    "pt": "Mascara textos que correspondem aos padrões configurados nos campos de texto para não serem lidos."
+  },
+  "Trajectories": {
+    "pt": "Mostra onde os projéteis vão cair."
+  },
+  "Twerk": {
+    "pt": "Alterna o sneak rapidamente para uma animação de twerk."
+  },
+  "VehicleBoost": {
+    "en": "Pushes the boat, minecart or animal you are riding while you hold forward.",
+    "pt": "Empurra o barco, o carrinho ou o animal que você está montando enquanto você segura a tecla de andar para a frente.",
+    "es": "Empuja el bote, la vagoneta o el animal que montas mientras mantienes pulsada la tecla de avanzar.",
+    "ru": "Толкает лодку, вагонетку или животное, на котором вы едете, пока вы держите клавишу «вперёд».",
+    "zh": "按住前进键时，推动你所乘坐的船、矿车或动物。"
+  },
+  "Vomit": {
+    "pt": "Cospe partículas da boca para um efeito de vômito."
+  }
+}
