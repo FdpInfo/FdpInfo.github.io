@@ -39,7 +39,7 @@ const meta: Messages["meta"] = {
   juliaChangelogs: {
     title: "Julia 更新日志 – 每个版本的变化",
     description:
-      "Julia 的全部更新。Julia 是 Minecraft 1.8.9 的视觉模组，这里列出每个版本带来的动态天空、武器、轨迹和 HUD 选项。",
+      "Julia 的全部更新。Julia 是 Minecraft 1.8.9 的视觉模组，这里列出每个版本带来的动态天空、武器、拖尾和 HUD 选项。",
   },
   zavzChangelogs: {
     title: "ZAVZ 更新日志 – 每个版本的变化",

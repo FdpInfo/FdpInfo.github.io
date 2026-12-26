@@ -64,7 +64,7 @@ const common = {
     moreAria: "See every module in {category}",
     explain: "Options of {name}",
     here: "On this page: {text}",
-    idle: "Point at a module to see what it does. Click to turn it on, right click to open its options.",
+    idle: "Point at a module to see what it does. Click to turn it on, right-click to open its options.",
     idleTouch: "Tap a module to turn it on. The arrow opens its options.",
     keys: "On the keyboard: arrow keys to move, Enter to turn a module on, I to open its options.",
     onlyGame: "Works in the game only.",
@@ -168,7 +168,7 @@ const common = {
   palette: {
     label: "Site search",
     results: "Results",
-    placeholder: "Search pages, modules and themes",
+    placeholder: "Page, module or theme",
     empty: "Nothing found for “{query}”.",
     navigate: "move",
     open: "open",
@@ -208,7 +208,7 @@ const common = {
     legal: "Legal",
     rights: "Designed and developed by {author}.",
     disclaimer:
-      "FDP Client is not affiliated with Mojang, Microsoft or Lunar Client. Minecraft is a trademark of Mojang Synergies AB.",
+      "{name} is not affiliated with Mojang, Microsoft or Lunar Client. Minecraft is a trademark of Mojang Synergies AB.",
     hint: "Press {key} on any page",
   },
   build: {
@@ -226,7 +226,7 @@ const common = {
     copy: "Copy",
     copied: "Copied",
     copyFailed: "Copy failed",
-    news: "What’s new in {version}",
+    news: "What's new in {version}",
   },
   leave: {
     label: "Opening the official page",
@@ -236,6 +236,7 @@ const common = {
     stay: "Stay here",
     here: "Download here",
     same: "These are the same files as on the official page.",
+    released: "These files are from release {version}. The official page has the newest build.",
     started: "Your download is starting.",
     steps: "How to install",
     open: "Open the official page",
@@ -257,7 +258,8 @@ const common = {
   snake: {
     title: "SnakeGame",
     mode: "Difficulty",
-    help: "Arrow keys or swipe. Space starts again.",
+    help: "Arrow keys or WASD. Space starts again.",
+    helpTouch: "Swipe to turn.",
     score: "Score {score}",
     best: "Best {score}",
     start: "Start",

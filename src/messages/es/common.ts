@@ -28,7 +28,7 @@ const common: Messages["common"] = {
     text: "Es gratis y el código está en GitHub. Hay cinco formas de ayudar, y la primera lleva dos segundos.",
     tab: "se abre en una pestaña nueva",
     count: "{done} de {total}",
-    got: "¡Logro conseguido!",
+    got: "¡Logro obtenido!",
     known: "Mira antes los problemas conocidos",
     quests: {
       star: {
@@ -82,7 +82,7 @@ const common: Messages["common"] = {
     none: "Este módulo no tiene opciones.",
     failed: "No se pudieron cargar las opciones.",
     retry: "Reintentar",
-    reset: "Volver a los valores originales",
+    reset: "Restablecer",
     acts: "cambia esta página",
     hidden: "Aparecen al elegir otra cosa: {count}",
     from: "{name}, desde",
@@ -109,7 +109,7 @@ const common: Messages["common"] = {
     client: "Cliente",
   },
   here: {
-    AutoClicker: "mantén pulsado el botón del ratón y hace clic sin parar.",
+    AutoClicker: "mantén pulsado el botón del mouse y el módulo hace clic sin parar.",
     Criticals: "cada clic suelta estrellas.",
     KillAura: "golpea a un muñeco de pruebas hasta que cae.",
     SpinBot: "el logo y el jugador empiezan a girar.",
@@ -170,7 +170,7 @@ const common: Messages["common"] = {
   palette: {
     label: "Búsqueda en el sitio",
     results: "Resultados",
-    placeholder: "Buscar páginas, módulos y temas",
+    placeholder: "Página, módulo o tema",
     empty: "Sin resultados para “{query}”.",
     navigate: "navegar",
     open: "abrir",
@@ -210,7 +210,7 @@ const common: Messages["common"] = {
     legal: "Legal",
     rights: "Diseñado y desarrollado por {author}.",
     disclaimer:
-      "FDP Client no tiene relación con Mojang, Microsoft ni Lunar Client. Minecraft es una marca registrada de Mojang Synergies AB.",
+      "{name} no tiene relación con Mojang, Microsoft ni Lunar Client. Minecraft es una marca registrada de Mojang Synergies AB.",
     hint: "Pulsa {key} en cualquier página",
   },
   build: {
@@ -238,6 +238,7 @@ const common: Messages["common"] = {
     stay: "Quedarme aquí",
     here: "Descargar aquí",
     same: "Son los mismos archivos de la página oficial.",
+    released: "Estos archivos son de la versión {version}. La página oficial tiene la build más reciente.",
     started: "La descarga está empezando.",
     steps: "Cómo instalar",
     open: "Abrir la página oficial",
@@ -259,7 +260,8 @@ const common: Messages["common"] = {
   snake: {
     title: "SnakeGame",
     mode: "Dificultad",
-    help: "Usa las flechas o desliza el dedo. Espacio para empezar de nuevo.",
+    help: "Flechas o WASD. Espacio para empezar de nuevo.",
+    helpTouch: "Desliza el dedo para girar.",
     score: "Puntos: {score}",
     best: "Récord: {score}",
     start: "Empezar",

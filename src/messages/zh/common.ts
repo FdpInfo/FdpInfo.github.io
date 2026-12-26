@@ -23,16 +23,16 @@ const common: Messages["common"] = {
     tryIt: "试一试",
   },
   support: {
-    star: "在 GitHub 点星标",
+    star: "在 GitHub 点 Star",
     title: "帮助 {name} 成长",
     text: "项目免费，代码就在 GitHub 上。有五种支持方式，第一种只需两秒。",
     tab: "在新标签页中打开",
     count: "{done}/{total}",
-    got: "成就达成！",
+    got: "获得成就！",
     known: "先看看已知问题",
     quests: {
       star: {
-        title: "点个星标",
+        title: "点个 Star",
         text: "让其他玩家知道这个项目仍在更新。",
       },
       follow: {
@@ -210,7 +210,7 @@ const common: Messages["common"] = {
     legal: "法律信息",
     rights: "由 {author} 设计和开发。",
     disclaimer:
-      "FDP Client 与 Mojang、Microsoft 和 Lunar Client 均无关联。Minecraft 是 Mojang Synergies AB 的商标。",
+      "{name} 与 Mojang、Microsoft 和 Lunar Client 均无关联。Minecraft 是 Mojang Synergies AB 的商标。",
     hint: "在任意页面按 {key} 键",
   },
   build: {
@@ -238,6 +238,7 @@ const common: Messages["common"] = {
     stay: "留在本页",
     here: "在此下载",
     same: "与官方页面上的文件完全相同。",
+    released: "这些文件来自 {version} 版本。最新构建在官方页面。",
     started: "下载即将开始。",
     steps: "安装方法",
     open: "打开官方页面",
@@ -259,7 +260,8 @@ const common: Messages["common"] = {
   snake: {
     title: "SnakeGame",
     mode: "难度",
-    help: "方向键或滑动控制，空格键重新开始。",
+    help: "方向键或 WASD 控制，空格键重新开始。",
+    helpTouch: "滑动屏幕转向。",
     score: "得分 {score}",
     best: "最高分 {score}",
     start: "开始",

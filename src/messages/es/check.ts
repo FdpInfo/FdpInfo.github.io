@@ -2,7 +2,7 @@ import type { Messages } from "@/messages";
 
 const check: Messages["check"] = {
   title: "Revisa tu archivo",
-  lead: "Suelta aquí cualquier archivo de FDP Client, Julia o ZAVZ y mira qué versión es. Lo lee tu propio ordenador y no se sube nada.",
+  lead: "Suelta aquí cualquier archivo de FDP Client, Julia o ZAVZ y mira qué versión es. Lo lee tu PC y no se sube nada.",
   slot: "Elegir un archivo para revisar",
   idle: {
     name: "Casilla vacía",
@@ -23,7 +23,7 @@ const check: Messages["check"] = {
   },
   unknown: {
     name: "Archivo desconocido",
-    text: "No coincide con ninguno de los {count} archivos publicados hasta hoy. Bórralo y descárgalo de nuevo desde esta web.",
+    text: "No coincide con ninguno de los {count} archivos publicados hasta hoy. Bórralo y descárgalo de nuevo desde este sitio.",
   },
   zip: "Si este .jar salió de un .zip, suelta el .zip.",
   offline: {

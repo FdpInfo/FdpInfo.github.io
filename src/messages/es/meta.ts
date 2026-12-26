@@ -4,7 +4,7 @@ const meta: Messages["meta"] = {
   home: {
     title: "FDP Client – Cliente de hacks gratis para Minecraft 1.8.9",
     description:
-      "Descarga FDP Client, el hacked client gratis y de código abierto para Minecraft 1.8.9. Cientos de módulos, 67 temas y builds para Forge y Lunar Client.",
+      "Descarga FDP Client, el cliente de hacks gratis y de código abierto para Minecraft 1.8.9. Cientos de módulos, 67 temas y builds para Forge y Lunar Client.",
   },
   download: {
     title: "Descargar FDP Client para Minecraft 1.8.9 (Forge y Lunar)",

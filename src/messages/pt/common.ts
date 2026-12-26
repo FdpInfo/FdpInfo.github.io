@@ -28,7 +28,7 @@ const common: Messages["common"] = {
     text: "É grátis, e o código está no GitHub. São cinco jeitos de ajudar, e o primeiro leva dois segundos.",
     tab: "abre em uma nova aba",
     count: "{done} de {total}",
-    got: "Conquista desbloqueada!",
+    got: "Conquista realizada!",
     known: "Veja antes os problemas conhecidos",
     quests: {
       star: {
@@ -91,7 +91,7 @@ const common: Messages["common"] = {
     sword: "Prévia da espada",
     hit: "Bater",
     block: "Bloquear",
-    math: "A espada se mexe com as mesmas contas do client.",
+    math: "A espada se mexe com as mesmas contas do cliente.",
     color: {
       shade: "Saturação e brilho",
       hue: "Matiz",
@@ -170,7 +170,7 @@ const common: Messages["common"] = {
   palette: {
     label: "Busca no site",
     results: "Resultados",
-    placeholder: "Buscar páginas, módulos e temas",
+    placeholder: "Página, módulo ou tema",
     empty: "Nenhum resultado para “{query}”.",
     navigate: "navegar",
     open: "abrir",
@@ -210,7 +210,7 @@ const common: Messages["common"] = {
     legal: "Termos e políticas",
     rights: "Projetado e desenvolvido por {author}.",
     disclaimer:
-      "O FDP Client não tem vínculo com a Mojang, a Microsoft nem o Lunar Client. Minecraft é uma marca registrada da Mojang Synergies AB.",
+      "O {name} não tem vínculo com a Mojang, a Microsoft nem o Lunar Client. Minecraft é uma marca registrada da Mojang Synergies AB.",
     hint: "Aperte {key} em qualquer página",
   },
   build: {
@@ -238,6 +238,7 @@ const common: Messages["common"] = {
     stay: "Ficar aqui",
     here: "Baixar por aqui",
     same: "São os mesmos arquivos da página oficial.",
+    released: "Estes arquivos são da versão {version}. A página oficial tem a build mais nova.",
     started: "O download está começando.",
     steps: "Como instalar",
     open: "Abrir a página oficial",
@@ -259,7 +260,8 @@ const common: Messages["common"] = {
   snake: {
     title: "SnakeGame",
     mode: "Dificuldade",
-    help: "Use as setas ou deslize o dedo. Aperte Espaço para jogar de novo.",
+    help: "Setas ou WASD. Espaço para jogar de novo.",
+    helpTouch: "Deslize o dedo para virar.",
     score: "Pontos {score}",
     best: "Recorde {score}",
     start: "Começar",
