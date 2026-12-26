@@ -42,14 +42,14 @@ As imagens mostram o site em inglês.
 ## A ideia
 O [FDP Client](https://github.com/SkidderMC/FDPClient) é um hacked client gratuito e de código aberto para o Minecraft 1.8.9, e quem já usou lembra do menu. Por isso o site também tem esse menu. Dos 359 módulos do client, 36 também fazem alguma coisa aqui: o Scaffold coloca blocos embaixo do cursor, o XRay mostra o esqueleto da página e o Fullbright é o modo claro.
 
-Aperte o <kbd>Shift direito</kbd>, a mesma tecla do jogo, e os 359 abrem em qualquer página.
+Aperte o <kbd>Shift direito</kbd>, a mesma tecla do jogo, e os 359 abrem em qualquer página. Cada um abre com as opções de verdade, 5.226 no total, e 78 delas mudam a página: o estilo da mira, a hora do céu, a velocidade dos golpes do KillAura.
 
 ## O que tem no site
 | Página | O que tem |
 |---|---|
 | [Início](https://fdpinfo.github.io/pt/) | O ClickGUI sobre uma cena real do jogo, as duas formas de instalar, a roleta de 67 temas, todos os módulos, 15 capas para testar na sua própria skin, um minuto de SkyWars e as dúvidas mais comuns |
 | [Download](https://fdpinfo.github.io/pt/download/) | As builds mais recentes do Forge e do Inject, com tamanho, data, commit e SHA-256, o passo a passo e como conferir o arquivo |
-| [Módulos](https://fdpinfo.github.io/pt/modules/) | O que cada um dos 359 módulos faz, com busca e categorias |
+| [Módulos](https://fdpinfo.github.io/pt/modules/) | O que cada um dos 359 módulos faz e todas as opções dele, com busca e categorias |
 | [Changelog](https://fdpinfo.github.io/pt/changelogs/) | Todas as versões desde a B4, com busca, filtros e os problemas conhecidos |
 | [Julia](https://fdpinfo.github.io/pt/julia/) | Um mod visual para o mesmo Minecraft 1.8.9: céus, armas 3D, rastros e um HUD |
 | [ZAVZ](https://fdpinfo.github.io/pt/zavz/) | O injetor que carrega o FDP Client ou o Julia em um Minecraft aberto: downloads com SHA-256, passo a passo e solução de problemas |
@@ -70,7 +70,7 @@ O site inteiro está em inglês, português, espanhol, russo e chinês simplific
 
 - **Teclado:** <kbd>Shift direito</kbd> abre o ClickGUI, <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> no Mac) busca páginas, módulos e temas, e as setas andam pelo menu.
 - **Cores:** o site começa no Purplin, o roxo do client, e passa sozinho por nove temas. O botão no cabeçalho para a troca, e a roleta deixa escolher um.
-- **Mouse:** arraste um painel pelo título. Clique com o botão direito num módulo para ler o que ele faz.
+- **Mouse:** arraste um painel pelo título. Clique com o botão direito num módulo para ler o que ele faz e mudar as opções.
 - **Menos movimento:** se o seu sistema pede menos movimento, a página começa parada. O módulo Animations liga ou desliga o movimento quando você quiser.
 - **Página perdida:** abra um endereço que não existe e jogue uma partida de SnakeGame.
 
@@ -89,7 +89,7 @@ Depois abra [localhost:3000](http://localhost:3000). Não há banco de dados, ch
 ## Como funciona
 ```mermaid
 flowchart LR
-  C["FDPClient<br>código-fonte"] -- "npm run sync:client" --> D["Módulos, temas, capas<br>e descrições"]
+  C["FDPClient<br>código-fonte"] -- "npm run sync:client" --> D["Módulos, opções, temas,<br>capas e descrições"]
   D --> B["Next.js<br>exportação estática"]
   G["GitHub<br>estrelas, commits, downloads"] -- "a cada deploy" --> B
   B -- "GitHub Actions" --> P["GitHub Pages"]
@@ -97,7 +97,7 @@ flowchart LR
   L["lucas-lima.xyz<br>builds mais recentes"] -- "ao vivo" --> V
 ```
 
-- **Dados do client:** o `npm run sync:client` lê o próprio código do client. Nomes, categorias, cores e capas nunca são digitados à mão.
+- **Dados do client:** o `npm run sync:client` lê o próprio código do client. Nomes, categorias, opções, cores e capas nunca são digitados à mão.
 - **Páginas:** todas são arquivos HTML prontos, um conjunto por idioma, sem nada rodando em servidor.
 - **Builds:** o navegador pergunta pelas builds mais recentes quando a página abre. Uma build nova do client aparece sem publicar o site de novo.
 - **Efeitos:** cada módulo ligado vira uma palavra em `data-mods`, no elemento `<html>`. O CSS faz a maior parte do trabalho a partir daí, e os outros efeitos são uma função pequena cada.
@@ -123,6 +123,7 @@ src/messages/           textos, uma pasta por idioma
 src/data/               módulos, temas, capas e descrições lidos do client
 src/lib/                builds, changelog, idiomas, links e buscadores
 public/media/           vídeos, imagens e ícones do site
+public/options/         opções de cada módulo, lidas do client
 public/database/        listas que o client lê online
 public/pictures/        imagens que o client lê online
 public/cloud/           fontes que o client baixa

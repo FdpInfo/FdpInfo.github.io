@@ -12,6 +12,7 @@ The website is a Next.js 15 project with the App Router, React 19 and TypeScript
 | [`src/data`](../src/data) | Modules, themes, capes and descriptions, written by `npm run sync:client` |
 | [`src/lib`](../src/lib) | Builds, changelog, GitHub numbers, languages, links, search and metadata |
 | [`public/media`](../public/media) | Videos, images and icons of the site |
+| [`public/options`](../public/options) | Options of every module, one file per category, written by `npm run sync:client` |
 
 `public/database`, `public/pictures` and `public/cloud` are not part of the site. FDP Client reads them while the game is open, so their addresses can't change. The loose `.html` files in `public` keep old links working.
 
@@ -27,6 +28,19 @@ A small script in the `<head>` applies the saved modules and theme before the fi
 
 To add a module to the page, put its name in [`live.ts`](../src/gui/live.ts), write what it does under `here` in [`common.ts`](../src/messages/en/common.ts) in the five languages, and add its CSS or its function.
 
+## Module options
+The options are the client's own, with the same names, limits and conditions. The browser downloads the file of a category only when someone opens one of its modules. The code is in [`src/gui/options`](../src/gui/options):
+
+| File | What it does |
+|---|---|
+| `Options.tsx` | Draws the switches, sliders, lists and colors in the ClickGUI and on the modules page |
+| `when.ts` | Decides which options show up, with the conditions read from the client |
+| `values.ts` | Keeps what the visitor changed, saved in the browser |
+| `acts.ts` | Lists the options that change the page, marked with a small square |
+| `paint.ts` | Turns those options into CSS variables on the `<html>` element |
+
+To make one more option change the page, add its name to `acts.ts` and read it with `given()` where the effect is drawn, or turn it into a variable in `paint.ts`.
+
 ## Themes
 The 67 pairs of colors come from the client. From each pair, [`theme.ts`](../src/lib/theme.ts) derives the button shade, the text that goes on it and the accent for text on dark and light backgrounds, always with enough contrast to read.
 
@@ -35,7 +49,7 @@ The 67 pairs of colors come from the client. From each pair, [`theme.ts`](../src
 npm run sync:client -- ../FDPClient
 ```
 
-The script reads the Kotlin source and the language files of a [FDPClient](https://github.com/SkidderMC/FDPClient) checkout and rewrites `src/data`. Texts that the client gets wrong, or doesn't translate, live in [`corrections.json`](../src/data/descriptions/corrections.json) and always win.
+The script reads the Kotlin source and the language files of a [FDPClient](https://github.com/SkidderMC/FDPClient) checkout and rewrites `src/data` and `public/options`. The Kotlin reader is in [`scripts/client`](../scripts/client). Texts that the client gets wrong, or doesn't translate, live in [`corrections.json`](../src/data/descriptions/corrections.json) and always win.
 
 ## Languages
 - English has no prefix. On an English address, the page checks the saved language or the browser's and swaps the texts before showing them. The address of a translated page always wins.
