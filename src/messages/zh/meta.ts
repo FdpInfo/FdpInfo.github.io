@@ -36,6 +36,16 @@ const meta: Messages["meta"] = {
     description:
       "下载 ZAVZ：免费开源的注入器，可以把 FDP Client 或 Julia 加载到正在运行的 Minecraft 1.8.9 中。提供安装版和便携版，附 SHA-256 校验值。",
   },
+  juliaChangelogs: {
+    title: "Julia 更新日志 – 每个版本的变化",
+    description:
+      "Julia 的全部更新。Julia 是 Minecraft 1.8.9 的视觉模组，这里列出每个版本带来的动态天空、武器、轨迹和 HUD 选项。",
+  },
+  zavzChangelogs: {
+    title: "ZAVZ 更新日志 – 每个版本的变化",
+    description:
+      "ZAVZ 的全部更新。ZAVZ 是 Windows 上免费开源的 Minecraft 1.8.9 模组注入器，这里列出每个版本新增和修复的内容，以及接下来的更新。",
+  },
   donate: {
     title: "支持 FDP Client",
     description: "FDP Client 是免费的。看看你能怎样帮助这个项目。",

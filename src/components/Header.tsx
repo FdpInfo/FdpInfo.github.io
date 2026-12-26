@@ -10,32 +10,14 @@ import styles from "./Header.module.css";
 import { MenuIcon, SearchIcon } from "./icons";
 import { LanguageMenu } from "./LanguageMenu";
 import { Logo } from "./Logo";
-import { Tag } from "./Tag";
-
-export const NAV = [
-  { key: "download", path: "/download/" },
-  { key: "modules", path: "/modules/" },
-  { key: "changelog", path: "/changelogs/" },
-  { key: "julia", path: "/julia/", icon: "/media/julia/icon.webp" },
-  { key: "zavz", path: "/zavz/", icon: "/media/zavz/icon.webp" },
-  { key: "community", path: "/community/" },
-] as const;
-
-export function NavLabel({ item }: { item: (typeof NAV)[number] }) {
-  const { nav } = useT("common");
-  if (!("icon" in item)) return nav[item.key];
-  return (
-    <>
-      <img src={asset(item.icon)} width={26} height={26} alt="" />
-      {nav[item.key]} <Tag>{nav.new}</Tag>
-    </>
-  );
-}
+import { NavLabel, useNav } from "./nav";
 
 export function Header() {
   const { nav } = useT("common");
   const { path } = useLocale();
   const href = useHref();
+  const { product, items } = useNav();
+  const own = product.key !== "fdp";
   const mark = useRef<HTMLSpanElement>(null);
   const [scrolled, setScrolled] = useState(false);
 
@@ -54,14 +36,24 @@ export function Header() {
       <header className={styles.header} data-scrolled={scrolled || undefined}>
         <Link href={href("/")} className={styles.brand} aria-label={nav.home} data-plain="">
           <Logo className={styles.logo} />
-          <span aria-hidden="true">FDP Client</span>
+          {own ? null : <span aria-hidden="true">FDP Client</span>}
         </Link>
+        {own ? (
+          <Link
+            href={href(product.home)}
+            className={`${styles.brand} ${styles.product}`}
+            aria-current={path === product.home ? "page" : undefined}
+          >
+            <img src={asset(product.icon)} width={30} height={30} alt="" />
+            {product.name}
+          </Link>
+        ) : null}
         <nav className={styles.nav} aria-label={nav.label}>
-          {NAV.map((item) => (
+          {items.map((item) => (
             <Link
               key={item.key}
-              href={href(item.path)}
-              aria-current={path === item.path ? "page" : undefined}
+              href={item.href}
+              aria-current={item.current ? "page" : undefined}
             >
               <NavLabel item={item} />
             </Link>

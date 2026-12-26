@@ -10,6 +10,8 @@ export const PATHS: Record<PageName, string> = {
   community: "/community/",
   julia: "/julia/",
   zavz: "/zavz/",
+  juliaChangelogs: "/julia/changelogs/",
+  zavzChangelogs: "/zavz/changelogs/",
   donate: "/donate/",
   privacy: "/privacy/",
   tos: "/tos/",

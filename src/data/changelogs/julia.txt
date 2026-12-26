@@ -1,0 +1,24 @@
+# b2 (Dec 24, 2026)
+> Sky and air
++ 35 animated skies, from liquid marble to code rain, or a picture of yours
++ Ambience with wind, snow, fireflies, petals, aurora and 7 more styles
+> Weapons and hands
++ 36 weapons, smooth or as 3D pixel art, with inspects and dual wield
++ Import your own models from .obj, .bbmodel, .json and .vox files
++ Glow around the held item or the bare hand
+> Movement and combat
++ 24 trails and 24 effects where you land or jump
++ 24 effects on the players you hit and 24 when you defeat one
++ 20 decorative effects around the player you are aiming at
++ Color, amount and look of the crit and sharpness particles
++ Motion blur with fading trails, camera blur or both
+> HUD
++ WaterMark, a dynamic island with FPS, ping, time and more
++ Crosshair, scoreboard, tab list, chat, nametags and hotbar
++ Drag each element to where you want it
+> Menu
++ Live previews for most of the styles
++ Search a setting in every section at once with Ctrl+Shift+F
++ Presets you can save or copy as a code to send to a friend
+> Where it runs
++ One .jar for Forge 1.8.9 and, with ZAVZ, for Lunar Client 1.8.9

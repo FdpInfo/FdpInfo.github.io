@@ -17,6 +17,8 @@ export const PAGES: Target[] = [
   { key: "changelogs", href: "/changelogs/", words: "updates versions notes releases history known issues bugs novidades novedades" },
   { key: "julia", href: "/julia/", words: "visual mod skies weapons trails hud visuals" },
   { key: "zavz", href: "/zavz/", words: "injector inject injetor inyector lunar badlion jar windows exe load dll инжектор 注入" },
+  { key: "juliaChangelogs", href: "/julia/changelogs/", words: "julia updates versions notes releases history novidades novedades" },
+  { key: "zavzChangelogs", href: "/zavz/changelogs/", words: "zavz injector updates versions notes releases history novidades novedades" },
   { key: "community", href: "/community/", words: "discord github help team staff support" },
   { key: "donate", href: "/donate/", words: "support money doar donar" },
   { key: "privacy", href: "/privacy/", words: "gdpr data cookies legal" },

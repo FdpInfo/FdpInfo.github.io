@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { ProductKey } from "./products";
 
 export const CHANGE_TYPES = ["added", "fixed", "changed", "removed"] as const;
 export type ChangeType = (typeof CHANGE_TYPES)[number];
@@ -19,8 +20,8 @@ const SIGNS: Record<string, ChangeType> = {
   "-": "removed",
 };
 
-function lines(name: string): string[] {
-  const file = join(process.cwd(), "public", "database", name);
+function lines(name: string, folder = "public/database"): string[] {
+  const file = join(process.cwd(), folder, name);
   return readFileSync(file, "utf8")
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -31,14 +32,14 @@ function note(text: string): string {
   return text.replace(/^\((.*)\)$/, "$1").replace(/:$/, "").trim();
 }
 
-export function getChangelog(): Version[] {
+function parse(all: string[], heading: RegExp): Version[] {
   const versions: Version[] = [];
   let version: Version | null = null;
   let group: ChangeGroup | null = null;
-  for (const line of lines("changelogs.txt")) {
-    const head = line.match(/^~\s*B(\d+)\b\s*(.*)$/);
+  for (const line of all) {
+    const head = line.match(heading);
     if (head) {
-      version = { name: `B${head[1]}`, note: note(head[2]), count: 0, groups: [] };
+      version = { name: head[1], note: note(head[2]), count: 0, groups: [] };
       versions.push(version);
       group = null;
       continue;
@@ -60,6 +61,12 @@ export function getChangelog(): Version[] {
     version.count++;
   }
   return versions;
+}
+
+export function getChangelog(product: ProductKey = "fdp"): Version[] {
+  return product === "fdp"
+    ? parse(lines("changelogs.txt"), /^~\s*(B\d+)\b\s*(.*)$/)
+    : parse(lines(`${product}.txt`, "src/data/changelogs"), /^#\s*(\S+)\s*(.*)$/);
 }
 
 export function getIssues(): { version: string; items: string[] } {

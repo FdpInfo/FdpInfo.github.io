@@ -1,12 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Scene } from "@/components/Scene";
 import { SearchField } from "@/components/SearchField";
+import { asset } from "@/lib/asset";
 import type { ChangeType, Version } from "@/lib/changelog";
-import { useLocale, useT } from "@/lib/i18n/client";
+import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import { fill, number } from "@/lib/i18n/format";
-import { CLIENT_ISSUE_NEW, CLIENT_RELEASES } from "@/lib/links";
+import { PRODUCT_LIST, PRODUCTS, type ProductKey } from "@/lib/products";
 import styles from "./Changelog.module.css";
 
 const SIGNS: Record<ChangeType, string> = {
@@ -44,11 +46,15 @@ function select(versions: Version[], filter: Filter, query: string): Version[] {
 }
 
 type Props = {
+  product: ProductKey;
   versions: Version[];
-  issues: { version: string; items: string[] };
+  issues?: { version: string; items: string[] };
 };
 
-export function Changelog({ versions, issues }: Props) {
+export function Changelog({ product, versions, issues }: Props) {
+  const { name: owner, issue, releases } = PRODUCTS[product];
+  const own = product !== "fdp";
+  const href = useHref();
   const text = useT("changelogs");
   const { locale } = useLocale();
   const [search, setSearch] = useState("");
@@ -57,6 +63,11 @@ export function Changelog({ versions, issues }: Props) {
   const filtered = filter !== "all" || query !== "";
   const shown = useMemo(() => select(versions, filter, query), [versions, filter, query]);
   const total = versions.reduce((sum, { count }) => sum + count, 0);
+  const filters = FILTERS.filter(
+    (name) =>
+      name === "all" ||
+      versions.some(({ groups }) => groups.some(({ items }) => items.some(({ type }) => type === name)))
+  );
   const found = shown.reduce((sum, { count }) => sum + count, 0);
 
   useEffect(() => {
@@ -72,17 +83,29 @@ export function Changelog({ versions, issues }: Props) {
   return (
     <>
       <Scene name="sunset">
-        <h1 className="title">{text.title}</h1>
+        <h1 className="title">
+          {own ? <span className={styles.owner}>{owner}</span> : null} {text.title}
+        </h1>
         <p className="lead">
-          {fill(text.lead, { changes: number(total, locale), versions: versions.length })}{" "}
+          {own
+            ? fill(text.leadOf, { name: owner })
+            : fill(text.lead, { changes: number(total, locale), versions: versions.length })}{" "}
           {locale === "en" ? null : text.original}
         </p>
+        <nav className={styles.products} aria-label={text.products}>
+          {PRODUCT_LIST.map(({ key, name, icon, changelog }) => (
+            <Link key={key} href={href(changelog)} aria-current={key === product ? "page" : undefined}>
+              <img src={asset(icon)} width={24} height={24} alt="" />
+              {name}
+            </Link>
+          ))}
+        </nav>
       </Scene>
       <div className={styles.bar}>
         <div className="wrap">
           <SearchField label={text.search} clear={text.clear} value={search} onChange={setSearch} />
           <div className={styles.filters} role="group" aria-label={text.filter}>
-            {FILTERS.map((name) => (
+            {filters.map((name) => (
               <button
                 key={name}
                 type="button"
@@ -107,8 +130,8 @@ export function Changelog({ versions, issues }: Props) {
               {name}
             </a>
           ))}
-          <a href="#issues">{text.issues.title}</a>
-          <a href={CLIENT_RELEASES}>{text.releases}</a>
+          {issues ? <a href="#issues">{text.issues.title}</a> : null}
+          <a href={releases}>{text.releases}</a>
         </nav>
         <div className={styles.versions}>
           {shown.length ? null : (
@@ -143,18 +166,20 @@ export function Changelog({ versions, issues }: Props) {
               ))}
             </details>
           ))}
-          <section id="issues" className={styles.issues}>
-            <h2>{text.issues.title}</h2>
-            <p>
-              {fill(text.issues.text, { version: issues.version })}{" "}
-              <a href={CLIENT_ISSUE_NEW}>{text.issues.report}</a>
-            </p>
-            <ul lang="en">
-              {issues.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </section>
+          {issues ? (
+            <section id="issues" className={styles.issues}>
+              <h2>{text.issues.title}</h2>
+              <p>
+                {fill(text.issues.text, { version: issues.version })}{" "}
+                <a href={issue}>{text.issues.report}</a>
+              </p>
+              <ul lang="en">
+                {issues.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </div>
       </div>
     </>

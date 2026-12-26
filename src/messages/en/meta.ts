@@ -34,6 +34,16 @@ const meta = {
     description:
       "Download ZAVZ, the free and open-source injector that loads FDP Client or Julia into a running Minecraft 1.8.9. Installer and portable, with SHA-256.",
   },
+  juliaChangelogs: {
+    title: "Julia Changelog – What’s New in Each Version",
+    description:
+      "Every change in Julia, the visual mod for Minecraft 1.8.9: the animated skies, weapons, trails and HUD options that came with each version.",
+  },
+  zavzChangelogs: {
+    title: "ZAVZ Changelog – What’s New in Each Version",
+    description:
+      "Every change in ZAVZ, the free and open-source mod injector for Minecraft 1.8.9 on Windows: what each version added and fixed, and what comes next.",
+  },
   donate: {
     title: "Support FDP Client",
     description: "FDP Client is free. See how you can help the project.",

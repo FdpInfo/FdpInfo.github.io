@@ -41,6 +41,22 @@
   text-transform: uppercase;
 }
 
+.brand:has(+ .product) {
+  margin-right: 0;
+}
+
+.product::before {
+  margin-left: 12px;
+  content: "/";
+  opacity: 0.45;
+}
+
+.product img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
 .nav {
   display: flex;
   height: 100%;

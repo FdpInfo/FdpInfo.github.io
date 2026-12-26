@@ -1,3 +1,43 @@
+.owner {
+  color: var(--ink-on-dark);
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.products a {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgb(12 11 13 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.products a:hover {
+  border-color: var(--c1);
+}
+
+.products a[aria-current] {
+  color: var(--on);
+  background: linear-gradient(var(--c1), var(--c1-low));
+  border-color: transparent;
+}
+
+.products img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
 .bar {
   --added: #63d992;
   --fixed: #7cbcff;

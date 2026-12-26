@@ -1,0 +1,27 @@
+# Next (in the source code, not released yet)
+> Loading
++ Lists the Forge and Lunar Client games that are open as soon as ZAVZ starts
++ Loads FDPClient Inject into Forge, with the same .jar used on Lunar Client
+* Finds any open Minecraft window, including Forge ones titled "Minecraft 1.8.9"
+* Keeps the Lunar loader when you pick a Lunar Client game from the list
+
+# v1.0.0 (Nov 15, 2026)
+> FDPClient Inject
++ Its own project, separate from Julia, with a picker for the .jar file
++ A watcher that loads the current Lunar bundle before Minecraft starts, with no extra launch argument
+* Works with the current FDPClient Inject and refuses startup-only files before touching an open game
+* Loading at startup and choosing a .dll by hand still work next to the list of open Lunar Client games
+* Skips games that were already open when the watcher starts and never tries the same game twice
+> Choosing the .jar
+* Recognizes the FDPClient Inject and Julia files you download, including compressed ones
+* Finds out which project a .jar belongs to by what is inside it
+* Remembers where each .jar is when you save, reopen and inject, with no copy to a special folder
+* Lets you type the path by hand and checks the file before saving
+> Updates
+* A version loaded earlier no longer keeps the new one from loading
+* Shows the watcher's progress and keeps the chosen project when you open the injector again
+> Interface
++ 10 color themes
++ Notifications, progress bars and smoother animations
++ An area to drag and drop .dll files
+~ Clearer error messages

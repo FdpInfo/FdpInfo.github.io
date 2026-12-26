@@ -3,18 +3,17 @@
 import Link from "next/link";
 import { closeDialog, openDialog } from "@/gui/store";
 import { ThemeSwitch } from "@/gui/ThemeSwitch";
-import { useHref, useLocale, useT } from "@/lib/i18n/client";
-import { CLIENT_REPO, DISCORD } from "@/lib/links";
-import { NAV, NavLabel } from "./Header";
+import { useT } from "@/lib/i18n/client";
+import { DISCORD } from "@/lib/links";
 import { CloseIcon, DiscordIcon, GitHubIcon } from "./icons";
 import { LanguageLinks } from "./LanguageMenu";
 import styles from "./Menu.module.css";
 import { Modal } from "./Modal";
+import { NavLabel, useNav } from "./nav";
 
 export function Menu() {
   const { nav } = useT("common");
-  const { path } = useLocale();
-  const href = useHref();
+  const { product, items } = useNav();
   return (
     <Modal name="menu" label={nav.menu} className={styles.menu}>
       <button
@@ -26,11 +25,11 @@ export function Menu() {
         <CloseIcon size={26} />
       </button>
       <nav aria-label={nav.label} className={styles.pages}>
-        {NAV.map((item) => (
+        {items.map((item) => (
           <Link
             key={item.key}
-            href={href(item.path)}
-            aria-current={path === item.path ? "page" : undefined}
+            href={item.href}
+            aria-current={item.current ? "page" : undefined}
             onClick={() => closeDialog()}
           >
             <NavLabel item={item} />
@@ -48,7 +47,7 @@ export function Menu() {
         <a href={DISCORD}>
           <DiscordIcon /> Discord
         </a>
-        <a href={CLIENT_REPO}>
+        <a href={product.repo}>
           <GitHubIcon /> GitHub
         </a>
       </p>

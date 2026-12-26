@@ -11,6 +11,8 @@ const PRIORITY: Record<PageName, number> = {
   julia: 0.8,
   zavz: 0.8,
   changelogs: 0.7,
+  juliaChangelogs: 0.6,
+  zavzChangelogs: 0.6,
   community: 0.6,
   donate: 0.3,
   privacy: 0.2,

@@ -1,6 +1,8 @@
 const changelogs = {
   title: "Changelog",
   lead: "{changes} changes across {versions} versions, newest first.",
+  leadOf: "Everything that changed in {name}, newest version first.",
+  products: "Project",
   search: "Search the changelog",
   filter: "Show",
   types: {

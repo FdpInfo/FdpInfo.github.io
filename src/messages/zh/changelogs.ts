@@ -3,6 +3,8 @@ import type { Messages } from "@/messages";
 const changelogs: Messages["changelogs"] = {
   title: "更新日志",
   lead: "{versions} 个版本，共 {changes} 项改动，最新的在最前面。",
+  leadOf: "{name} 的全部更新，最新版本在前。",
+  products: "项目",
   search: "搜索更新日志",
   filter: "筛选",
   types: {

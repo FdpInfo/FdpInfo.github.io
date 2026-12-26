@@ -3,6 +3,8 @@ import type { Messages } from "@/messages";
 const changelogs: Messages["changelogs"] = {
   title: "Changelog",
   lead: "{changes} cambios en {versions} versiones, con lo más nuevo primero.",
+  leadOf: "Todo lo que cambió en {name}, de la versión más nueva a la más antigua.",
+  products: "Proyecto",
   search: "Buscar en el changelog",
   filter: "Mostrar",
   types: {
