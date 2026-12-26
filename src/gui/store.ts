@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { BASE_PATH, asset } from "@/lib/asset";
-import { themeByName } from "@/lib/client-data";
+import { MODULES, themeByName } from "@/lib/client-data";
 import { localePath, pathLocale } from "@/lib/i18n/config";
 import type { ProductKey } from "@/lib/products";
 import { CYCLE, DEFAULT_THEME, THEME_KEY, themeVars } from "@/lib/theme";
@@ -13,6 +13,9 @@ import {
   REMEMBERED,
   type ACTION_NAMES,
 } from "./live";
+import { FIRST } from "./options/acts";
+import { bootPaint } from "./options/paint";
+import { bootOptions, given, setOption, untouched } from "./options/values";
 
 export type Note = {
   id: number;
@@ -122,6 +125,8 @@ export function boot() {
     }
   } catch {}
   document.documentElement.dataset.mods = on.join(" ");
+  bootOptions();
+  bootPaint();
   commit({ on: new Set(on), theme, auto, ready: true });
 }
 
@@ -136,6 +141,7 @@ export function notify(kind: Note["kind"], name: string) {
 
 export function setOn(name: string, next: boolean, quiet = false) {
   if (state.on.has(name) === next) return;
+  if (next && name in FIRST && untouched(name)) setOption(name, ...FIRST[name]);
   const on = new Set(state.on);
   if (next) on.add(name);
   else on.delete(name);
@@ -229,13 +235,23 @@ export function turnPage() {
   endLeave(false);
 }
 
+function panics(name: string, mode: string): boolean {
+  const { category } = MODULES.find((module) => module.name === name)!;
+  if (mode === "NonVisual") return category !== "visual";
+  if (mode === "All") return true;
+  return given("Panic", category[0].toUpperCase() + category.slice(1), category !== "client");
+}
+
 export function panic() {
-  const on = new Set<string>(["HUD"].filter((name) => state.on.has(name)));
+  const mode = given("Panic", "Mode", "All");
+  const on = new Set([...state.on].filter((name) => name === "HUD" || !panics(name, mode)));
   commit({ on });
   writeMods(on);
-  wear(DEFAULT_THEME, false);
-  save(THEME_KEY, null);
-  notify("panic", "Panic");
+  if (mode === "All") {
+    wear(DEFAULT_THEME, false);
+    save(THEME_KEY, null);
+  }
+  if (given("Panic", "Notify", true)) notify("panic", mode);
 }
 
 function teleport() {

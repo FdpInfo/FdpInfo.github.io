@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
 import styles from "./Hud.module.css";
+import { between, given } from "./options/values";
 import { isOn, notify } from "./store";
 
 const FULL = 20;
@@ -32,7 +33,8 @@ export function TargetHud() {
         }
         setHealth(left);
       }
-      timer = window.setTimeout(attack, isOn("Speed") ? 260 : 520);
+      const pace = isOn("Speed") ? 1700 : 3400;
+      timer = window.setTimeout(attack, pace / between(given("KillAura", "CPS", [5, 8])));
     };
     timer = window.setTimeout(attack, 500);
     return () => window.clearTimeout(timer);

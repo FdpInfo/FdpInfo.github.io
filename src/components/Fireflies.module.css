@@ -2,10 +2,10 @@
   position: absolute;
   top: var(--y);
   left: var(--x);
-  width: 5px;
-  height: 5px;
-  background: var(--c2);
-  box-shadow: 0 0 9px 3px var(--c1);
+  width: var(--fly-size, 5px);
+  height: var(--fly-size, 5px);
+  background: var(--fly, var(--c2));
+  box-shadow: 0 0 9px 3px var(--fly, var(--c1));
   pointer-events: none;
   animation: fly var(--t) var(--d) ease-in-out infinite alternate;
 }

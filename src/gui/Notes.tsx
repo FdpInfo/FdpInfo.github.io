@@ -36,11 +36,11 @@ function useText() {
       case "teleport":
         return ["Teleport", notes.teleport];
       case "panic":
-        return ["Panic", notes.panic];
+        return ["Panic", name === "All" ? notes.panic : notes.panicSome];
       case "help":
         return [support.got, name];
       case "spam":
-        return ["Spammer", notes.spam[Number(name) % notes.spam.length]];
+        return ["Spammer", name];
     }
   };
 }

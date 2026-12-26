@@ -4,9 +4,34 @@
 
 .score {
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
   justify-content: space-between;
   padding-bottom: 8px;
   font-variant-numeric: tabular-nums;
+}
+
+.modes {
+  display: flex;
+  gap: 2px;
+}
+
+.modes button {
+  min-height: 34px;
+  padding-inline: 12px;
+  color: #e8e4e8;
+  font: 600 0.8125rem/1 var(--font-gui), system-ui, sans-serif;
+  background: var(--gui-row);
+}
+
+.modes button:hover {
+  background: #3a3d44;
+}
+
+.modes button[aria-pressed="true"] {
+  color: var(--on);
+  background: var(--c1);
 }
 
 .frame {

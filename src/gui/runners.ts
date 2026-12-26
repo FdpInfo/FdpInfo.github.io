@@ -1,11 +1,14 @@
 import { asset } from "@/lib/asset";
-import { calm, isOn, notify, setOn } from "./store";
+import { circleTime } from "./options/paint";
+import { between, given, onOptions, wasChanged } from "./options/values";
+import { calm, isOn, setOn } from "./store";
 
 type Stop = () => void;
 type Point = { x: number; y: number };
 
 const STARS = 9;
 const CELL = 40;
+const MOST = 3000;
 
 function layer(): HTMLElement {
   return document.getElementById("effects")!;
@@ -22,7 +25,7 @@ function sprite(className: string, { x, y }: Point, life: number): HTMLElement {
 }
 
 function ring(point: Point) {
-  sprite("fx-ring", point, 700);
+  sprite("fx-ring", point, circleTime() + 20);
 }
 
 function stars(point: Point) {
@@ -56,7 +59,17 @@ function hit(point: Point) {
 function clicks(): Stop {
   let timer = 0;
   let point: Point = { x: 0, y: 0 };
-  const release = () => window.clearInterval(timer);
+  const release = () => window.clearTimeout(timer);
+  const shake = () => (given("AutoClicker", "Jitter", false) ? Math.random() * 18 - 9 : 0);
+  const again = () => {
+    timer = window.setTimeout(
+      () => {
+        hit({ x: point.x + shake(), y: point.y + shake() });
+        again();
+      },
+      1000 / between(given("AutoClicker", "CPS", [5, 8]))
+    );
+  };
   const move = (event: PointerEvent) => {
     point = { x: event.clientX, y: event.clientY };
   };
@@ -64,7 +77,7 @@ function clicks(): Stop {
     move(event);
     hit(point);
     release();
-    if (isOn("AutoClicker")) timer = window.setInterval(() => hit(point), 90);
+    if (isOn("AutoClicker")) again();
   };
   window.addEventListener("pointerdown", press);
   window.addEventListener("pointermove", move, { passive: true });
@@ -84,7 +97,6 @@ function breadcrumbs(): Stop {
   canvas.className = "fx-canvas";
   layer().append(canvas);
   const context = canvas.getContext("2d")!;
-  const life = 900;
   let points: (Point & { at: number })[] = [];
   let frame = 0;
 
@@ -92,32 +104,52 @@ function breadcrumbs(): Stop {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
   };
-  const draw = (now: number) => {
-    points = points.filter(({ at }) => now - at < life);
-    context.clearRect(0, 0, canvas.width, canvas.height);
+  const ink = (): ((index: number, now: number) => string) => {
+    if (given("Breadcrumbs", "Rainbow", false)) {
+      return (index, now) => `hsl(${(index * 7 + now / 9) % 360} 92% 62%)`;
+    }
+    if (wasChanged("Breadcrumbs", "Color")) {
+      const color = given("Breadcrumbs", "Color", "#8466ffff");
+      return () => color;
+    }
     const style = getComputedStyle(document.documentElement);
-    context.lineWidth = 4;
+    const pair = [style.getPropertyValue("--c1"), style.getPropertyValue("--c2")];
+    return (index) => pair[index % 24 < 12 ? 0 : 1];
+  };
+  const draw = (now: number) => {
+    const passing = given("Breadcrumbs", "Temporary", true);
+    const life = passing ? given("Breadcrumbs", "LifeTime", 1) * 1000 : Infinity;
+    const fade = passing && given("Breadcrumbs", "Fade", true);
+    const color = ink();
+    points = points.filter(({ at }) => now - at < life).slice(-MOST);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.lineWidth = 2 + given("Breadcrumbs", "LineHeight", 0.25) * 8;
     context.lineCap = "round";
     for (let i = 1; i < points.length; i++) {
-      const age = (now - points[i].at) / life;
-      context.globalAlpha = 1 - age;
-      context.strokeStyle = style.getPropertyValue(i % 24 < 12 ? "--c1" : "--c2");
+      context.globalAlpha = fade ? 1 - (now - points[i].at) / life : 1;
+      context.strokeStyle = color(i, now);
       context.beginPath();
       context.moveTo(points[i - 1].x, points[i - 1].y);
       context.lineTo(points[i].x, points[i].y);
       context.stroke();
     }
-    frame = points.length ? requestAnimationFrame(draw) : 0;
+    frame = passing && points.length ? requestAnimationFrame(draw) : 0;
+  };
+  const again = () => {
+    frame ||= requestAnimationFrame(draw);
   };
   const move = (event: PointerEvent) => {
     points.push({ x: event.clientX, y: event.clientY, at: performance.now() });
-    frame ||= requestAnimationFrame(draw);
+    again();
   };
+
+  const forget = onOptions(again);
 
   resize();
   window.addEventListener("resize", resize);
   window.addEventListener("pointermove", move, { passive: true });
   return () => {
+    forget();
     cancelAnimationFrame(frame);
     window.removeEventListener("resize", resize);
     window.removeEventListener("pointermove", move);
@@ -137,8 +169,10 @@ function tracers(): Stop {
     if (canvas.height !== height) canvas.height = height;
     context.clearRect(0, 0, width, height);
     const style = getComputedStyle(document.documentElement);
-    context.strokeStyle = style.getPropertyValue("--c1");
-    context.lineWidth = 1.5;
+    context.strokeStyle = wasChanged("Tracers", "Color")
+      ? given("Tracers", "Color", "#00a0ff96")
+      : style.getPropertyValue("--c1");
+    context.lineWidth = given("Tracers", "Thickness", 2) * 0.75;
     context.globalAlpha = 0.85;
     context.beginPath();
     for (const node of document.querySelectorAll("main a, main button, header a, header button")) {
@@ -157,25 +191,18 @@ function tracers(): Stop {
   };
 }
 
-function spammer(): Stop {
-  let count = 0;
-  const send = () => notify("spam", String(count++));
-  send();
-  const timer = window.setInterval(send, 1500);
-  return () => window.clearInterval(timer);
-}
-
 function notebot(): Stop {
   const audio = new AudioContext();
   const scale = [0, 3, 5, 7, 10, 12, 15];
   let step = 0;
   let degree = 2;
+  let timer = 0;
   const beep = (semitones: number, volume: number, length: number) => {
     const wave = audio.createOscillator();
     const gain = audio.createGain();
     wave.type = "triangle";
     wave.frequency.value = 220 * 2 ** (semitones / 12);
-    gain.gain.setValueAtTime(volume, audio.currentTime);
+    gain.gain.setValueAtTime(volume * given("Notebot", "Volume", 1), audio.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + length);
     wave.connect(gain).connect(audio.destination);
     wave.start();
@@ -188,11 +215,11 @@ function notebot(): Stop {
       beep(scale[degree], 0.09, 0.35);
     }
     step++;
+    timer = window.setTimeout(play, 190 / given("Notebot", "Speed", 1));
   };
   play();
-  const timer = window.setInterval(play, 190);
   return () => {
-    window.clearInterval(timer);
+    window.clearTimeout(timer);
     void audio.close();
   };
 }
@@ -284,7 +311,6 @@ export const RUNNERS: Record<string, () => Stop> = {
   FakePlayer: fakePlayer,
   AutoWalk: autoWalk,
   Tracers: tracers,
-  Spammer: spammer,
   Notebot: notebot,
 };
 

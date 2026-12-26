@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { RUNNERS, startClicks } from "./runners";
+import { Spammer } from "./Spammer";
 import { useGui } from "./store";
 import { TargetHud } from "./TargetHud";
 
@@ -23,6 +24,7 @@ export function Effects() {
           <Runner key={name} name={name} />
         ))}
       {on.has("KillAura") ? <TargetHud /> : null}
+      {on.has("Spammer") ? <Spammer /> : null}
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { asset } from "@/lib/asset";
+import { LogoHat } from "./Hat";
 import styles from "./Logo.module.css";
 
 export function Logo({ large, className }: { large?: boolean; className?: string }) {
@@ -13,10 +14,7 @@ export function Logo({ large, className }: { large?: boolean; className?: string
       <span className={styles.flower}>
         <img className="spinner" src={asset("/media/logo/petals.svg")} width={60} height={60} alt="" />
         <img src={asset("/media/logo/core.svg")} width={60} height={60} alt="" />
-        <svg className="hat" viewBox="0 0 40 16">
-          <path d="M20 0l20 14q-20 4-40 0z" fill="var(--c1)" />
-          <path d="M20 0l20 14q-9 2-20 2z" fill="#000" opacity=".22" />
-        </svg>
+        <LogoHat />
       </span>
     </span>
   );

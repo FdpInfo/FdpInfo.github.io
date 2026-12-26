@@ -1,0 +1,121 @@
+.cone {
+  overflow: visible;
+}
+
+.logo {
+  --u: calc(var(--size, 60px) * 0.0264);
+
+  height: 0;
+  transform: rotateX(-16deg);
+  transform-style: preserve-3d;
+}
+
+.logo > * {
+  top: calc(var(--u) * -4);
+}
+
+.player,
+.pieces {
+  position: absolute;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.player {
+  top: calc(var(--u) * -5);
+}
+
+.pieces {
+  top: calc(var(--u) * (-1.18 - var(--tall)));
+}
+
+.pieces i {
+  position: absolute;
+  left: calc(var(--u) * var(--wide) / -2);
+  width: calc(var(--u) * var(--wide));
+  height: calc(var(--u) * var(--long));
+  background: color-mix(in srgb, var(--hat, var(--c1)), #000 calc(var(--n) * 4%));
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0.82;
+  transform: rotateY(calc(var(--n) * 45deg)) rotateX(var(--lean));
+  transform-origin: top;
+}
+
+.halo {
+  position: absolute;
+  left: 50%;
+  width: calc(var(--u) * var(--far) * 2);
+  height: calc(var(--u) * var(--far) * 2);
+  border: max(1.5px, calc(var(--u) * var(--thick))) solid var(--hat, var(--c1));
+  border-radius: 50%;
+  translate: -50% -50%;
+  transform: rotateX(90deg);
+}
+
+.orbs {
+  position: absolute;
+  left: 50%;
+  transform-style: preserve-3d;
+  animation: orbit calc(var(--turn) * var(--pace)) linear infinite var(--way);
+}
+
+.orbs span {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.orbs > span {
+  transform: rotateY(var(--angle)) translateZ(calc(var(--u) * var(--far)))
+    rotateY(calc(var(--angle) * -1));
+}
+
+.orbs > span > span {
+  animation: orbit calc(var(--turn) * var(--pace)) linear infinite var(--back);
+}
+
+.orbs i {
+  position: absolute;
+  width: calc(var(--u) * var(--side));
+  height: calc(var(--u) * var(--side));
+  margin: calc(var(--u) * var(--side) / -2);
+  background: var(--hat, var(--c1));
+  transform: var(--put) translateZ(calc(var(--u) * var(--side) / 2));
+}
+
+.orbs [data-face="front"] {
+  --put: rotateY(0deg);
+}
+
+.orbs [data-face="back"] {
+  --put: rotateY(180deg);
+}
+
+.orbs [data-face="left"] {
+  --put: rotateY(-90deg);
+
+  filter: brightness(0.78);
+}
+
+.orbs [data-face="right"] {
+  --put: rotateY(90deg);
+
+  filter: brightness(0.86);
+}
+
+.orbs [data-face="top"] {
+  --put: rotateX(90deg);
+
+  filter: brightness(1.16);
+}
+
+.orbs [data-face="bottom"] {
+  --put: rotateX(-90deg);
+
+  filter: brightness(0.6);
+}
+
+@keyframes orbit {
+  to {
+    rotate: y 360deg;
+  }
+}

@@ -58,7 +58,7 @@
 .note {
   position: relative;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: 11px;
   align-items: center;
   min-width: 210px;
@@ -87,7 +87,12 @@
 }
 
 .note span {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
   color: #dcd8dc;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
 }
 
 .note::after {
@@ -192,5 +197,9 @@
   .notes {
     right: 10px;
     bottom: 10px;
+  }
+
+  :global(html[data-mods~="KillAura"]) .notes {
+    bottom: 96px;
   }
 }

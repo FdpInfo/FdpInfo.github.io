@@ -35,7 +35,7 @@
 }
 
 :global(html[data-mods~="Zoom"]) .scene > :is(img, [data-sky]) {
-  scale: 2.1;
+  scale: var(--zoom, 2.1);
 }
 
 :global(html[data-mods~="QuickTurn"]) .scene > :is(img, [data-sky]) {

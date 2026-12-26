@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { PlayerHat } from "@/components/Hat";
 import { asset } from "@/lib/asset";
 import type { Layer, Skin } from "@/lib/skin";
 import styles from "./Player.module.css";
@@ -85,13 +86,7 @@ export function Player({ cape, skin }: { cape: string; skin: Skin }) {
     <div className={styles.player} style={{ "--skin": `url(${skin.url})` } as CSSProperties}>
       {parts(skin.slim).map((part) => (
         <Box key={part.name} part={part} skin={skin}>
-          {part.name === "head" ? (
-            <span className={`${styles.hat} hat`}>
-              {Array.from({ length: 8 }, (_, index) => (
-                <i key={index} style={{ "--n": index } as CSSProperties} />
-              ))}
-            </span>
-          ) : null}
+          {part.name === "head" ? <PlayerHat /> : null}
         </Box>
       ))}
       <div className={styles.cape}>

@@ -3,12 +3,15 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
+import { given, setOption, useChanged } from "./options/values";
 import styles from "./SnakeGame.module.css";
 import { isOn } from "./store";
 
 const SIZE = 20;
 const CELL = 24;
 const BEST_KEY = "fdp-snake";
+const MODES = ["Easy", "Normal", "Hard"];
+const WALLS = 7;
 
 type Cell = [number, number];
 
@@ -23,19 +26,23 @@ const TURNS: Record<string, Cell> = {
   KeyD: [1, 0],
 };
 
-type Game = { snake: Cell[]; way: Cell; next: Cell[]; food: Cell };
+type Game = { snake: Cell[]; walls: Cell[]; way: Cell; next: Cell[]; food: Cell };
 
 function same(a: Cell, b: Cell) {
   return a[0] === b[0] && a[1] === b[1];
 }
 
-function place(snake: Cell[]): Cell {
+function mode(): string {
+  return given("SnakeGame", "Mode", MODES[0]);
+}
+
+function place(taken: Cell[]): Cell {
   for (;;) {
     const cell: Cell = [
       Math.floor(Math.random() * SIZE),
       Math.floor(Math.random() * SIZE),
     ];
-    if (!snake.some((part) => same(part, cell))) return cell;
+    if (!taken.some((part) => same(part, cell))) return cell;
   }
 }
 
@@ -45,10 +52,13 @@ function newGame(): Game {
     [7, 10],
     [6, 10],
   ];
-  return { snake, way: [1, 0], next: [], food: place(snake) };
+  const path = Array.from({ length: 6 }, (_, index): Cell => [9 + index, 10]);
+  const walls: Cell[] = [];
+  while (mode() === "Hard" && walls.length < WALLS) walls.push(place([...snake, ...path, ...walls]));
+  return { snake, walls, way: [1, 0], next: [], food: place([...snake, ...walls]) };
 }
 
-function paint(canvas: HTMLCanvasElement, { snake, food }: Game) {
+function paint(canvas: HTMLCanvasElement, { snake, walls, food }: Game) {
   const context = canvas.getContext("2d");
   if (!context) return;
   const style = getComputedStyle(document.documentElement);
@@ -64,6 +74,7 @@ function paint(canvas: HTMLCanvasElement, { snake, food }: Game) {
     context.fillStyle = "rgb(255 255 255 / .22)";
     context.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, 4);
   };
+  walls.forEach((wall) => block(wall, "#ffd23d"));
   block(food, style.getPropertyValue("--c2"));
   const color = style.getPropertyValue("--c1");
   snake.forEach((part) => block(part, color));
@@ -81,6 +92,7 @@ export function SnakeGame({ autoFocus }: { autoFocus?: boolean }) {
   const [state, setState] = useState<"ready" | "playing" | "over">("ready");
   const [points, setPoints] = useState(0);
   const [best, setBest] = useState(0);
+  const level = String(useChanged("SnakeGame").Mode ?? MODES[0]);
 
   const start = useCallback(() => {
     game.current = newGame();
@@ -99,6 +111,11 @@ export function SnakeGame({ autoFocus }: { autoFocus?: boolean }) {
   useEffect(() => {
     game.current = newGame();
     if (board.current) paint(board.current, game.current);
+    setState("ready");
+    setPoints(0);
+  }, [level]);
+
+  useEffect(() => {
     try {
       setBest(Number(window.localStorage.getItem(BEST_KEY)) || 0);
     } catch {}
@@ -116,7 +133,7 @@ export function SnakeGame({ autoFocus }: { autoFocus?: boolean }) {
         current.snake[0][1] + current.way[1],
       ];
       const out = head.some((value) => value < 0 || value >= SIZE);
-      const body = current.snake.slice(0, -1);
+      const body = [...current.snake.slice(0, -1), ...current.walls];
       if (out || body.some((part) => same(part, head))) {
         setState("over");
         setBest((record) => {
@@ -130,11 +147,12 @@ export function SnakeGame({ autoFocus }: { autoFocus?: boolean }) {
       }
       current.snake = [head, ...current.snake];
       if (same(head, current.food)) {
-        current.food = place(current.snake);
+        if ((eaten + 1) % 5 === 0) current.walls.pop();
+        current.food = place([...current.snake, ...current.walls]);
         setPoints(eaten + 1);
       } else current.snake.pop();
       if (board.current) paint(board.current, current);
-      const pace = Math.max(64, 128 - eaten * 2);
+      const pace = Math.max(64, 128 - eaten * 2) * (mode() === "Easy" ? 1 : 0.7);
       timer = window.setTimeout(step, isOn("Speed") ? pace / 1.6 : pace);
     };
     timer = window.setTimeout(step, 180);
@@ -154,10 +172,22 @@ export function SnakeGame({ autoFocus }: { autoFocus?: boolean }) {
 
   return (
     <div className={styles.game}>
-      <p className={styles.score}>
+      <div className={styles.score}>
         <strong aria-live="polite">{fill(text.score, { score: points })}</strong>
+        <span className={styles.modes} role="group" aria-label={text.mode} translate="no">
+          {MODES.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={name === level}
+              onClick={() => setOption("SnakeGame", "Mode", name === MODES[0] ? null : name)}
+            >
+              {name}
+            </button>
+          ))}
+        </span>
         <span>{fill(text.best, { score: Math.max(best, points) })}</span>
-      </p>
+      </div>
       <div className={styles.frame}>
         <canvas
           ref={board}

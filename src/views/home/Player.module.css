@@ -6,7 +6,7 @@
 }
 
 :global(html[data-mods~="SpinBot"]) .player {
-  animation: whirl calc(1.1s * var(--pace)) linear infinite;
+  animation: whirl calc(var(--spin, 1.1s) * var(--pace)) linear infinite;
 }
 
 @keyframes whirl {
@@ -147,23 +147,4 @@
   height: calc(var(--u) * 14);
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
   transform: rotateX(90deg);
-}
-
-.hat {
-  position: absolute;
-  top: calc(var(--u) * -4.700);
-  left: 50%;
-  transform-style: preserve-3d;
-}
-
-.hat i {
-  position: absolute;
-  left: calc(var(--u) * -3.600);
-  width: calc(var(--u) * 7.200);
-  height: calc(var(--u) * 9.400);
-  background: color-mix(in srgb, var(--c1), #000 calc(var(--n) * 4%));
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  opacity: 0.82;
-  transform: rotateY(calc(var(--n) * 45deg)) rotateX(68deg);
-  transform-origin: top;
 }
