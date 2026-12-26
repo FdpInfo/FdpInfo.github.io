@@ -1,0 +1,91 @@
+.showcase {
+  position: relative;
+  color: #fff;
+  background: #100d10;
+}
+
+.frame {
+  position: relative;
+  max-width: 1920px;
+  margin-inline: auto;
+}
+
+.frame video {
+  width: 100%;
+  height: min(100vh, 56.250vw);
+  object-fit: cover;
+  background: #100d10;
+}
+
+.frame video[controls] {
+  object-fit: contain;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  text-align: left;
+  background: linear-gradient(transparent 46%, rgb(13 9 12 / 0.82));
+}
+
+.cover:focus-visible {
+  outline-offset: -8px;
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(76px, 10vw, 148px);
+  aspect-ratio: 1;
+  color: var(--on);
+  background: linear-gradient(var(--c1), var(--c1-low));
+  border-radius: 4px;
+  translate: -50% -50%;
+  transition: scale 0.2s;
+}
+
+.play svg {
+  width: 46%;
+  height: 46%;
+}
+
+.cover:hover .play {
+  scale: 1.08;
+}
+
+.text {
+  padding-bottom: clamp(24px, 4.5vw, 72px);
+}
+
+.text strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.text > span {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+}
+
+@media (max-width: 700px) {
+  .frame video {
+    height: 118vw;
+  }
+
+  .frame video[controls] {
+    height: 56.250vw;
+  }
+
+  .play {
+    top: 38%;
+  }
+}

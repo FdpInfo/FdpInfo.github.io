@@ -1,0 +1,38 @@
+.game {
+  width: min(480px, 100%);
+}
+
+.score {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.frame {
+  position: relative;
+  box-shadow: 0 0 0 2px var(--c1);
+}
+
+.frame canvas {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.start {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.start:active {
+  translate: -50% calc(-50% + 1px);
+}
+
+.help {
+  padding-top: 10px;
+  color: var(--muted);
+}

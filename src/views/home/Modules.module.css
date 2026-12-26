@@ -1,0 +1,142 @@
+.modules {
+  padding-bottom: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.wall {
+  margin-top: clamp(32px, 4vw, 60px);
+  font: 700 clamp(1.1875rem, 1.72vw, 1.6875rem) / 1.24 var(--display);
+}
+
+.wall p + p {
+  margin-top: 0.7em;
+}
+
+.wall strong {
+  margin-right: 0.55em;
+  color: var(--text);
+  font-size: 1.45em;
+  font-weight: 900;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.wall a,
+.wall button {
+  display: inline;
+  margin-right: 0.62em;
+  color: var(--faint);
+  font: inherit;
+  text-decoration: none;
+}
+
+.wall .live {
+  color: var(--ink);
+}
+
+.wall a:hover,
+.wall a:focus-visible {
+  color: var(--text);
+}
+
+.wall .live:hover {
+  color: var(--text);
+}
+
+.wall .live[aria-pressed="true"] {
+  padding-inline: 0.24em;
+  color: var(--on);
+  background: linear-gradient(var(--c1), var(--c1-low));
+}
+
+.about {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  margin-top: clamp(28px, 4vw, 56px);
+  padding-block: 14px;
+  color: #f4f1f3;
+  background: #131216;
+  border-top: 2px solid var(--c1);
+}
+
+.about p {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  min-height: 3em;
+}
+
+.about strong {
+  font: 900 2.25rem/1 var(--display);
+  text-transform: uppercase;
+}
+
+.about span {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.about em {
+  color: var(--ink-on-dark);
+  font-style: normal;
+}
+
+@media (max-width: 860px) {
+  .wall p {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 46px;
+    margin-inline: calc(var(--edge) * -1);
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+
+  .wall p + p {
+    margin-top: 0;
+  }
+
+  .wall a,
+  .wall button {
+    flex: none;
+    line-height: 44px;
+  }
+
+  .wall .live[aria-pressed="true"] {
+    line-height: 1.24;
+  }
+
+  .about {
+    padding-block: 10px 12px;
+  }
+
+  .about p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    align-content: start;
+    min-height: 6.2em;
+  }
+
+  .about span {
+    -webkit-line-clamp: 3;
+  }
+
+  .about strong {
+    font-size: 1.75rem;
+  }
+}

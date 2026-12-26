@@ -1,0 +1,160 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { BASE_PATH } from "@/lib/asset";
+import type { Messages } from "@/messages";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_KEY,
+  barePath,
+  htmlLang,
+  localePath,
+  parseLocale,
+  type Locale,
+} from "./config";
+import { loadMessages } from "./load";
+
+type Names = (keyof Messages)[];
+
+type Root = {
+  locale: Locale;
+  swapped: Partial<Messages>;
+  setLocale: (locale: Locale) => void;
+  register: (names: Names) => void;
+};
+
+const RootContext = createContext<Root | null>(null);
+const MessagesContext = createContext<Partial<Messages>>({});
+
+function savedLocale(): Locale | null {
+  try {
+    return (
+      parseLocale(new URLSearchParams(window.location.search).get("lang")) ??
+      parseLocale(window.localStorage.getItem(LOCALE_KEY)) ??
+      parseLocale(window.navigator.language)
+    );
+  } catch {
+    return null;
+  }
+}
+
+function saveLocale(locale: Locale) {
+  try {
+    window.localStorage.setItem(LOCALE_KEY, locale);
+  } catch {}
+}
+
+export function I18nProvider({
+  locale: routeLocale,
+  messages,
+  children,
+}: {
+  locale: Locale;
+  messages: Partial<Messages>;
+  children: ReactNode;
+}) {
+  const [locale, setCurrent] = useState(routeLocale);
+  const [swapped, setSwapped] = useState<Partial<Messages>>({});
+  const names = useRef(new Set(Object.keys(messages) as Names));
+
+  const register = useCallback((more: Names) => {
+    more.forEach((name) => names.current.add(name));
+  }, []);
+
+  const swap = useCallback(
+    async (next: Locale) => {
+      const loaded =
+        next === routeLocale ? {} : await loadMessages(next, [...names.current]);
+      setSwapped(loaded);
+      setCurrent(next);
+      document.documentElement.lang = htmlLang(next);
+    },
+    [routeLocale]
+  );
+
+  useEffect(() => {
+    const show = () => delete document.documentElement.dataset.wait;
+    const preferred = routeLocale === DEFAULT_LOCALE ? savedLocale() : null;
+    if (!preferred || preferred === routeLocale) return void show();
+    swap(preferred)
+      .catch(() => {})
+      .finally(() => requestAnimationFrame(show));
+  }, [routeLocale, swap]);
+
+  const setLocale = useCallback(
+    (next: Locale) => {
+      saveLocale(next);
+      const path = window.location.pathname.slice(BASE_PATH.length) || "/";
+      const target = localePath(barePath(path), next);
+      if (target === path) void swap(next);
+      else window.location.assign(BASE_PATH + target + window.location.hash);
+    },
+    [swap]
+  );
+
+  const root = useMemo(
+    () => ({ locale, swapped, setLocale, register }),
+    [locale, swapped, setLocale, register]
+  );
+
+  return (
+    <RootContext.Provider value={root}>
+      <MessagesContext.Provider value={messages}>
+        {children}
+      </MessagesContext.Provider>
+    </RootContext.Provider>
+  );
+}
+
+export function PageMessages({
+  messages,
+  children,
+}: {
+  messages: Partial<Messages>;
+  children: ReactNode;
+}) {
+  const parent = useContext(MessagesContext);
+  const { register } = useRoot();
+  useEffect(() => register(Object.keys(messages) as Names), [messages, register]);
+  const merged = useMemo(() => ({ ...parent, ...messages }), [parent, messages]);
+  return (
+    <MessagesContext.Provider value={merged}>
+      {children}
+    </MessagesContext.Provider>
+  );
+}
+
+function useRoot(): Root {
+  const root = useContext(RootContext);
+  if (!root) throw new Error("I18nProvider is missing");
+  return root;
+}
+
+export function useT<Name extends keyof Messages>(name: Name): Messages[Name] {
+  const { swapped } = useRoot();
+  const messages = useContext(MessagesContext);
+  const value = swapped[name] ?? messages[name];
+  if (!value) throw new Error(`Messages for "${name}" were not passed to this page`);
+  return value as Messages[Name];
+}
+
+export function useLocale() {
+  const { locale, setLocale } = useRoot();
+  const path = usePathname() ?? "/";
+  return { locale, setLocale, path: barePath(path) };
+}
+
+export function useHref() {
+  const { locale } = useRoot();
+  return useCallback((path: string) => localePath(path, locale), [locale]);
+}

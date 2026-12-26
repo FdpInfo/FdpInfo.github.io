@@ -1,0 +1,22 @@
+.lost {
+  align-items: center;
+  min-height: 100vh;
+}
+
+.lost > :global(.wrap) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(32px, 6vw, 110px);
+  align-items: center;
+}
+
+.play {
+  max-width: 26em;
+  margin-top: 40px;
+}
+
+@media (max-width: 960px) {
+  .lost > :global(.wrap) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

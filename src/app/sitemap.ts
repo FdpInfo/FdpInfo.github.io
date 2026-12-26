@@ -1,32 +1,32 @@
 import type { MetadataRoute } from "next";
-import { BASE_PATH } from "@/lib/asset";
+import { LOCALES } from "@/lib/i18n/config";
+import { PATHS, alternates, pageUrl, type PageName } from "@/lib/seo";
 
-// Required for `output: export` — emit a static sitemap.xml at build time.
 export const dynamic = "force-static";
 
-// Lists the real (crawlable) deployment URLs so search engines can discover
-// every page. Each page's canonical still points at the root origin, which is
-// the intended attribution target.
-const SITE = `https://fdpinfo.github.io${BASE_PATH}`;
-
-const ROUTES: { path: string; priority: number }[] = [
-  { path: "", priority: 1 },
-  { path: "download", priority: 0.9 },
-  { path: "julia", priority: 0.9 },
-  { path: "community", priority: 0.7 },
-  { path: "changelogs", priority: 0.7 },
-  { path: "donate", priority: 0.6 },
-  { path: "privacy", priority: 0.3 },
-  { path: "tos", priority: 0.3 },
-  { path: "terms", priority: 0.3 },
-  { path: "refund", priority: 0.3 },
-];
+const PRIORITY: Record<PageName, number> = {
+  home: 1,
+  download: 0.9,
+  modules: 0.8,
+  julia: 0.8,
+  changelogs: 0.7,
+  community: 0.6,
+  donate: 0.3,
+  privacy: 0.2,
+  tos: 0.2,
+  terms: 0.2,
+  refund: 0.2,
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map(({ path, priority }) => ({
-    url: path ? `${SITE}/${path}/` : `${SITE}/`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority,
-  }));
+  const lastModified = new Date();
+  return (Object.keys(PATHS) as PageName[]).flatMap((page) =>
+    LOCALES.map(({ code }) => ({
+      url: pageUrl(PATHS[page], code),
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: PRIORITY[page],
+      alternates: { languages: alternates(PATHS[page]) },
+    }))
+  );
 }

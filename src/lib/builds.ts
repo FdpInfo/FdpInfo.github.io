@@ -1,4 +1,4 @@
-import { FDP_BUILDS_ENDPOINT, JULIA_BUILDS_ENDPOINT } from "./community-constants";
+import { CLIENT_BUILDS, JULIA_BUILDS_API } from "./links";
 
 export type BuildChannel =
   | "actions"
@@ -21,6 +21,7 @@ export type Build<Kind extends string = string> = {
   download: string | null;
   sourceUrl: string | null;
   workflowUrl: string | null;
+  publishedAt: string | null;
 };
 
 export type Builds<Kind extends string> = Record<Kind, Build<Kind> | null>;
@@ -32,7 +33,7 @@ export type BuildSource<Kind extends string> = {
 };
 
 export const FDP_BUILDS: BuildSource<"forge" | "inject"> = {
-  endpoint: FDP_BUILDS_ENDPOINT,
+  endpoint: CLIENT_BUILDS,
   repoPath: "/SkidderMC/FDPClient",
   channels: {
     forge: ["actions", "release", "releases-page"],
@@ -41,7 +42,7 @@ export const FDP_BUILDS: BuildSource<"forge" | "inject"> = {
 };
 
 export const JULIA_BUILDS: BuildSource<"build" | "release"> = {
-  endpoint: JULIA_BUILDS_ENDPOINT,
+  endpoint: JULIA_BUILDS_API,
   repoPath: "/opZywl/JuliaVisuals",
   channels: {
     build: ["actions", "release", "releases-page"],
@@ -57,6 +58,7 @@ const SCOPES: readonly HashScope[] = [
 const SHA256 = /^[a-f0-9]{64}$/;
 const COMMIT = /^[a-f0-9]{7,40}$/i;
 const FILE_NAME = /^[\w.+-]{1,200}$/;
+const DATE = /^\d{4}-\d\d-\d\dT[\d:.]+Z$/;
 const TIMEOUT_MS = 12000;
 
 const pending = new Map<string, Promise<unknown>>();
@@ -114,11 +116,12 @@ function parseBuild<Kind extends string>(
   const raw = value as Record<string, unknown>;
   const channel = source.channels[kind].find((item) => item === raw.channel);
   if (raw.kind !== kind || !channel) return null;
-  const { name, size, commit, sha256 } = raw;
+  const { name, size, commit, sha256, publishedAt } = raw;
   if (
     !optional(name, FILE_NAME) ||
     !optional(commit, COMMIT) ||
-    !optional(sha256, SHA256)
+    !optional(sha256, SHA256) ||
+    !optional(publishedAt, DATE)
   ) {
     return null;
   }
@@ -136,6 +139,7 @@ function parseBuild<Kind extends string>(
     download,
     sourceUrl: trustedUrl(raw.sourceUrl, source, false),
     workflowUrl: trustedUrl(raw.workflowUrl, source, false),
+    publishedAt: publishedAt ?? null,
   };
 }
 

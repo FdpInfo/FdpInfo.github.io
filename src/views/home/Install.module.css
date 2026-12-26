@@ -1,0 +1,98 @@
+.install {
+  padding-bottom: var(--gap);
+  background: var(--bg-2);
+}
+
+.view {
+  position: relative;
+  display: grid;
+  align-items: start;
+  height: min(42.7vw, 780px);
+  padding-top: clamp(40px, 5.4vw, 96px);
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background: #6d7fae;
+}
+
+.view img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+}
+
+.view::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(90deg, rgb(13 9 12 / 0.62), transparent 60%),
+    linear-gradient(rgb(13 9 12 / 0.42), transparent 55%);
+}
+
+.view :global(.lead) {
+  max-width: 24em;
+  color: #fff;
+}
+
+.ways {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 2.4vw, 36px);
+  margin-top: calc(clamp(36px, 5.6vw, 96px) * -1);
+}
+
+.ways p {
+  min-height: 3.2em;
+  color: var(--muted);
+}
+
+.ways :global(.steps) {
+  flex: 1;
+  margin-block: 10px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.buttons > * {
+  flex: 1 1 auto;
+}
+
+.guide {
+  margin-top: 30px;
+}
+
+@media (max-width: 860px) {
+  .view {
+    height: 104vw;
+    max-height: 560px;
+  }
+
+  .view img {
+    object-position: 30% 50%;
+  }
+
+  .view::after {
+    background: linear-gradient(rgb(13 9 12 / 0.72), rgb(13 9 12 / 0.12) 62%);
+  }
+
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: -44px;
+  }
+
+  .ways p {
+    min-height: 0;
+  }
+}

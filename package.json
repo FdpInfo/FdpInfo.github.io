@@ -11,17 +11,17 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "check:assets": "node scripts/check-assets.mjs"
+    "typecheck": "tsc --noEmit",
+    "check:messages": "node scripts/check-messages.mjs",
+    "check:assets": "node scripts/check-assets.mjs",
+    "sync:client": "node scripts/sync-client.mjs"
   },
   "dependencies": {
-    "aos": "^2.3.4",
     "next": "^15.5.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "swiper": "^12.2.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@types/aos": "^3.0.7",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

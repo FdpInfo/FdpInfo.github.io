@@ -1,0 +1,110 @@
+.capes {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+}
+
+.stage {
+  --u: clamp(11px, 1.32vw, 20px);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--u) * 46);
+  overflow: hidden;
+  background: linear-gradient(var(--c1) 77%, color-mix(in srgb, var(--c1), #000 30%) 0);
+  cursor: grab;
+  container-type: inline-size;
+  perspective: calc(var(--u) * 90);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage:focus-visible {
+  outline-color: #fff;
+  outline-offset: -6px;
+}
+
+.name {
+  position: absolute;
+  top: calc(var(--u) * 2.200);
+  left: 50%;
+  color: color-mix(in srgb, var(--c1), #000 24%);
+  font: 900 min(calc(92cqw / (var(--letters) * 0.46)), calc(var(--u) * 24)) / 0.8 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  translate: -50%;
+}
+
+.choose {
+  align-self: center;
+  padding: var(--gap) var(--side) var(--gap) clamp(28px, 5vw, 88px);
+}
+
+.turn {
+  transform-style: preserve-3d;
+}
+
+.rack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+  gap: 16px 10px;
+  margin-top: 34px;
+}
+
+.rack button {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.rack img {
+  width: 100%;
+  margin-bottom: 6px;
+  outline: 3px solid transparent;
+  transition: translate 0.18s;
+}
+
+.rack button:hover img {
+  translate: 0 -5px;
+}
+
+.rack button[aria-checked="true"] img {
+  outline-color: var(--c1);
+  outline-offset: 2px;
+}
+
+.rack button[aria-checked="true"] {
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .capes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    --u: 10px;
+
+    min-height: calc(var(--u) * 42);
+  }
+
+  .choose {
+    padding: 44px var(--edge) var(--gap);
+  }
+
+  .rack {
+    display: flex;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 6px var(--edge) 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .rack button {
+    flex: 0 0 78px;
+  }
+}

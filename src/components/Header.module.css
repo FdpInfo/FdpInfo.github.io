@@ -1,0 +1,134 @@
+.mark {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 24px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  margin-bottom: -64px;
+  padding-inline: var(--edge);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition:
+    background-color 0.25s,
+    border-color 0.25s;
+}
+
+:global(html:has([data-top])) .header:not([data-scrolled]) {
+  color: #fff;
+  background: transparent;
+  border-color: transparent;
+}
+
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-right: clamp(16px, 2.6vw, 40px);
+  color: inherit;
+  font: 900 1.75rem/1 var(--display);
+  white-space: nowrap;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  height: 100%;
+}
+
+.nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(8px, 1vw, 15px);
+  color: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a::after {
+  position: absolute;
+  right: clamp(8px, 1vw, 15px);
+  bottom: 14px;
+  left: clamp(8px, 1vw, 15px);
+  height: 3px;
+  content: "";
+  background: var(--c1);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s;
+}
+
+.nav a:hover::after,
+.nav a[aria-current]::after {
+  transform: none;
+}
+
+.tools {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 4px;
+}
+
+.tool:hover {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+
+.gui {
+  margin-left: 6px;
+}
+
+.gui:hover {
+  background: none;
+}
+
+.gui:hover :global(.key) {
+  color: var(--on);
+  background: var(--c1);
+  border-color: var(--c1-low);
+}
+
+.menu {
+  display: none;
+}
+
+:global(html:has([data-top])) .header:not([data-scrolled]) .gui :global(.key) {
+  color: #fff;
+  background: rgb(12 11 13 / 0.62);
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+@media (max-width: 1020px) {
+  .nav,
+  .gui {
+    display: none;
+  }
+
+  .menu {
+    display: grid;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    font-size: 1.5rem;
+  }
+}

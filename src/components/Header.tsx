@@ -1,70 +1,85 @@
 "use client";
 
 import Link from "next/link";
-import { asset } from "@/lib/asset";
-import { JuliaNavLink } from "@/components/JuliaNavLink";
-import { SearchTrigger } from "@/components/SearchTrigger";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { useI18n } from "@/lib/i18n";
-import styles from "./nav.module.css";
+import { useEffect, useRef, useState } from "react";
+import { openDialog } from "@/gui/store";
+import { useHref, useLocale, useT } from "@/lib/i18n/client";
+import styles from "./Header.module.css";
+import { MenuIcon, SearchIcon } from "./icons";
+import { LanguageMenu } from "./LanguageMenu";
+import { Logo } from "./Logo";
+
+export const NAV = [
+  ["download", "/download/"],
+  ["modules", "/modules/"],
+  ["changelog", "/changelogs/"],
+  ["julia", "/julia/"],
+  ["community", "/community/"],
+] as const;
 
 export function Header() {
-  const { t } = useI18n();
+  const { nav } = useT("common");
+  const { path } = useLocale();
+  const href = useHref();
+  const mark = useRef<HTMLSpanElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!mark.current) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setScrolled(!entry.isIntersecting)
+    );
+    observer.observe(mark.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <header className="absoluto z-index-30 largura-100porcento">
-      <div className="mx-auto largura-maxima-72rem padding-left-right-1rem media-padding-horizontal-1-5rem">
-        <div
-          className={`display-flex altura-4rem alinhar-itens-centro justificar-conteudo-espaco-entre media-altura-5-rem ${styles.bar}`}
-        >
-          <div className="margem-direita-1rem flex-encolher-0">
-            <Link className="exibir-bloco" href="/" aria-label="fdp">
-              <img
-                src={asset("/src/resources/png/fdp.png")}
-                width="80"
-                height="80"
-                alt="minecraft hacked client fdp"
-              />
-            </Link>
-          </div>
-          <nav className="display-flex flex-crescer-1">
-            <ul
-              className={`display-flex flex-crescer-1 flex-enrolar alinhar-itens-centro justificar-conteudo-fim ${styles.nav}`}
+    <>
+      <span ref={mark} className={styles.mark} aria-hidden="true" />
+      <header className={styles.header} data-scrolled={scrolled || undefined}>
+        <Link href={href("/")} className={styles.brand} aria-label={nav.home}>
+          <Logo />
+          <span aria-hidden="true">FDP Client</span>
+        </Link>
+        <nav className={styles.nav} aria-label={nav.label}>
+          {NAV.map(([key, target]) => (
+            <Link
+              key={key}
+              href={href(target)}
+              aria-current={path === target ? "page" : undefined}
             >
-              <li className="display-flex alinhar-itens-centro">
-                <SearchTrigger />
-              </li>
-              <li className="display-flex alinhar-itens-centro">
-                <LanguageSwitcher />
-              </li>
-              <li>
-                <JuliaNavLink />
-              </li>
-              <li>
-                <Link
-                  className="font-size-0-875rem font-weight-500 text-color-gray-200 transition-all transition-duration-150ms transition-ease-in-out hover-text-white"
-                  href="/community"
-                >
-                  {t.nav.discord}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="button-secondary zywl-relativo largura-100porcento text-color-gray-200 transition-all transition-duration-150ms transition-ease-in-out bg-linear-gradient-gray-padding before-content-pointer-none before-content-absolute before-content-inset-0 before-content-border-radius-9999px before-content-bg-opacity-0-3 hover-text-white paredes"
-                  href="/donate"
-                >
-                  <span className="zywl-relativo exibir-inline-flex alinhar-itens-centro">
-                    {" "}
-                    {t.nav.donateNow}{" "}
-                    <span className="margem-esquerda-0-25rem letter-spacing-0 text-color-purple-600 transition-transform transition-duration-150ms transition-ease-in-out c8087">
-                      -&gt;
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            </ul>
-          </nav>
+              {nav[key]}
+            </Link>
+          ))}
+        </nav>
+        <div className={styles.tools}>
+          <button
+            type="button"
+            className={styles.tool}
+            aria-label={nav.searchAria}
+            onClick={() => openDialog("search")}
+          >
+            <SearchIcon />
+          </button>
+          <LanguageMenu />
+          <button
+            type="button"
+            className={`${styles.tool} ${styles.gui}`}
+            aria-label={nav.gui}
+            onClick={() => openDialog("gui")}
+          >
+            <span className="key">{nav.rightShift}</span>
+          </button>
+          <button
+            type="button"
+            className={`${styles.tool} ${styles.menu}`}
+            aria-label={nav.menu}
+            onClick={() => openDialog("menu")}
+          >
+            <MenuIcon size={24} />
+          </button>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

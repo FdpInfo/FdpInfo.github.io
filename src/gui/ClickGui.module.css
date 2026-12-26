@@ -1,0 +1,187 @@
+.gui {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-gui), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+}
+
+.panel {
+  flex: 0 0 176px;
+  color: #fff;
+  background: var(--gui-head);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--c1) 55%, transparent),
+    0 14px 34px rgb(0 0 0 / 0.42);
+  user-select: none;
+}
+
+.panel[data-dragging] {
+  z-index: 5;
+  box-shadow:
+    0 0 0 1px var(--c1),
+    0 26px 60px rgb(0 0 0 / 0.6);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  height: 34px;
+  padding: 0 9px;
+  color: inherit;
+  font: 700 0.875rem/1 var(--font-gui), system-ui, sans-serif;
+  text-align: left;
+  background: linear-gradient(#242424, #1a1a1a);
+  touch-action: pan-x pan-y;
+}
+
+.head svg {
+  margin-left: auto;
+}
+
+.sign {
+  width: 9px;
+  font-weight: 700;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel:has(> .scroll) {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.panel:has(> .scroll) > .head {
+  flex: none;
+}
+
+.scroll {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c1) #1a1a1a;
+}
+
+.row {
+  display: flex;
+  height: 30px;
+  background: linear-gradient(var(--gui-row), var(--gui-row-low));
+}
+
+.panel li[data-on] .row {
+  color: var(--on);
+  background: linear-gradient(var(--c1), var(--c1-low));
+}
+
+.toggle {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 0 9px;
+  overflow: hidden;
+  color: inherit;
+  font: 500 0.8125rem/30px var(--font-gui), system-ui, sans-serif;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row:hover {
+  filter: brightness(1.28);
+}
+
+.arrow {
+  display: grid;
+  flex: 0 0 30px;
+  place-items: center;
+  color: inherit;
+  opacity: 0.62;
+}
+
+.arrow svg {
+  transition: rotate 0.2s;
+}
+
+.arrow[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+.arrow:hover {
+  opacity: 1;
+}
+
+.head:focus-visible,
+.toggle:focus-visible,
+.arrow:focus-visible,
+.more:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+.settings {
+  margin: 0;
+  padding: 9px 10px 11px;
+  color: #d9d6d9;
+  font: 400 0.8125rem/1.45 var(--font-text), system-ui, sans-serif;
+  background: linear-gradient(rgb(0 0 0 / 0.35), transparent 8px), var(--gui-set);
+}
+
+.settings em {
+  display: block;
+  margin-top: 5px;
+  color: var(--ink-on-dark);
+  font-style: normal;
+}
+
+.more {
+  display: block;
+  height: 30px;
+  padding: 0 9px;
+  color: #b9b5b9;
+  line-height: 30px;
+  text-decoration: none;
+  background: #191919;
+}
+
+.more:hover {
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .gui {
+    gap: 10px;
+  }
+
+  .panel {
+    flex-basis: 164px;
+  }
+
+  .row,
+  .more {
+    height: 38px;
+  }
+
+  .toggle,
+  .more {
+    line-height: 38px;
+  }
+
+  .toggle {
+    font-size: 0.875rem;
+  }
+
+  .head {
+    height: 40px;
+  }
+
+  .arrow {
+    flex-basis: 38px;
+  }
+}

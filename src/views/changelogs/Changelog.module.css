@@ -1,0 +1,268 @@
+.bar {
+  --added: #63d992;
+  --fixed: #7cbcff;
+  --changed: #ecbb57;
+  --removed: #ff8585;
+
+  position: sticky;
+  top: 64px;
+  z-index: 20;
+  padding-block: 12px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.layout {
+  --added: #63d992;
+  --fixed: #7cbcff;
+  --changed: #ecbb57;
+  --removed: #ff8585;
+
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  padding-block: clamp(36px, 4vw, 64px) var(--gap);
+}
+
+:global(html[data-mods~="Fullbright"]) :is(.bar, .layout) {
+  --added: #0f6e36;
+  --fixed: #145a9f;
+  --changed: #7f5200;
+  --removed: #ad231c;
+}
+
+.bar > div {
+  display: flex;
+  gap: 12px 20px;
+  align-items: center;
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filters button {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  height: 44px;
+  padding-inline: 14px;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.filters button:hover {
+  border-color: var(--faint);
+}
+
+.filters button[aria-pressed="true"] {
+  color: var(--on);
+  background: var(--c1);
+  border-color: var(--c1);
+}
+
+.filters i,
+.group i {
+  font: 700 1.125rem/1 var(--mono);
+  font-style: normal;
+}
+
+.filters button[aria-pressed="true"] i {
+  color: inherit;
+}
+
+:is(.bar, .layout) [data-type="added"] i {
+  color: var(--added);
+}
+
+:is(.bar, .layout) [data-type="fixed"] i {
+  color: var(--fixed);
+}
+
+:is(.bar, .layout) [data-type="changed"] i {
+  color: var(--changed);
+}
+
+:is(.bar, .layout) [data-type="removed"] i {
+  color: var(--removed);
+}
+
+.found {
+  color: var(--muted);
+}
+
+.rail {
+  position: sticky;
+  top: 172px;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+}
+
+.rail a {
+  padding-block: 5px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rail a:hover {
+  color: var(--ink);
+}
+
+.none {
+  font-size: 1.25rem;
+}
+
+.versions details {
+  border-top: 1px solid var(--line);
+}
+
+.versions summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  align-items: baseline;
+  padding-block: 18px;
+  color: var(--muted);
+  list-style: none;
+}
+
+.versions summary::-webkit-details-marker {
+  display: none;
+}
+
+.versions summary h2 {
+  min-width: 1.6em;
+  color: var(--text);
+  font-size: clamp(3rem, 5.4vw, 4.75rem);
+}
+
+.versions summary:hover h2 {
+  color: var(--ink);
+}
+
+.versions summary span:last-child {
+  margin-left: auto;
+}
+
+.group {
+  padding-bottom: 26px;
+}
+
+.group h3 {
+  padding-block: 8px;
+  font: 700 1.1875rem/1.3 var(--body);
+  text-transform: none;
+}
+
+.group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  max-width: 62em;
+  padding-block: 4px;
+}
+
+.group li > span {
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.issues {
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.issues h2 {
+  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+}
+
+.issues > p {
+  margin-block: 12px 18px;
+}
+
+.issues ul {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--muted);
+  columns: 2 340px;
+  column-gap: 48px;
+}
+
+.issues li {
+  margin-bottom: 7px;
+  break-inside: avoid;
+}
+
+.issues li::marker {
+  color: var(--ink);
+}
+
+.versions :is(details, section) {
+  scroll-margin-top: 140px;
+}
+
+@media (max-width: 1020px) {
+  .bar > div {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bar label {
+    flex: none;
+    max-width: none;
+  }
+
+  .filters {
+    margin-inline: calc(var(--edge) * -1);
+    padding-inline: var(--edge);
+  }
+
+  .found:empty {
+    display: none;
+  }
+
+  .versions :is(details, section) {
+    scroll-margin-top: 200px;
+  }
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail {
+    position: static;
+    flex-direction: row;
+    margin-inline: calc(var(--edge) * -1);
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .rail a {
+    padding: 10px 14px 10px 0;
+  }
+
+  .versions summary {
+    padding-block: 12px;
+  }
+}

@@ -1,0 +1,72 @@
+import { getChangelog } from "@/lib/changelog";
+import { PageMessages } from "@/lib/i18n/client";
+import type { Locale } from "@/lib/i18n/config";
+import { loadDescriptions } from "@/lib/i18n/descriptions";
+import { loadMessages } from "@/lib/i18n/load";
+import { clientJsonLd } from "@/lib/seo";
+import { getStats } from "@/lib/stats";
+import { Capes } from "./Capes";
+import { Changes, type Teaser } from "./Changes";
+import { Hero } from "./Hero";
+import { HERO_MODULES } from "./heroPanels";
+import { Install } from "./Install";
+import { Julia } from "./Julia";
+import { Modules } from "./Modules";
+import { Questions } from "./Questions";
+import { Showcase } from "./Showcase";
+import { Statement } from "./Statement";
+import { Themes } from "./Themes";
+
+const TEASER_GROUPS = 7;
+
+function getTeaser(): Teaser {
+  const versions = getChangelog();
+  const [latest] = versions;
+  return {
+    version: latest.name,
+    count: latest.count,
+    total: versions.reduce((sum, { count }) => sum + count, 0),
+    groups: latest.groups
+      .filter(({ title }) => title)
+      .sort((a, b) => b.items.length - a.items.length)
+      .slice(0, TEASER_GROUPS)
+      .map(({ title, items }) => ({
+        title: title!,
+        count: items.length,
+        first: (items.find(({ type }) => type === "added") ?? items[0]).text,
+        type: items[0].type,
+      })),
+  };
+}
+
+export async function HomeView({ locale }: { locale: Locale }) {
+  const [{ home }, { meta }, descriptions, stats] = await Promise.all([
+    loadMessages(locale, ["home"]),
+    loadMessages(locale, ["meta"]),
+    loadDescriptions(locale),
+    getStats(),
+  ]);
+  const about = Object.fromEntries(
+    HERO_MODULES.map((name) => [name, descriptions[name]])
+  );
+  return (
+    <PageMessages messages={{ home }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(clientJsonLd(meta.home.description)),
+        }}
+      />
+      <Hero about={about} />
+      <Statement stats={stats} />
+      <Install />
+      <Themes />
+      <Modules />
+      <Capes />
+      <Showcase />
+      <Changes teaser={getTeaser()} />
+      <Julia />
+      <Questions />
+    </PageMessages>
+  );
+}

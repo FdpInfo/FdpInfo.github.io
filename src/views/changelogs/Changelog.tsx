@@ -1,0 +1,162 @@
+"use client";
+
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { Scene } from "@/components/Scene";
+import { SearchField } from "@/components/SearchField";
+import type { ChangeType, Version } from "@/lib/changelog";
+import { useLocale, useT } from "@/lib/i18n/client";
+import { fill, number } from "@/lib/i18n/format";
+import { CLIENT_ISSUE_NEW, CLIENT_RELEASES } from "@/lib/links";
+import styles from "./Changelog.module.css";
+
+const SIGNS: Record<ChangeType, string> = {
+  added: "+",
+  fixed: "*",
+  changed: "~",
+  removed: "−",
+};
+const FILTERS = ["all", "added", "fixed", "changed", "removed"] as const;
+const OPEN = 2;
+
+type Filter = (typeof FILTERS)[number];
+
+function select(versions: Version[], filter: Filter, query: string): Version[] {
+  if (filter === "all" && !query) return versions;
+  return versions
+    .map((version) => {
+      const groups = version.groups
+        .map(({ title, items }) => {
+          const whole = title?.toLowerCase().includes(query);
+          return {
+            title,
+            items: items.filter(
+              ({ type, text }) =>
+                (filter === "all" || type === filter) &&
+                (whole || text.toLowerCase().includes(query))
+            ),
+          };
+        })
+        .filter(({ items }) => items.length);
+      const count = groups.reduce((sum, { items }) => sum + items.length, 0);
+      return { ...version, groups, count };
+    })
+    .filter(({ count }) => count);
+}
+
+type Props = {
+  versions: Version[];
+  issues: { version: string; items: string[] };
+};
+
+export function Changelog({ versions, issues }: Props) {
+  const text = useT("changelogs");
+  const { locale } = useLocale();
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<Filter>("all");
+  const query = useDeferredValue(search).trim().toLowerCase();
+  const filtered = filter !== "all" || query !== "";
+  const shown = useMemo(() => select(versions, filter, query), [versions, filter, query]);
+  const total = versions.reduce((sum, { count }) => sum + count, 0);
+  const found = shown.reduce((sum, { count }) => sum + count, 0);
+
+  useEffect(() => {
+    const open = () => {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
+
+  return (
+    <>
+      <Scene name="sunset">
+        <h1 className="title">{text.title}</h1>
+        <p className="lead">
+          {fill(text.lead, { changes: number(total, locale), versions: versions.length })}{" "}
+          {locale === "en" ? null : text.original}
+        </p>
+      </Scene>
+      <div className={styles.bar}>
+        <div className="wrap">
+          <SearchField label={text.search} clear={text.clear} value={search} onChange={setSearch} />
+          <div className={styles.filters} role="group" aria-label={text.filter}>
+            {FILTERS.map((name) => (
+              <button
+                key={name}
+                type="button"
+                data-type={name}
+                aria-pressed={filter === name}
+                onClick={() => setFilter(name)}
+              >
+                {name === "all" ? null : <i aria-hidden="true">{SIGNS[name]}</i>}
+                {text.types[name]}
+              </button>
+            ))}
+          </div>
+          <p role="status" className={styles.found}>
+            {filtered ? fill(text.found, { count: number(found, locale) }) : ""}
+          </p>
+        </div>
+      </div>
+      <div className={`wrap ${styles.layout}`}>
+        <nav className={styles.rail} aria-label={text.versions}>
+          {shown.map(({ name }) => (
+            <a key={name} href={`#${name.toLowerCase()}`}>
+              {name}
+            </a>
+          ))}
+          <a href="#issues">{text.issues.title}</a>
+          <a href={CLIENT_RELEASES}>{text.releases}</a>
+        </nav>
+        <div className={styles.versions}>
+          {shown.length ? null : (
+            <p className={styles.none}>{fill(text.none, { query: search })}</p>
+          )}
+          {shown.map(({ name, note, count, groups }) => (
+            <details
+              key={`${name}-${filtered}`}
+              id={name.toLowerCase()}
+              open={filtered || versions.findIndex((version) => version.name === name) < OPEN}
+            >
+              <summary>
+                <h2>{name}</h2>
+                <span translate="no">{note}</span>
+                <span>{fill(text.count, { count: number(count, locale) })}</span>
+              </summary>
+              {groups.map(({ title, items }, index) => (
+                <div key={index} className={styles.group} lang="en">
+                  {title ? <h3>{title}</h3> : null}
+                  <ul role="list">
+                    {items.map((item, position) => (
+                      <li key={position} data-type={item.type}>
+                        <i aria-hidden="true">{SIGNS[item.type]}</i>
+                        <span>
+                          <span className="sr">{text.types[item.type]}: </span>
+                          {item.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </details>
+          ))}
+          <section id="issues" className={styles.issues}>
+            <h2>{text.issues.title}</h2>
+            <p>
+              {fill(text.issues.text, { version: issues.version })}{" "}
+              <a href={CLIENT_ISSUE_NEW}>{text.issues.report}</a>
+            </p>
+            <ul lang="en">
+              {issues.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </>
+  );
+}

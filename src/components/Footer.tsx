@@ -1,142 +1,104 @@
 "use client";
 
 import Link from "next/link";
-import { asset } from "@/lib/asset";
-import { DownloadLink } from "@/components/DownloadLink";
-import { useI18n } from "@/lib/i18n";
+import { Fragment } from "react";
+import { openDialog } from "@/gui/store";
+import { useHref, useT } from "@/lib/i18n/client";
+import { CLIENT_ISSUE_NEW, CLIENT_RELEASES, CLIENT_REPO, DISCORD, LUCAS, ZAVZ_REPO } from "@/lib/links";
+import styles from "./Footer.module.css";
+import { LanguageLinks } from "./LanguageMenu";
+
+function Split({ text, slot }: { text: string; slot: React.ReactNode }) {
+  const parts = text.split(/\{\w+\}/);
+  return parts.map((part, index) => (
+    <Fragment key={index}>
+      {part}
+      {index < parts.length - 1 ? slot : null}
+    </Fragment>
+  ));
+}
 
 export function Footer() {
-  const { t } = useI18n();
+  const { footer, targets, nav } = useT("common");
+  const href = useHref();
+  const pages = (list: [string, string][]) =>
+    list.map(([path, label]) => (
+      <li key={path}>
+        <Link href={href(path)}>{label}</Link>
+      </li>
+    ));
+  const links = (list: [string, string][]) =>
+    list.map(([url, label]) => (
+      <li key={url}>
+        <a href={url}>{label}</a>
+      </li>
+    ));
+
   return (
-    <footer>
-      <div className="mx-auto largura-maxima-72rem padding-left-right-1rem media-padding-horizontal-1-5rem">
-        <div className="exibir-grade espacamento-2rem padding-top-bottom-2rem media-grade-modelo-colunas-12 padding-vertical-3rem">
-          <div className="ordem-1 media-coluna-grade-abranger-12 media-ordem-normal media-abranger-coluna-grade-4">
-            <div className="display-flex  altura-100-porcento flex-direction-column justificar-conteudo-espaco-entre media-flex-linha-horizontal media-flex-coluna-vertical">
-              <div className="margem-inferior-1rem media-margem-inferior-0px">
-                <div className="margem-inferior-1rem">
-                  <Link className="exibir-bloco" href="/" aria-label={t.footer.logoAriaLabel}>
-                    <img
-                      src={asset("/src/resources/png/fdp.png")}
-                      width="60"
-                      height="60"
-                      alt={t.footer.logoAlt}
-                    />
-                  </Link>
-                </div>
-                <div className="font-size-0-875rem text-color-gray-200">
-                  © {new Date().getFullYear()} fdpclient{" "}
-                  <span className="text-color-gray-600">·</span> {t.footer.copyright}{" "}
-                  <a
-                    className="text-color-gray-50 transition-all transition-duration-150ms transition-ease-in-out hover-text-white"
-                    href="https://lucas-lima.xyz"
-                  >
-                    {t.footer.author}
-                  </a>
-                  .
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="media-coluna-grade-abranger-6 media-abranger-coluna-grade-3 media-abranger-coluna-grade-2">
-            <h6 className="mb-0-5rem font-size-0-875rem font-weight-500 text-color-gray-50">
-              {t.footer.products}
-            </h6>
-            <ul className="margem-y-0-5rem font-size-0-875rem">
-              <li>
-                <DownloadLink className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray">
-                  {t.footer.download}
-                </DownloadLink>
-              </li>
-              <li>
-                <Link
-                  className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
-                  href="/julia"
-                >
-                  Julia
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
-                  href="/donate"
-                >
-                  {t.footer.donatePlans}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
-                  href="/changelogs"
-                >
-                  {t.footer.changelog}
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="media-coluna-grade-abranger-6 media-abranger-coluna-grade-3 media-abranger-coluna-grade-2">
-            <h6 className="mb-0-5rem font-size-0-875rem font-weight-500 text-color-gray-50">
-              {t.footer.resources}
-            </h6>
-            <ul className="margem-y-0-5rem font-size-0-875rem">
-              <li>
-                <Link
-                  className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
-                  href="/community"
-                >
-                  {t.footer.community}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
-                  href="/tos"
-                >
-                  {t.footer.tos}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
-                  href="/community"
-                >
-                  {t.footer.reportBug}
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="media-coluna-grade-abranger-6 media-abranger-coluna-grade-3 media-abranger-coluna-grade-2">
-            <h6 className="mb-0-5rem font-size-0-875rem font-weight-500 text-color-gray-50">
-              {t.footer.legals}
-            </h6>
-            <ul className="margem-y-0-5rem font-size-0-875rem">
-              <li>
-                <Link
-                  className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
-                  href="/refund"
-                >
-                  {t.footer.refund}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
-                  href="/terms"
-                >
-                  {t.footer.terms}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  className="text-color-gray-300 transition-all transition-duration-150ms transition-ease-in-out hover-text-gray"
-                  href="/privacy"
-                >
-                  {t.footer.privacy}
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <footer className={styles.footer}>
+      <div className={`wrap ${styles.columns}`}>
+        <div>
+          <h2>{footer.client}</h2>
+          <ul role="list">
+            {pages([
+              ["/download/", targets.download],
+              ["/modules/", targets.modules],
+              ["/changelogs/", targets.changelogs],
+            ])}
+            {links([[CLIENT_RELEASES, targets.releases]])}
+          </ul>
         </div>
+        <div>
+          <h2>{footer.project}</h2>
+          <ul role="list">
+            {pages([
+              ["/community/", targets.community],
+              ["/julia/", targets.julia],
+              ["/donate/", targets.donate],
+            ])}
+            {links([[ZAVZ_REPO, targets.zavz]])}
+          </ul>
+        </div>
+        <div>
+          <h2>{targets.community}</h2>
+          <ul role="list">
+            {links([
+              [DISCORD, "Discord"],
+              [CLIENT_REPO, "GitHub"],
+              [CLIENT_ISSUE_NEW, targets.bug],
+              [LUCAS, "lucas-lima.xyz"],
+            ])}
+          </ul>
+        </div>
+        <div>
+          <h2>{footer.legal}</h2>
+          <ul role="list">
+            {pages([
+              ["/privacy/", targets.privacy],
+              ["/tos/", targets.tos],
+              ["/terms/", targets.terms],
+              ["/refund/", targets.refund],
+            ])}
+          </ul>
+        </div>
+        <div>
+          <h2>{nav.language}</h2>
+          <ul role="list">
+            <LanguageLinks />
+          </ul>
+        </div>
+      </div>
+      <button type="button" className={styles.word} onClick={() => openDialog("gui")} aria-label={nav.gui}>
+        <span aria-hidden="true">FDP Client</span>
+      </button>
+      <div className={`wrap ${styles.end}`}>
+        <p>
+          <Split text={footer.rights} slot={<a href={LUCAS}>Zywl</a>} />
+        </p>
+        <p>{footer.disclaimer}</p>
+        <p className={styles.hint}>
+          <Split text={footer.hint} slot={<kbd className="key">{nav.rightShift}</kbd>} />
+        </p>
       </div>
     </footer>
   );

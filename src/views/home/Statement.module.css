@@ -1,0 +1,18 @@
+.statement {
+  padding-block: clamp(64px, 8vw, 128px);
+}
+
+.statement p {
+  font: 900 clamp(2.75rem, 8vw, 8.5rem) / 0.9 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.statement p:lang(zh) {
+  line-height: 1.14;
+}
+
+.statement strong {
+  color: var(--ink);
+  font-weight: inherit;
+}

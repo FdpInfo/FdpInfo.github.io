@@ -1,0 +1,35 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(520px, 100vw);
+  height: max-content;
+  max-height: 100dvh;
+  margin: auto;
+  overflow-y: auto;
+  color: #f4f1f3;
+  background: var(--gui-head);
+  box-shadow:
+    0 0 0 1px var(--c1),
+    0 40px 90px rgb(0 0 0 / 0.6);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 0 20px;
+  font-family: var(--font-gui), system-ui, sans-serif;
+}
+
+.head button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+}
+
+.body {
+  --muted: #b9b3b8;
+
+  padding: 4px 20px 18px;
+}

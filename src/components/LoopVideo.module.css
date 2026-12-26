@@ -1,0 +1,23 @@
+.clip {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: #100f12;
+}
+
+.clip video {
+  width: 100%;
+}
+
+.play {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: var(--on);
+  background: linear-gradient(var(--c1), var(--c1-low));
+  border-radius: 3px;
+}

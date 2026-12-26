@@ -1,0 +1,33 @@
+import type changelogs from "./en/changelogs";
+import type common from "./en/common";
+import type community from "./en/community";
+import type donate from "./en/donate";
+import type download from "./en/download";
+import type home from "./en/home";
+import type julia from "./en/julia";
+import type meta from "./en/meta";
+import type modules from "./en/modules";
+import type notFound from "./en/notFound";
+import type privacy from "./en/privacy";
+import type refund from "./en/refund";
+import type terms from "./en/terms";
+import type tos from "./en/tos";
+
+export type Messages = {
+  changelogs: typeof changelogs;
+  common: typeof common;
+  community: typeof community;
+  donate: typeof donate;
+  download: typeof download;
+  home: typeof home;
+  julia: typeof julia;
+  meta: typeof meta;
+  modules: typeof modules;
+  notFound: typeof notFound;
+  privacy: typeof privacy;
+  refund: typeof refund;
+  terms: typeof terms;
+  tos: typeof tos;
+};
+
+export type LegalDocument = Messages["privacy"];

@@ -1,0 +1,59 @@
+.info,
+.message {
+  min-height: 132px;
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  border-top: 1px solid var(--line);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  overflow-wrap: anywhere;
+}
+
+.facts > a {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+
+.scope {
+  margin-top: 12px;
+}
+
+.hash {
+  display: flex;
+  gap: 4px 12px;
+  align-items: center;
+  margin-top: 4px;
+  color: var(--text);
+}
+
+.hash code {
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 12px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.copy:hover {
+  border-color: var(--c1);
+}
