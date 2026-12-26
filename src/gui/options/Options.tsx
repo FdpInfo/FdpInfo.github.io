@@ -1,6 +1,14 @@
 "use client";
 
-import { useId, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
+import dynamic from "next/dynamic";
+import {
+  useId,
+  useMemo,
+  useRef,
+  type ComponentType,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
 import { normalize } from "@/lib/search";
@@ -25,6 +33,19 @@ type Bench = {
 };
 
 const FEW = 9;
+
+const Nothing = () => null;
+
+const PREVIEWS: Record<string, ComponentType<{ read: Read; wide: boolean }>> = {
+  Animations: dynamic(
+    () =>
+      import("../sword/Sword").then(
+        ({ Sword }) => Sword,
+        () => Nothing
+      ),
+    { ssr: false }
+  ),
+};
 
 function usable(option: Option, value: Value | undefined): value is Value {
   switch (option.kind) {
@@ -425,6 +446,7 @@ export function Options({
     );
   }
 
+  const Preview = PREVIEWS[name];
   const acts = ACTS[name] ?? [];
   const read: Read = (key) => {
     const option = known.get(key);
@@ -438,7 +460,7 @@ export function Options({
     wide,
     query,
     english: locale === "en",
-    small,
+    small: small || Boolean(Preview),
     change(option, value) {
       const key = keyOf(option);
       const back = option.kind !== "color" && same(value, option.value);
@@ -455,7 +477,9 @@ export function Options({
       tabIndex={-1}
       aria-label={fill(text.label, { name })}
       data-wide={wide || undefined}
+      data-preview={Preview ? "" : undefined}
     >
+      {Preview ? <Preview read={read} wide={wide} /> : null}
       <div className={styles.list}>
         <List entries={entries!} bench={bench} />
       </div>

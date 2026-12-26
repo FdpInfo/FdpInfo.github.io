@@ -85,6 +85,10 @@ const common = {
     from: "{name}, from",
     to: "{name}, to",
     inGame: "set in the game",
+    sword: "Sword preview",
+    hit: "Hit",
+    block: "Block",
+    math: "The sword moves with the same math as the client.",
   },
   categories: {
     combat: "Combat",

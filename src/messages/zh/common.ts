@@ -87,6 +87,10 @@ const common: Messages["common"] = {
     from: "{name}，最小",
     to: "{name}，最大",
     inGame: "在游戏里设置",
+    sword: "剑的预览",
+    hit: "攻击",
+    block: "格挡",
+    math: "剑的动作与客户端使用相同的计算。",
   },
   categories: {
     combat: "战斗",

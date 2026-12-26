@@ -1,5 +1,6 @@
 import { themeByName } from "@/lib/client-data";
 import { DEFAULT_THEME, skyColor, type Rgb } from "@/lib/theme";
+import { program } from "./gl";
 import { calm, isOn } from "./store";
 
 type Source = HTMLVideoElement | HTMLImageElement;
@@ -40,24 +41,6 @@ void main() {
   gl_FragColor = vec4(mix(x, sky, gate), 1.);
 }`;
 
-function program(gl: WebGLRenderingContext): WebGLProgram | null {
-  const made = gl.createProgram();
-  if (!made) return null;
-  for (const [type, code] of [
-    [gl.VERTEX_SHADER, VERTEX],
-    [gl.FRAGMENT_SHADER, FRAGMENT],
-  ] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, code);
-    gl.compileShader(shader);
-    gl.attachShader(made, shader);
-  }
-  gl.bindAttribLocation(made, 0, "p");
-  gl.linkProgram(made);
-  return gl.getProgramParameter(made, gl.LINK_STATUS) ? made : null;
-}
-
 function colorsOf(name: string): Pair {
   const theme = themeByName(name)!;
   return [skyColor(theme.from), skyColor(theme.to)];
@@ -89,7 +72,7 @@ export function paintSky(canvas: HTMLCanvasElement, source: Source, theme: strin
     failIfMajorPerformanceCaveat: true,
     powerPreference: "low-power",
   });
-  const made = gl && program(gl);
+  const made = gl && program(gl, VERTEX, FRAGMENT, "p");
   if (!gl || !made) return null;
 
   const video = source instanceof HTMLVideoElement ? source : null;

@@ -87,6 +87,10 @@ const common: Messages["common"] = {
     from: "{name}, от",
     to: "{name}, до",
     inGame: "задаётся в игре",
+    sword: "Предпросмотр меча",
+    hit: "Ударить",
+    block: "Блок",
+    math: "Меч движется по тем же формулам, что и в клиенте.",
   },
   categories: {
     combat: "Бой",

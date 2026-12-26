@@ -87,6 +87,10 @@ const common: Messages["common"] = {
     from: "{name}, desde",
     to: "{name}, hasta",
     inGame: "se elige en el juego",
+    sword: "Vista previa de la espada",
+    hit: "Golpear",
+    block: "Bloquear",
+    math: "La espada se mueve con los mismos cálculos que el cliente.",
   },
   categories: {
     combat: "Combate",

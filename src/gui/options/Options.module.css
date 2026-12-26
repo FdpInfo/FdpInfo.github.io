@@ -42,6 +42,17 @@
   column-gap: clamp(28px, 3.4vw, 52px);
 }
 
+.options[data-wide][data-preview] {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(28px, 3.4vw, 52px);
+  align-items: start;
+}
+
+.options[data-wide][data-preview] > :first-child {
+  grid-row: 1 / span 2;
+}
+
 .option {
   display: grid;
   gap: 2px;
@@ -427,6 +438,10 @@
 
   .options[data-wide] {
     --o-row: 38px;
+  }
+
+  .options[data-wide][data-preview] {
+    display: block;
   }
 
   .group summary,
