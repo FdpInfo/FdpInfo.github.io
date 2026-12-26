@@ -72,6 +72,8 @@
 }
 
 .panels {
+  --panel: clamp(164px, (100vw - 2 * var(--edge) - 72px) / 7, 176px);
+
   padding: 6px var(--edge) 24px;
   overflow: auto;
   scrollbar-width: thin;
