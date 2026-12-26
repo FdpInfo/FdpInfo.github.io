@@ -507,6 +507,11 @@
       "group": "Client"
     },
     {
+      "name": "ClickRecorder",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
       "name": "ClickTp",
       "category": "exploit",
       "group": "Extras"
@@ -1432,6 +1437,11 @@
       "group": "Main"
     },
     {
+      "name": "RotationRecorder",
+      "category": "other",
+      "group": "Miscellaneous"
+    },
+    {
       "name": "Rotations",
       "category": "client",
       "group": "Client"
@@ -1700,6 +1710,11 @@
       "name": "TNTTrails",
       "category": "visual",
       "group": "Overlay"
+    },
+    {
+      "name": "TpAura",
+      "category": "combat",
+      "group": "Rage"
     },
     {
       "name": "Tracers",
@@ -2177,6 +2192,12 @@
       "name": "Lava",
       "from": "#ff8c00",
       "to": "#c80000",
+      "animated": false
+    },
+    {
+      "name": "Vergren",
+      "from": "#aaffa9",
+      "to": "#11ffbd",
       "animated": false
     }
   ],

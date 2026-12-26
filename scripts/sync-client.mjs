@@ -38,16 +38,17 @@ const groups = Object.fromEntries(
     (match) => [match[1], match[2]]
   )
 );
+const MODULE =
+  /object\s+\w+\s*:\s*Module\(\s*(?:name\s*=\s*)?"([^"]+)"\s*,\s*(?:category\s*=\s*)?Category\.(\w+)(?:\s*,\s*(?:subCategory\s*=\s*)?Category\.SubCategory\.(\w+))?/g;
+const RECORDER = /object\s+\w+\s*:\s*ChartRecorderModule\(\s*"([^"]+)"\s*\)/g;
 const forced = {};
 const modules = walk(join(SOURCE, "features/module/modules"))
   .filter((file) => file.endsWith(".kt"))
   .flatMap((file) => {
     const source = read(file);
-    return [
-      ...source.matchAll(
-        /object\s+\w+\s*:\s*Module\(\s*"([^"]+)"\s*,\s*Category\.(\w+)(?:\s*,\s*Category\.SubCategory\.(\w+))?/g
-      ),
-    ].map(({ index, 1: name, 2: category, 3: group }) => {
+    return [...source.matchAll(MODULE), ...source.matchAll(RECORDER)].map((match) => {
+      const { index, 1: name } = match;
+      const [category, group] = match[2] ? [match[2], match[3]] : ["OTHER", "MISCELLANEOUS"];
       const own = block(source.slice(index), "Module(").match(/forcedDescription\s*=\s*"([^"]+)"/);
       if (own) forced[name] = own[1];
       return {
@@ -59,6 +60,13 @@ const modules = walk(join(SOURCE, "features/module/modules"))
   })
   .sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
 
+const expected = Number(
+  read(join(SOURCE, "features/module/ModuleRegistryValidator.kt")).match(/EXPECTED_BUILT_IN_MODULES\s*=\s*(\d+)/)?.[1]
+);
+if (modules.length !== expected) {
+  throw new Error(`Found ${modules.length} modules, but the client registers ${expected}`);
+}
+
 const themeSource = read(join(SOURCE, "utils/client/ClientThemesUtils.kt"));
 const pairs = {};
 for (const text of [block(themeSource, "val colorMap = mapOf("), themeSource.slice(themeSource.indexOf("fun themeGradient"))]) {
@@ -69,9 +77,17 @@ for (const text of [block(themeSource, "val colorMap = mapOf("), themeSource.sli
   }
 }
 const animated = { rainbow: ["#ff0000", "#80ff00"], astolfo: ["#ff66ff", "#66ffff"] };
-const themes = strings(
-  block(read(join(SOURCE, "ui/client/clickgui/sidegui/managers/SideGuiColorManager.kt")), "private val themeColors = arrayOf(")
-).map((name) => {
+const CLICK_GUI = join(SOURCE, "ui/client/clickgui");
+const listed = [
+  ...strings(block(read(join(CLICK_GUI, "sidegui/managers/SideGuiColorManager.kt")), "private val themeColors = arrayOf(")),
+  ...strings(
+    block(read(join(CLICK_GUI, "style/styles/nextgen/NextGenClickGuiBridge.kt")), "private val THEME_MODES = arrayOf(")
+  ),
+];
+const unique = listed.filter(
+  (name, index) => listed.findIndex((other) => other.toLowerCase() === name.toLowerCase()) === index
+);
+const themes = unique.map((name) => {
   const pair = pairs[name.toLowerCase()] ?? animated[name.toLowerCase()];
   if (!pair) throw new Error(`Theme without colors: ${name}`);
   return { name, from: pair[0], to: pair[1], animated: name.toLowerCase() in animated };
