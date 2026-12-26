@@ -15,7 +15,7 @@ const zavz = {
     {
       title: "It finds the game",
       text:
-        "Auto detect looks for Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge and the official Minecraft 1.8.9. You can also pick one of them yourself.",
+        "Auto detect looks for Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge and the official Minecraft 1.8.9. The open ones show up in a list for you to choose.",
     },
     {
       title: "Or waits for it",

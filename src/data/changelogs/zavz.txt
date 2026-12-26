@@ -21,7 +21,5 @@
 * A version loaded earlier no longer keeps the new one from loading
 * Shows the watcher's progress and keeps the chosen project when you open the injector again
 > Interface
-+ 10 color themes
 + Notifications, progress bars and smoother animations
-+ An area to drag and drop .dll files
 ~ Clearer error messages

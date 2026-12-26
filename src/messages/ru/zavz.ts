@@ -17,7 +17,7 @@ const zavz: Messages["zavz"] = {
     {
       title: "Он сам найдёт игру",
       text:
-        "Автопоиск проверяет Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge и официальный Minecraft 1.8.9. Нужный клиент можно выбрать и вручную.",
+        "Автопоиск проверяет Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge и официальный Minecraft 1.8.9. Открытые появятся в списке, останется выбрать нужный.",
     },
     {
       title: "Или дождётся её",

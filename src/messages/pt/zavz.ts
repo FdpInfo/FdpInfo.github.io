@@ -17,7 +17,7 @@ const zavz: Messages["zavz"] = {
     {
       title: "Ele acha o jogo",
       text:
-        "A detecção automática procura Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge e o Minecraft 1.8.9 oficial. Você também pode escolher um deles.",
+        "A detecção automática procura Lunar Client, Badlion Client, CheatBreaker, CMCLIENT, Forge e o Minecraft 1.8.9 oficial. Os que estiverem abertos aparecem em uma lista para você escolher.",
     },
     {
       title: "Ou espera por ele",

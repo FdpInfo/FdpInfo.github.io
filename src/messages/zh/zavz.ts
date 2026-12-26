@@ -16,7 +16,7 @@ const zavz: Messages["zavz"] = {
     {
       title: "自动找到游戏",
       text:
-        "自动检测会查找 Lunar Client、Badlion Client、CheatBreaker、CMCLIENT、Forge 和官方 Minecraft 1.8.9。你也可以自己指定一个。",
+        "自动检测会查找 Lunar Client、Badlion Client、CheatBreaker、CMCLIENT、Forge 和官方 Minecraft 1.8.9。已经打开的会显示在列表中，由你选择。",
     },
     {
       title: "也可以等游戏启动",
