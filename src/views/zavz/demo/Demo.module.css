@@ -129,6 +129,7 @@
 }
 
 .frame {
+  --ring: #f4f1f3;
   --u: 0.1cqw;
   --zoom: 1;
   --x: 0;

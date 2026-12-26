@@ -26,8 +26,14 @@
   color: var(--muted);
 }
 
-.demo {
-  margin-right: calc(var(--side) * -1);
+.hero .demo {
+  width: calc(100% + var(--side));
+}
+
+@media (min-width: 2200px) {
+  .hero .demo {
+    width: 100%;
+  }
 }
 
 .features {
@@ -105,7 +111,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .demo {
+  .hero .demo {
+    width: calc(100% + 2 * var(--edge));
     margin-inline: calc(var(--edge) * -1);
   }
 

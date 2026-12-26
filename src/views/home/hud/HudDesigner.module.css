@@ -116,7 +116,11 @@
     position: sticky;
     top: 64px;
     z-index: 1;
-    margin-bottom: 48px;
+    margin-bottom: var(--room, 0);
+  }
+
+  .designer:is([data-waiting], :has([data-panel])) {
+    --room: 48px;
   }
 }
 

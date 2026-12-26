@@ -5,6 +5,7 @@
   min-height: min(1000px, 74vw);
   padding-block: var(--gap);
   overflow: hidden;
+  scroll-margin-top: calc(50svh - min(500px, 37vw) + 32px);
 }
 
 .text {
@@ -107,6 +108,7 @@
     display: block;
     min-height: 0;
     padding-bottom: 0;
+    scroll-margin-top: 0;
   }
 
   .text {

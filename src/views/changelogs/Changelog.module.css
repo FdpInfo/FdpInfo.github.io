@@ -19,10 +19,6 @@
   align-items: center;
 }
 
-.demo {
-  margin-right: calc(var(--side) * -1);
-}
-
 .products {
   display: flex;
   flex-wrap: wrap;
@@ -367,7 +363,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .demo {
+  .hero .demo {
+    width: calc(100% + 2 * var(--edge));
     margin-inline: calc(var(--edge) * -1);
   }
 

@@ -103,7 +103,7 @@
 }
 
 .gui {
-  --panel: clamp(164px, (100% - 72px) / 7, 176px);
+  --panel: clamp(148px, (100% - 72px) / 7, 176px);
 
   justify-content: space-between;
 }

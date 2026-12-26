@@ -186,58 +186,60 @@ export function Catalogue({ about: first, commit }: { about: Descriptions; commi
           {fill(text.lead, { count: MODULES.length, options: number(OPTION_COUNT, locale) })}
         </p>
       </Scene>
-      <div className={styles.bar}>
-        <div className="wrap">
-          <SearchField
-            label={text.search}
-            value={search}
-            onChange={setSearch}
-            onFocus={() => setWanted(true)}
-          />
-          <nav ref={nav} aria-label={text.categories}>
-            {groups.map(({ category, modules }) => (
-              <a
-                key={category}
-                href={modules.length ? `#${category}` : undefined}
-                aria-current={category === reading ? "true" : undefined}
-                aria-disabled={!modules.length || undefined}
-                data-empty={!modules.length || undefined}
-              >
-                <CategoryIcon category={category} />
-                {categories[category]}
-                <span>{modules.length}</span>
-              </a>
-            ))}
-          </nav>
+      <div>
+        <div className={styles.bar}>
+          <div className="wrap">
+            <SearchField
+              label={text.search}
+              value={search}
+              onChange={setSearch}
+              onFocus={() => setWanted(true)}
+            />
+            <nav ref={nav} aria-label={text.categories}>
+              {groups.map(({ category, modules }) => (
+                <a
+                  key={category}
+                  href={modules.length ? `#${category}` : undefined}
+                  aria-current={category === reading ? "true" : undefined}
+                  aria-disabled={!modules.length || undefined}
+                  data-empty={!modules.length || undefined}
+                >
+                  <CategoryIcon category={category} />
+                  {categories[category]}
+                  <span>{modules.length}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
         </div>
-      </div>
-      <p className="sr" role="status">
-        {query ? fill(text.found, { count: matches, total: MODULES.length }) : ""}
-      </p>
-      <div className={`wrap ${styles.groups}`}>
-        {matches ? null : (
-          <p className={styles.none}>{fill(text.none, { query: search })}</p>
-        )}
-        {groups.map(({ category, modules }) =>
-          modules.length ? (
-            <section key={category} id={category} className={styles.group}>
-              <h2 className="title title--mid">
-                {categories[category]} <span>{modules.length}</span>
-              </h2>
-              <ul role="list">
-                {modules.map((module) => (
-                  <Card
-                    key={module.name}
-                    module={module}
-                    about={about[module.name] ?? ""}
-                    query={query.length < LEAST ? "" : query}
-                    found={found.get(module.name) ?? NONE}
-                  />
-                ))}
-              </ul>
-            </section>
-          ) : null
-        )}
+        <p className="sr" role="status">
+          {query ? fill(text.found, { count: matches, total: MODULES.length }) : ""}
+        </p>
+        <div className={`wrap ${styles.groups}`}>
+          {matches ? null : (
+            <p className={styles.none}>{fill(text.none, { query: search })}</p>
+          )}
+          {groups.map(({ category, modules }) =>
+            modules.length ? (
+              <section key={category} id={category} className={styles.group}>
+                <h2 className="title title--mid">
+                  {categories[category]} <span>{modules.length}</span>
+                </h2>
+                <ul role="list">
+                  {modules.map((module) => (
+                    <Card
+                      key={module.name}
+                      module={module}
+                      about={about[module.name] ?? ""}
+                      query={query.length < LEAST ? "" : query}
+                      found={found.get(module.name) ?? NONE}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ) : null
+          )}
+        </div>
       </div>
       <section className={`raised ${styles.end}`}>
         <div className="wrap">
