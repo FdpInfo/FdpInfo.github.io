@@ -1,0 +1,38 @@
+.row,
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.fromRight {
+  clip-path: inset(-8000px 0 -8000px -8000px);
+}
+
+.fromLeft {
+  clip-path: inset(-8000px -8000px -8000px -8px);
+}
+
+.moves {
+  transition: transform 0.52s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.in {
+  animation: arrive;
+}
+
+.out {
+  animation: depart forwards;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateX(var(--from));
+  }
+}
+
+@keyframes depart {
+  to {
+    transform: translateX(var(--from));
+  }
+}

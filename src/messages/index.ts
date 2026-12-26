@@ -5,6 +5,7 @@ import type community from "./en/community";
 import type donate from "./en/donate";
 import type download from "./en/download";
 import type home from "./en/home";
+import type hud from "./en/hud";
 import type julia from "./en/julia";
 import type meta from "./en/meta";
 import type modules from "./en/modules";
@@ -24,6 +25,7 @@ export type Messages = {
   donate: typeof donate;
   download: typeof download;
   home: typeof home;
+  hud: typeof hud;
   julia: typeof julia;
   meta: typeof meta;
   modules: typeof modules;

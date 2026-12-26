@@ -1,0 +1,41 @@
+.key {
+  position: absolute;
+}
+
+.face,
+.fill,
+.close {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+  transition: var(--time) cubic-bezier(0.19, 1, 0.22, 1);
+  transition-property: inset, background-color, box-shadow;
+}
+
+.face {
+  background-color: var(--rest);
+  outline: var(--line);
+  outline-offset: var(--inside);
+}
+
+.key[data-down] .mixes {
+  inset: var(--shrink);
+  background-color: var(--press);
+}
+
+.fill {
+  inset: var(--half);
+  background-color: var(--press);
+}
+
+.key[data-down] .fill {
+  inset: 0;
+}
+
+.close {
+  box-shadow: inset 0 0 0 0 var(--press);
+}
+
+.key[data-down] .close {
+  box-shadow: inset 0 0 0 var(--half) var(--press);
+}

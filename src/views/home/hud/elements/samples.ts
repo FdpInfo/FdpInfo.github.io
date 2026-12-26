@@ -1,0 +1,27 @@
+export const OWN_NAME = "FDPUser";
+
+export const TAGS: Record<string, string> = {
+  AutoArmor: "Fast",
+  AutoBlock: "2",
+  Backtrack: "100",
+  Criticals: "Packet",
+  ESP: "Box",
+  FakePlayer: "20.0 HP",
+  FastUse: "NCP",
+  Flight: "Vanilla",
+  HighJump: "Vanilla",
+  HitSelect: "Burst",
+  Jesus: "NCP",
+  KillAura: "Switch",
+  LongJump: "NCP",
+  NoFall: "MLG",
+  Scaffold: "Normal",
+  Speed: "NCPBHop",
+  Spider: "Collide",
+  Sprint: "Vanilla",
+  Step: "NCP",
+  SuperKnockback: "Old",
+  Teleport: "Tp",
+  TimerRange: "Modern",
+  Velocity: "0% 0%",
+};

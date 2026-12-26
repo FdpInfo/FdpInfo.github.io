@@ -1,0 +1,29 @@
+.mark {
+  --line: #000;
+
+  text-shadow:
+    2.4px 0 0 var(--line),
+    -2.4px 0 0 var(--line),
+    0 2.4px 0 var(--line),
+    0 -2.4px 0 var(--line);
+}
+
+.mark.one {
+  --line: rgb(255 255 255 / 0.44);
+}
+
+.mark.two {
+  --line: rgb(85 255 85 / 0.44);
+}
+
+.mark.three {
+  --line: rgb(0 170 170 / 0.44);
+}
+
+.mark.four {
+  --line: rgb(170 0 0 / 0.44);
+}
+
+.mark.five {
+  --line: rgb(255 170 0 / 0.44);
+}

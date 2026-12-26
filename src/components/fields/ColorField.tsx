@@ -87,10 +87,12 @@ type Props = {
   label: string;
   value: string;
   described?: string;
+  bare?: boolean;
+  onOpen?: () => void;
   onChange: (value: string) => void;
 };
 
-export function ColorField({ label, value, described, onChange }: Props) {
+export function ColorField({ label, value, described, bare, onOpen, onChange }: Props) {
   const { color: text } = useT("common").options;
   const { button, box, open, setOpen } = usePopup<HTMLDivElement>();
   const [color, setColor] = useState<Hsva>(() => toHsva(value));
@@ -127,6 +129,7 @@ export function ColorField({ label, value, described, onChange }: Props) {
   return (
     <span
       className={styles.color}
+      data-bare={bare || undefined}
       style={
         { "--whole": value, "--solid": solid, "--pure": `hsl(${h * 360}deg 100% 50%)` } as CSSProperties
       }
@@ -139,9 +142,12 @@ export function ColorField({ label, value, described, onChange }: Props) {
         aria-expanded={open}
         aria-label={`${label}: #${code}`}
         aria-describedby={described}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (!open) onOpen?.();
+          setOpen(!open);
+        }}
       >
-        <code translate="no">#{code}</code>
+        {bare ? null : <code translate="no">#{code}</code>}
         <i />
       </button>
       {open ? (

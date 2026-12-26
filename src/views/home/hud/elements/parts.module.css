@@ -1,0 +1,129 @@
+.layer {
+  --turn: 0turn;
+  --beat: 0turn;
+  --flow: 0;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+  text-rendering: geometricPrecision;
+  transform: scale(0.125);
+  transform-origin: 0 0;
+}
+
+.still,
+.still * {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+
+.box {
+  position: absolute;
+}
+
+.frame {
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.shade {
+  box-shadow: 0 0 72px rgb(0 0 0 / 0.48);
+}
+
+.words {
+  position: absolute;
+  line-height: 1;
+  white-space: pre;
+}
+
+.bold {
+  letter-spacing: 0.025em;
+  -webkit-text-stroke: 0.04em currentColor;
+}
+
+.twice {
+  letter-spacing: 8px;
+  text-shadow: 8px 0 0 currentColor;
+}
+
+.bare {
+  --halo: 0 0 12px rgb(0 0 0 / 0.5);
+}
+
+.black {
+  text-shadow:
+    8px 8px 0 rgb(0 0 0 / 0.59),
+    var(--halo, 0 0 #0000);
+}
+
+.dark {
+  text-shadow:
+    8px 8px 0 color-mix(in srgb, currentColor 25%, #000),
+    var(--halo, 0 0 #0000);
+}
+
+.dark .twice {
+  text-shadow:
+    8px 0 0 currentColor,
+    8px 8px 0 color-mix(in srgb, currentColor 25%, #000),
+    16px 8px 0 color-mix(in srgb, currentColor 25%, #000);
+}
+
+.soft {
+  text-shadow: 4px 4px 0 color-mix(in srgb, currentColor 25%, #000);
+}
+
+.ghost {
+  color: transparent;
+}
+
+.cut {
+  color: transparent;
+  background-clip: text;
+}
+
+.glyph {
+  position: absolute;
+}
+
+.glyph svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sharp {
+  image-rendering: pixelated;
+}
+
+.head {
+  background-size: 100% 100%;
+}
+
+.hit {
+  background: #f00;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  animation: hit 0.5s linear;
+}
+
+@keyframes hit {
+  from {
+    opacity: 1;
+  }
+}
+
+.flash {
+  animation: flash 0.5s steps(1);
+}
+
+@keyframes flash {
+  from {
+    filter: sepia(1) saturate(8) hue-rotate(-50deg);
+  }
+}

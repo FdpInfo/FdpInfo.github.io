@@ -1,0 +1,59 @@
+.own {
+  position: relative;
+}
+
+.lean {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  margin-left: calc(var(--u) * -8);
+  transform: rotateX(var(--pitch, var(--look-pitch, 0deg)));
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+
+.own .lean {
+  bottom: 80px;
+}
+
+.turn {
+  rotate: y calc(var(--yaw, var(--look-yaw, 0deg)) + 0.37deg);
+  transform-style: preserve-3d;
+}
+
+.turn > div > div {
+  animation: none;
+}
+
+.turn > div > div:first-child {
+  rotate: y var(--yaw, var(--look-yaw, 0deg));
+  transform: rotateX(var(--pitch, var(--look-pitch, 0deg)));
+  transform-origin: 50% 100%;
+}
+
+.turn > div > span {
+  display: none;
+}
+
+.sweep,
+.sweep > div > div:first-child {
+  animation: sweep 1.167s linear infinite alternate;
+}
+
+@keyframes sweep {
+  from {
+    rotate: y -21.03deg;
+  }
+  25% {
+    rotate: y -14.38deg;
+  }
+  50% {
+    rotate: y 0deg;
+  }
+  75% {
+    rotate: y 14.38deg;
+  }
+  to {
+    rotate: y 21.03deg;
+  }
+}

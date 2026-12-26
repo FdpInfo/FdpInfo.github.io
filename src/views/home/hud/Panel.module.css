@@ -1,0 +1,271 @@
+.float,
+.sheet {
+  --blue: rgb(37 126 255);
+  --red: #f55;
+  --off: #bdbac0;
+
+  color: #fff;
+}
+
+.float {
+  --row: 10px;
+  --pad: 2px;
+  --lead: 0;
+  --thin: 1px;
+  --rail: 10px;
+  --inset: 6px;
+  --tick: 3px;
+  --dot: 5px;
+  --square: 9px;
+  --side: 0;
+  --gap: 4px;
+  --field: 9px;
+  --columns: 1fr;
+
+  position: absolute;
+  inset: 4px 6px 6px;
+  z-index: 200;
+  display: grid;
+  grid-template: minmax(0, var(--y)) max-content / minmax(0, var(--x)) max-content;
+  font: 600 8.75px / var(--row) "HUD Outfit", var(--font-gui), system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.sheet {
+  --row: 40px;
+  --pad: 14px;
+  --lead: 12px;
+  --thin: 2px;
+  --rail: 40px;
+  --inset: 0px;
+  --tick: 12px;
+  --dot: 16px;
+  --square: 40px;
+  --side: 72px;
+  --gap: 10px;
+  --field: 40px;
+  --columns: repeat(auto-fill, minmax(128px, 1fr));
+
+  height: 100%;
+  font: 600 1rem/1.2 "HUD Outfit", var(--font-gui), system-ui, sans-serif;
+  background: #121114;
+  scroll-margin-top: 64px;
+}
+
+.float .panel {
+  grid-area: 2 / 2;
+  width: 120px;
+  pointer-events: auto;
+}
+
+.float .panel[data-view="details"] {
+  width: max-content;
+  min-width: 164px;
+  max-width: 176px;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  font-weight: 700;
+}
+
+.head .remove {
+  color: var(--on);
+  text-shadow: none;
+}
+
+.head [data-tool]:hover {
+  background: rgb(0 0 0 / 0.22);
+}
+
+.float .head {
+  height: 14px;
+  margin-inline: -4px;
+  background: linear-gradient(90deg, transparent, var(--c1));
+  border-radius: 3px;
+  text-shadow: 0.8px 0.8px rgb(0 0 0 / 0.6);
+  touch-action: none;
+}
+
+.float .head button:not([data-tool]) {
+  flex: 1;
+  cursor: move;
+}
+
+.float .panel[data-view="details"] .head button:not([data-tool]) {
+  text-align: left;
+}
+
+.float .head [data-tool] {
+  padding-inline: 5px;
+  border-radius: 3px;
+}
+
+.float .head svg {
+  width: 9px;
+  height: 9px;
+}
+
+.sheet .head {
+  align-items: center;
+  height: 48px;
+  background:
+    linear-gradient(90deg, transparent, var(--c1)),
+    #1d1d1d;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+
+.sheet .head strong {
+  flex: 1;
+  padding-left: var(--pad);
+  font-size: 1.0625rem;
+}
+
+.sheet .head [data-tool] {
+  min-width: 48px;
+  height: 100%;
+  padding-inline: var(--pad);
+}
+
+.sheet .head [data-tool] + strong {
+  padding-left: 0;
+}
+
+.sheet .head svg {
+  width: 20px;
+  height: 20px;
+}
+
+.body {
+  display: grid;
+}
+
+.float .body {
+  max-height: 200px;
+  padding: 3px 0 2px;
+  overflow-y: auto;
+  background: rgb(0 0 0 / 0.85);
+  border-radius: 0 0 3px 3px;
+  scrollbar-color: auto;
+  scrollbar-width: auto;
+}
+
+.float .body::-webkit-scrollbar {
+  width: 3px;
+}
+
+.float .body::-webkit-scrollbar-track {
+  background: rgb(41 41 41);
+}
+
+.float .body::-webkit-scrollbar-thumb {
+  background: var(--blue);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .float .body {
+    scrollbar-color: var(--blue) rgb(41 41 41);
+    scrollbar-width: thin;
+  }
+}
+
+.body > button,
+.body > p {
+  min-height: var(--row);
+  padding-inline: var(--pad);
+  text-align: left;
+}
+
+.float .body > button:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.panel :focus-visible {
+  outline: var(--thin) solid #fff;
+  outline-offset: calc(var(--thin) * -1);
+}
+
+.strong,
+.heading {
+  font-weight: 700;
+}
+
+.float .heading {
+  margin-top: 5px;
+}
+
+.sheet .body {
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+}
+
+.sheet .body > * {
+  grid-column: 1 / -1;
+}
+
+.sheet .body > button,
+.sheet .body > p {
+  display: flex;
+  align-items: center;
+}
+
+.sheet .body > button {
+  min-height: 46px;
+  background: linear-gradient(#2b2d32, #1f2125);
+}
+
+.sheet .panel:not([data-view="details"]) .body > button,
+.sheet .spot {
+  grid-column: auto;
+}
+
+.sheet .panel[data-view="details"] .body {
+  gap: 0;
+  padding-block: 6px 20px;
+}
+
+.question {
+  padding: 3px 0 4px;
+  text-align: center;
+}
+
+.question button {
+  width: 30px;
+  height: 14px;
+  margin: 3px 6px 0;
+}
+
+.question [data-answer="yes"] {
+  background: #0a7d0a;
+}
+
+.question [data-answer="no"] {
+  background: #b20000;
+}
+
+.sheet .question {
+  padding: 16px var(--pad);
+}
+
+.sheet .question button {
+  width: 96px;
+  height: 44px;
+  margin: 12px 8px 0;
+}
+
+@media (max-width: 900px) and (min-height: 560px), (pointer: coarse) and (min-height: 560px) {
+  .sheet {
+    scroll-margin-top: calc(64px + var(--high));
+  }
+
+  .sheet .head {
+    position: sticky;
+    top: calc(64px + var(--high));
+  }
+
+  .sheet :focus-visible {
+    scroll-margin-top: calc(124px + var(--high));
+  }
+}

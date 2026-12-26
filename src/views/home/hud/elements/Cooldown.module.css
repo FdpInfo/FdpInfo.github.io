@@ -1,0 +1,11 @@
+.charge {
+  transform-origin: 0 0;
+  animation: charge 1.6s linear -0.5s infinite;
+}
+
+@keyframes charge {
+  80%,
+  to {
+    transform: scaleX(0);
+  }
+}

@@ -1,0 +1,8 @@
+.editor {
+  display: contents;
+}
+
+.dock {
+  grid-area: 3 / 1;
+  min-width: 0;
+}

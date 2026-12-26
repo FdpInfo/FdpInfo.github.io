@@ -11,6 +11,7 @@ import { Changes, type Teaser } from "./Changes";
 import { Duo } from "./Duo";
 import { Hero } from "./Hero";
 import { HERO_MODULES } from "./heroPanels";
+import { HudDesigner } from "./hud/HudDesigner";
 import { Install } from "./Install";
 import { Modules } from "./Modules";
 import { Questions } from "./Questions";
@@ -42,8 +43,8 @@ function getTeaser(): Teaser {
 }
 
 export async function HomeView({ locale }: { locale: Locale }) {
-  const [{ home }, { meta }, descriptions, stats] = await Promise.all([
-    loadMessages(locale, ["home"]),
+  const [{ home, hud }, { meta }, descriptions, stats] = await Promise.all([
+    loadMessages(locale, ["home", "hud"]),
     loadMessages(locale, ["meta"]),
     loadDescriptions(locale),
     getStats(),
@@ -52,7 +53,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
     HERO_MODULES.map((name) => [name, descriptions[name]])
   );
   return (
-    <PageMessages messages={{ home }}>
+    <PageMessages messages={{ home, hud }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -65,6 +66,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
       <Duo />
       <Install />
       <Themes />
+      <HudDesigner />
       <Modules />
       <Capes />
       <Showcase />

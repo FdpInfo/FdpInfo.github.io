@@ -1,0 +1,131 @@
+.hud {
+  scroll-margin-top: calc(84px - var(--gap));
+}
+
+.top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 30em);
+  gap: 0 clamp(28px, 5vw, 88px);
+  align-items: end;
+  justify-content: space-between;
+}
+
+.box {
+  margin-top: clamp(24px, 2.4vw, 36px);
+  container-type: inline-size;
+}
+
+.designer {
+  --bar: 58px;
+  --high: clamp(46cqw, 100svh - 136px, 56.25cqw);
+
+  display: grid;
+  grid-template: var(--bar) var(--high) / minmax(0, 1fr);
+  isolation: isolate;
+}
+
+.designer::before {
+  grid-area: 1 / 1;
+  background: var(--bg-2);
+  content: "";
+}
+
+.world {
+  --focus: max(100%, 50% - var(--high) * 0.0863) 50%;
+
+  position: relative;
+  grid-area: 2 / 1;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--c1), #0d0c0e 60%);
+}
+
+.world::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(210deg, rgb(13 9 12 / 0.74), transparent 42%),
+    linear-gradient(rgb(13 9 12 / 0.4), rgb(13 9 12 / 0.1) 55%, rgb(13 9 12 / 0.34));
+}
+
+.world > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus);
+}
+
+:global(html[data-mods~="Zoom"]) .world > :is(img, [data-sky]) {
+  scale: 2.1;
+}
+
+:global(html[data-mods~="QuickTurn"]) .world > :is(img, [data-sky]) {
+  transform: scaleX(-1);
+}
+
+:global(html[data-mods~="NoPitchLimit"]) .world > :is(img, [data-sky]) {
+  rotate: 180deg;
+}
+
+.tips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 20px 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  list-style: none;
+}
+
+.tips span {
+  margin-right: 4px;
+}
+
+@media (hover: none) {
+  .tips {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .designer {
+    --high: clamp(300px, 56svh, 75cqw);
+
+    grid-template-rows: var(--bar) var(--high) auto;
+  }
+
+  .designer[data-waiting] {
+    grid-template-rows: var(--bar) var(--high) 229px;
+  }
+
+  .world {
+    grid-row: 2 / span 2;
+    height: var(--high);
+  }
+}
+
+@media (max-width: 900px) and (min-height: 560px), (pointer: coarse) and (min-height: 560px) {
+  .world {
+    position: sticky;
+    top: 64px;
+    z-index: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .box {
+    margin-inline: calc(var(--edge) * -1);
+  }
+
+  .designer {
+    --bar: 98px;
+    --high: clamp(300px, 56svh, 125cqw);
+  }
+}

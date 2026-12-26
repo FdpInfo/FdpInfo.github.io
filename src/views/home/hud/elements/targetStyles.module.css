@@ -1,0 +1,41 @@
+.fill {
+  transition: transform var(--ease) cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.digits {
+  white-space: pre;
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.digits .column {
+  line-height: inherit;
+}
+
+.squeeze {
+  animation: squeeze 0.5s linear;
+}
+
+@keyframes squeeze {
+  50% {
+    transform: scale(0.9);
+  }
+}
+
+.gloss {
+  position: absolute;
+  inset: 0 16px;
+  border-radius: 16px;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.12) 0 0) top / 100% 24px no-repeat,
+    linear-gradient(rgb(0 0 0 / 0.12) 0 0) bottom / 100% 24px no-repeat;
+}
+
+.glass {
+  background:
+    linear-gradient(rgb(163 209 255 / 0.11), transparent),
+    linear-gradient(var(--glass) 0 0);
+  box-shadow:
+    inset 0 0 0 8px var(--edge),
+    0 16px 56px rgb(0 0 0 / var(--depth));
+  backdrop-filter: blur(var(--blur));
+}

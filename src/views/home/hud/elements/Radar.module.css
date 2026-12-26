@@ -1,0 +1,45 @@
+.world {
+  animation: look 16s ease-in-out infinite alternate;
+}
+
+@keyframes look {
+  from {
+    transform: rotate(-32deg);
+  }
+  35% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(38deg);
+  }
+}
+
+.ground {
+  position: absolute;
+  background-size: var(--tile) var(--tile);
+  image-rendering: pixelated;
+  animation: run 23s linear infinite;
+}
+
+@keyframes run {
+  to {
+    transform: translateY(var(--tile));
+  }
+}
+
+.other {
+  animation: roam 9s ease-in-out infinite alternate;
+}
+
+@keyframes roam {
+  to {
+    transform: translate(24px, 56px) rotate(48deg);
+  }
+}
+
+.arrow {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}

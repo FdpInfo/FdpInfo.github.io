@@ -1,0 +1,13 @@
+.view {
+  overflow: hidden;
+  background-position: 50% 55%;
+}
+
+.back {
+  transform: rotateY(180deg);
+  transform-style: preserve-3d;
+}
+
+.back > div {
+  bottom: 48px;
+}

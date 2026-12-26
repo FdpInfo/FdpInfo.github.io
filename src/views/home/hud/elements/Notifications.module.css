@@ -1,0 +1,65 @@
+.slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.5s linear;
+}
+
+.springs {
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.enter,
+.leave {
+  transform-origin: 0 0;
+}
+
+.enter {
+  animation: enter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.leave {
+  animation: leave 0.5s cubic-bezier(0.36, 0, 0.66, -0.56) var(--stay) forwards;
+}
+
+.hold {
+  animation: leave 1ms var(--life) forwards;
+}
+
+@keyframes enter {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes leave {
+  to {
+    transform: scale(0);
+  }
+}
+
+.ring {
+  animation: spin 7.2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.grow,
+.shrink {
+  transform-origin: 0 0;
+  animation: grow var(--life) linear both;
+}
+
+.shrink {
+  animation-direction: reverse;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
