@@ -42,7 +42,7 @@ As imagens mostram o site em inglês.
 ## A ideia
 O [FDP Client](https://github.com/SkidderMC/FDPClient) é um hacked client gratuito e de código aberto para o Minecraft 1.8.9, e quem já usou lembra do menu. Por isso o site também tem esse menu. Dos 359 módulos do client, 36 também fazem alguma coisa aqui: o Scaffold coloca blocos embaixo do cursor, o XRay mostra o esqueleto da página e o Fullbright é o modo claro.
 
-Aperte o <kbd>Shift direito</kbd>, a mesma tecla do jogo, e os 359 abrem em qualquer página. Cada um abre com as opções de verdade, 5.226 no total, e 78 delas mudam a página: o estilo da mira, a hora do céu, a velocidade dos golpes do KillAura.
+Aperte o <kbd>Shift direito</kbd>, a mesma tecla do jogo, e os 359 abrem em qualquer página. Cada um abre com as opções de verdade, 5.226 no total, e 78 delas mudam a página: o estilo da mira, a hora do céu, a velocidade dos golpes do KillAura. No Animations, uma espada mostra os oito estilos de bloqueio do client enquanto você mexe.
 
 ## O que tem no site
 | Página | O que tem |

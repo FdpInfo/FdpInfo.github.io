@@ -41,6 +41,8 @@ The options are the client's own, with the same names, limits and conditions. Th
 
 To make one more option change the page, add its name to `acts.ts` and read it with `given()` where the effect is drawn, or turn it into a variable in `paint.ts`.
 
+A module can also show a live preview above its options: add it to `PREVIEWS` in `Options.tsx`. Animations does it with [`src/gui/sword`](../src/gui/sword), a small WebGL view of the sword in the hand. `poses.ts` repeats the math of the client's `Animations.kt` step by step, `mesh.ts` builds the sword from a 16×16 drawing and `hand.ts` paints it.
+
 ## Themes
 The 67 pairs of colors come from the client. From each pair, [`theme.ts`](../src/lib/theme.ts) derives the button shade, the text that goes on it and the accent for text on dark and light backgrounds, always with enough contrast to read.
 

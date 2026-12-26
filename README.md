@@ -40,7 +40,7 @@ Leia em <a href="README.pt-BR.md">português</a><br>
 ## The idea
 [FDP Client](https://github.com/SkidderMC/FDPClient) is a free, open-source hacked client for Minecraft 1.8.9, and everyone who has used it remembers the menu. So the website has that menu too. Of the client's 359 modules, 36 also do something here: Scaffold places blocks under your cursor, XRay shows the skeleton of the page and Fullbright is the light mode.
 
-Press <kbd>Right Shift</kbd>, the same key as in the game, and all 359 open on any page. Each one opens with its real options, 5,226 in total, and 78 of them change the page: the style of the crosshair, the time of the sky, how fast KillAura hits.
+Press <kbd>Right Shift</kbd>, the same key as in the game, and all 359 open on any page. Each one opens with its real options, 5,226 in total, and 78 of them change the page: the style of the crosshair, the time of the sky, how fast KillAura hits. In Animations, a sword plays the client's eight blocking styles while you change them.
 
 ## What's inside
 | Page | What is there |
