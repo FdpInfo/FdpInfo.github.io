@@ -43,6 +43,18 @@ To make one more option change the page, add its name to `acts.ts` and read it w
 
 A module can also show a live preview above its options: add it to `PREVIEWS` in `Options.tsx`. Animations does it with [`src/gui/sword`](../src/gui/sword), a small WebGL view of the sword in the hand. `poses.ts` repeats the math of the client's `Animations.kt` step by step, `mesh.ts` builds the sword from a 16×16 drawing and `hand.ts` paints it.
 
+## Lists, colors and tooltips
+The site draws its own controls, so they look like the ClickGUI on every system:
+
+| Instead of | Use |
+| --- | --- |
+| `<select>` | [`Select`](../src/components/fields/Select.tsx) |
+| `<input type="color">` | [`ColorField`](../src/components/fields/ColorField.tsx) |
+| `title="Text"` | `data-tip="Text"`, shown by [`Tips.tsx`](../src/components/Tips.tsx) |
+| A plain `<details>` | `<details className="fold">` |
+
+Lists and color pickers open above everything, follow their button when the page moves and work with the keyboard.
+
 ## Downloads
 Every download button opens the official page on [lucas-lima.xyz](https://lucas-lima.xyz) after 4 seconds. The time is `SECONDS` in [`Leave.tsx`](../src/components/leave/Leave.tsx).
 
