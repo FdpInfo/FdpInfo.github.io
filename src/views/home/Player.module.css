@@ -3,20 +3,10 @@
   width: calc(var(--u) * 16);
   height: calc(var(--u) * 32);
   transform-style: preserve-3d;
-  animation: idle 7s ease-in-out infinite alternate;
 }
 
 :global(html[data-mods~="SpinBot"]) .player {
   animation: whirl calc(1.1s * var(--pace)) linear infinite;
-}
-
-@keyframes idle {
-  from {
-    transform: rotateY(-16deg);
-  }
-  to {
-    transform: rotateY(22deg);
-  }
 }
 
 @keyframes whirl {
@@ -31,103 +21,86 @@
   left: 0;
   width: calc(var(--w) * var(--u));
   height: calc(var(--h) * var(--u));
-  transform: translate3d(
-    calc(var(--x) * var(--u)),
-    calc(var(--y) * var(--u)),
-    calc(var(--z) * var(--u))
-  );
   transform-style: preserve-3d;
+  translate: calc(var(--x) * var(--u)) calc(var(--y) * var(--u)) calc(var(--z) * var(--u));
 }
 
 .box > i {
+  --out: calc(var(--g) * 2 * var(--u) + 0.5px);
+
   position: absolute;
   top: 50%;
   left: 50%;
-  width: calc(var(--w) * var(--u) + 0.6px);
-  height: calc(var(--h) * var(--u) + 0.6px);
-  background: var(--fill);
+  width: calc(var(--w) * var(--u) + var(--out));
+  height: calc(var(--h) * var(--u) + var(--out));
+  background-image: var(--skin);
+  image-rendering: pixelated;
   backface-visibility: hidden;
   translate: -50% -50%;
 }
 
+.box > i[data-outer] {
+  backface-visibility: visible;
+}
+
 .box > [data-side="front"] {
-  transform: translateZ(calc(var(--d) * var(--u) / 2));
+  transform: translateZ(calc((var(--d) / 2 + var(--g)) * var(--u)));
 }
 
 .box > [data-side="back"] {
   filter: brightness(0.94);
-  transform: rotateY(180deg) translateZ(calc(var(--d) * var(--u) / 2));
+  transform: rotateY(180deg) translateZ(calc((var(--d) / 2 + var(--g)) * var(--u)));
 }
 
 .box > [data-side="left"] {
-  width: calc(var(--d) * var(--u) + 0.6px);
-  filter: brightness(0.74);
-  transform: rotateY(-90deg) translateZ(calc(var(--w) * var(--u) / 2));
+  width: calc(var(--d) * var(--u) + var(--out));
+  filter: brightness(0.76);
+  transform: rotateY(-90deg) translateZ(calc((var(--w) / 2 + var(--g)) * var(--u)));
 }
 
 .box > [data-side="right"] {
-  width: calc(var(--d) * var(--u) + 0.6px);
-  filter: brightness(0.82);
-  transform: rotateY(90deg) translateZ(calc(var(--w) * var(--u) / 2));
+  width: calc(var(--d) * var(--u) + var(--out));
+  filter: brightness(0.84);
+  transform: rotateY(90deg) translateZ(calc((var(--w) / 2 + var(--g)) * var(--u)));
 }
 
 .box > [data-side="top"] {
-  height: calc(var(--d) * var(--u) + 0.6px);
+  height: calc(var(--d) * var(--u) + var(--out));
   filter: brightness(1.12);
-  transform: rotateX(90deg) translateZ(calc(var(--h) * var(--u) / 2));
+  transform: rotateX(90deg) translateZ(calc((var(--h) / 2 + var(--g)) * var(--u)));
 }
 
 .box > [data-side="bottom"] {
-  height: calc(var(--d) * var(--u) + 0.6px);
+  height: calc(var(--d) * var(--u) + var(--out));
   filter: brightness(0.5);
-  transform: rotateX(-90deg) translateZ(calc(var(--h) * var(--u) / 2));
+  transform: rotateX(-90deg) translateZ(calc((var(--h) / 2 + var(--g)) * var(--u)));
 }
 
-.head {
-  --fill:
-    linear-gradient(#2a1f27 0 0) 0 0 / 100% 62.500% no-repeat,
-    linear-gradient(#33262f 0 0) 0 100% / 100% 40% no-repeat, #2a1f27;
+.rightArm,
+.leftArm,
+.rightLeg,
+.leftLeg {
+  transform-origin: 50% 0;
+  animation: walk calc(1.5s * var(--pace)) ease-in-out infinite alternate;
 }
 
-.head > [data-side="front"] {
-  background:
-    linear-gradient(#2a1f27 0 0) 0 0 / 100% 25% no-repeat,
-    linear-gradient(#2a1f27 0 0) 0 25% / 12.500% 25% no-repeat,
-    linear-gradient(#2a1f27 0 0) 100% 25% / 25% 14% no-repeat,
-    linear-gradient(#fff 0 0) 14.300% 57% / 12.500% 12.500% no-repeat,
-    linear-gradient(#fff 0 0) 85.700% 57% / 12.500% 12.500% no-repeat,
-    linear-gradient(var(--c1) 0 0) 28.600% 57% / 12.500% 12.500% no-repeat,
-    linear-gradient(var(--c1) 0 0) 71.400% 57% / 12.500% 12.500% no-repeat,
-    linear-gradient(#9c6750 0 0) 50% 86% / 25% 12.500% no-repeat, #cf9b7a;
+.rightArm,
+.leftArm {
+  transform-origin: 50% calc(var(--u) * 2);
 }
 
-.head > [data-side="left"],
-.head > [data-side="right"] {
-  background:
-    linear-gradient(#2a1f27 0 0) 0 0 / 100% 37.500% no-repeat,
-    linear-gradient(#2a1f27 0 0) 0 100% / 50% 62.500% no-repeat, #cf9b7a;
+.leftArm,
+.rightLeg {
+  animation-direction: alternate-reverse;
 }
 
-.head > [data-side="right"] {
-  scale: -1 1;
-}
-
-.body {
-  --fill:
-    linear-gradient(#1b1a1f 0 0) 0 100% / 100% 8.330% no-repeat,
-    linear-gradient(90deg, transparent 43.750%, #cfc9cf 0 56.250%, transparent 0) 0 16.600% / 100% 33% no-repeat,
-    #37343c;
-}
-
-.arm {
-  --fill:
-    linear-gradient(#cf9b7a 0 0) 0 100% / 100% 16.600% no-repeat,
-    linear-gradient(var(--c1) 0 0) 0 27% / 100% 8.330% no-repeat, #37343c;
-}
-
-.leg {
-  --fill:
-    linear-gradient(#ebe7e6 0 0) 0 100% / 100% 16.600% no-repeat, #20222a;
+@keyframes walk {
+  from {
+    rotate: x -21deg;
+  }
+  to {
+    rotate: x 21deg;
+  }
 }
 
 .cape {
@@ -136,10 +109,10 @@
   left: calc(var(--u) * 3);
   width: calc(var(--u) * 10);
   height: calc(var(--u) * 16);
-  transform: translateZ(calc(var(--u) * -2.300)) rotateX(-7deg);
+  transform: translateZ(calc(var(--u) * -2.300)) rotateX(-9deg);
   transform-origin: top;
   transform-style: preserve-3d;
-  animation: sway calc(2.8s * var(--pace)) ease-in-out infinite alternate;
+  animation: sway calc(1.5s * var(--pace)) ease-in-out infinite alternate;
 }
 
 .cape i {
@@ -159,10 +132,10 @@
 
 @keyframes sway {
   from {
-    transform: translateZ(calc(var(--u) * -2.300)) rotateX(-5deg);
+    transform: translateZ(calc(var(--u) * -2.300)) rotateX(-10deg);
   }
   to {
-    transform: translateZ(calc(var(--u) * -2.300)) rotateX(-15deg);
+    transform: translateZ(calc(var(--u) * -2.300)) rotateX(-19deg);
   }
 }
 
@@ -178,7 +151,7 @@
 
 .hat {
   position: absolute;
-  top: calc(var(--u) * -4.200);
+  top: calc(var(--u) * -4.700);
   left: 50%;
   transform-style: preserve-3d;
 }

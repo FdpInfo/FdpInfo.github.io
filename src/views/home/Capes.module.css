@@ -44,8 +44,81 @@
   padding: var(--gap) var(--side) var(--gap) clamp(28px, 5vw, 88px);
 }
 
-.turn {
+.tilt {
+  transform: rotateX(-9deg);
   transform-style: preserve-3d;
+}
+
+.turn {
+  rotate: y var(--turn);
+  transform-style: preserve-3d;
+  transition: rotate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.turn[data-dragging] {
+  transition: none;
+}
+
+.turn[data-free] {
+  animation: revolve 16s linear infinite;
+}
+
+@keyframes revolve {
+  from {
+    rotate: y var(--turn);
+  }
+  to {
+    rotate: y calc(var(--turn) + 360deg);
+  }
+}
+
+.own {
+  margin-top: clamp(28px, 3vw, 44px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.own label {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.own div {
+  display: flex;
+  gap: 10px;
+  max-width: 460px;
+  margin-top: 10px;
+}
+
+.own input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding-inline: 16px;
+  color: var(--text);
+  font: 500 1.125rem/1 var(--body);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.own input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.own p {
+  min-height: 1.6em;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.own p button {
+  margin-left: 0.6em;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .rack {
