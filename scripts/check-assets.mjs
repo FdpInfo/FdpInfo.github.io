@@ -1,70 +1,49 @@
-// Post-build smoke check: scans every built HTML file in out/ for local asset
-// references (images, css, js, media) and fails if any reference is missing the
-// deploy basePath (would 404 on a project page) or points to a file that does
-// not exist. This is exactly the class of bug that shipped the broken
-// glow-top.svg before — now CI catches it.
-import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { extname, join } from "node:path";
 
 const OUT = "out";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const TYPES = "svg|png|jpe?g|gif|webp|avif|ico|css|m?js|mp4|webm|woff2?|ttf|otf|txt|zip|json|xml";
+const IN_HTML = new RegExp(`(?:src|href|poster|srcset)="([^"?#]+\\.(?:${TYPES}))(?:[?#][^"]*)?"`, "gi");
+const IN_META = new RegExp(`content="https://fdpinfo\\.github\\.io(/[^"?#]+\\.(?:${TYPES}))"`, "gi");
+const IN_CODE = new RegExp(`["'\`(](/(?:media|_next)/[\\w./-]+\\.(?:${TYPES}))`, "gi");
 
 if (!existsSync(OUT)) {
-  console.error(`Asset check: "${OUT}/" not found — run the build first.`);
+  console.error(`"${OUT}/" does not exist. Run the build first.`);
   process.exit(1);
 }
 
-function walk(dir) {
-  const out = [];
-  for (const entry of readdirSync(dir)) {
-    const p = join(dir, entry);
-    if (statSync(p).isDirectory()) out.push(...walk(p));
-    else out.push(p);
-  }
-  return out;
-}
-
-const htmlFiles = walk(OUT).filter((f) => f.endsWith(".html"));
-const assetRe =
-  /(?:src|href|poster|srcset)="([^"]+\.(?:svg|png|jpe?g|gif|webp|avif|css|js|mjs|mp4|webm|woff2?|ttf|otf|ico|txt|zip|json))(?:\?[^"]*)?"/gi;
-
-const unprefixed = new Set();
-const missingFile = new Set();
+const files = readdirSync(OUT, { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile())
+  .map((entry) => join(entry.parentPath ?? entry.path, entry.name));
+const problems = new Set();
 let checked = 0;
 
-for (const file of htmlFiles) {
-  const html = readFileSync(file, "utf8");
-  let m;
-  while ((m = assetRe.exec(html))) {
-    const url = m[1];
-    if (/^(https?:)?\/\//.test(url) || url.startsWith("data:")) continue;
-    if (!url.startsWith("/")) continue; // relative refs are not basePath-sensitive
-    checked++;
-    if (BASE && !url.startsWith(`${BASE}/`)) {
-      unprefixed.add(url);
-      continue;
-    }
-    const path = BASE ? url.slice(BASE.length) : url;
-    if (!existsSync(join(OUT, path))) missingFile.add(url);
+const check = (url, prefixed, file) => {
+  if (!url.startsWith("/") || url.startsWith("//")) return;
+  checked++;
+  if (prefixed && BASE && !url.startsWith(`${BASE}/`)) {
+    problems.add(`${url} has no base path (${file})`);
+    return;
+  }
+  const path = BASE && url.startsWith(`${BASE}/`) ? url.slice(BASE.length) : url;
+  if (!existsSync(join(OUT, decodeURIComponent(path)))) problems.add(`${url} does not exist (${file})`);
+};
+
+for (const file of files) {
+  const type = extname(file);
+  if (type === ".html") {
+    const html = readFileSync(file, "utf8");
+    for (const [, url] of html.matchAll(IN_HTML)) check(url, true, file);
+    for (const [, url] of html.matchAll(IN_META)) check(url, false, file);
+  } else if ((type === ".js" || type === ".css") && file.includes("_next")) {
+    for (const [, url] of readFileSync(file, "utf8").matchAll(IN_CODE)) check(url, type === ".css", file);
   }
 }
 
-if (unprefixed.size || missingFile.size) {
-  if (unprefixed.size) {
-    console.error(
-      `Asset check FAILED — ${unprefixed.size} reference(s) missing the basePath "${BASE}" (will 404):`
-    );
-    for (const u of unprefixed) console.error("  " + u);
-  }
-  if (missingFile.size) {
-    console.error(
-      `Asset check FAILED — ${missingFile.size} reference(s) point to a missing file:`
-    );
-    for (const u of missingFile) console.error("  " + u);
-  }
+if (problems.size) {
+  console.error([...problems].join("\n"));
+  console.error(`\n${problems.size} broken references`);
   process.exit(1);
 }
-
-console.log(
-  `Asset check OK — ${checked} local asset reference(s) across ${htmlFiles.length} page(s), 0 broken.`
-);
+console.log(`${checked} references to local files, none broken.`);
