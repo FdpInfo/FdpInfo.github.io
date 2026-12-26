@@ -33,7 +33,7 @@
   filter: brightness(1.22);
 }
 
-.reset:disabled {
+.reset[aria-disabled="true"] {
   color: #7d797f;
   background: #2b2b2b;
   cursor: default;
@@ -134,7 +134,7 @@
 }
 
 .switch[aria-checked="true"] i {
-  background: linear-gradient(var(--c1), var(--c1-low));
+  background: linear-gradient(var(--c1-top), var(--c1-low));
 }
 
 .switch[aria-checked="true"] i::before {

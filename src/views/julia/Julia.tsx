@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
+import { BuildPanel, Builds } from "@/components/Builds";
 import { FileCheck } from "@/components/FileCheck";
 import { AutoLeave, atDownload } from "@/components/leave/AutoLeave";
 import { DownloadLink } from "@/components/leave/DownloadLink";
@@ -26,6 +27,7 @@ import {
   JULIA_RELEASES,
   JULIA_REPO,
 } from "@/lib/links";
+import { PRODUCTS } from "@/lib/products";
 import { releaseOf, useBuilds, type BuildState } from "@/lib/useBuilds";
 import styles from "./Julia.module.css";
 import { Skies } from "./skies/Skies";
@@ -93,7 +95,7 @@ export function Julia() {
 
       <Skies />
 
-      <section id="changes" className="section">
+      <section id="changes" className="section section--joined">
         <div className="wrap">
           <h2 className="title">{text.changeTitle}</h2>
           <p className="lead">{text.changeText}</p>
@@ -127,46 +129,54 @@ export function Julia() {
               );
             })}
           </ul>
-          <p className="lead">{text.changeMore}</p>
+          <p className={`lead ${styles.more}`}>{text.changeMore}</p>
         </div>
       </section>
 
       <section id="download" className="section raised">
         <div className="wrap">
           <h2 className="title">{text.downloads}</h2>
-          <div className={styles.builds}>
-            <article>
-              <h3 className="title--small">{text.release.title}</h3>
-              <p>{text.release.text}</p>
-              <div className="actions">
-                <DownloadLink product="julia">{text.download}</DownloadLink>
-                {version ? (
-                  <Link className="link" href={href(`/julia/changelogs/#${anchor(version)}`)}>
-                    {fill(common.news, { version })}
-                  </Link>
-                ) : null}
-                <a className="link" href={JULIA_RELEASES}>
-                  {text.release.github}
-                </a>
-              </div>
-              <BuildInfo state={release} copy={text.release.copy} releases={JULIA_RELEASES} />
-            </article>
-            <article>
-              <h3 className="title--small">{text.build.title}</h3>
-              <p>
-                {text.build.text}{" "}
-                {sameFile(build, release) ? <strong>{text.build.same}.</strong> : null}
-              </p>
-              <div className="actions">
-                <DownloadLink product="julia" kind="build" look="plain">
-                  {text.build.button}
-                </DownloadLink>
-                <a className="link" href={JULIA_ACTIONS}>
-                  {text.build.all}
-                </a>
-              </div>
-              <BuildInfo state={build} copy={text.build.copy} releases={JULIA_RELEASES} />
-            </article>
+          <div className={styles.files}>
+            <Builds>
+              <BuildPanel
+                level="h3"
+                title={text.release.title}
+                icon={PRODUCTS.julia.icon}
+                text={text.release.text}
+                action={<DownloadLink product="julia">{text.download}</DownloadLink>}
+                links={
+                  <>
+                    {version ? (
+                      <Link href={href(`/julia/changelogs/#${anchor(version)}`)}>
+                        {fill(common.news, { version })}
+                      </Link>
+                    ) : null}
+                    <a href={JULIA_RELEASES}>{text.release.github}</a>
+                  </>
+                }
+              >
+                <BuildInfo state={release} copy={text.release.copy} releases={JULIA_RELEASES} />
+              </BuildPanel>
+              <BuildPanel
+                level="h3"
+                title={text.build.title}
+                icon={PRODUCTS.julia.icon}
+                text={
+                  <>
+                    {text.build.text}{" "}
+                    {sameFile(build, release) ? <strong>{text.build.same}.</strong> : null}
+                  </>
+                }
+                action={
+                  <DownloadLink product="julia" kind="build" look="plain">
+                    {text.build.button}
+                  </DownloadLink>
+                }
+                links={<a href={JULIA_ACTIONS}>{text.build.all}</a>}
+              >
+                <BuildInfo state={build} copy={text.build.copy} releases={JULIA_RELEASES} />
+              </BuildPanel>
+            </Builds>
           </div>
         </div>
       </section>
@@ -227,7 +237,6 @@ export function Julia() {
               <a href={JULIA_REPO}>{text.help.source}</a>
               <a href={JULIA_OFFICIAL}>{text.help.official}</a>
             </p>
-            <p className={styles.legal}>{text.legal}</p>
           </div>
         </div>
       </section>

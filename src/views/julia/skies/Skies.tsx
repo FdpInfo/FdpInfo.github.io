@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { calm, useGui, useOn } from "@/gui/store";
+import { useCalm, useGui, useOn } from "@/gui/store";
 import { useT } from "@/lib/i18n/client";
 import { Cards } from "./Cards";
-import { SKIES, type Sky, type Values } from "./catalog";
+import { SKIES, viewOf, type Values } from "./catalog";
 import { colorsNow, colorsOf } from "./colors";
+import { keepSky, savedSky } from "./saved";
 import { Settings } from "./Settings";
 import styles from "./Skies.module.css";
 import { Take } from "./Take";
@@ -28,17 +29,36 @@ export function Skies() {
   const [yaw, setYaw] = useState<number | null>(null);
   const [values, setValues] = useState<Record<string, Values>>({});
   const [dyed, setDyed] = useState(false);
-  const [playing, setPlaying] = useState(true);
+  const [wish, setWish] = useState<"play" | "pause" | null>(null);
   const frozen = useOn("Freeze");
-  const animations = useOn("Animations");
+  const calm = useCalm();
+  const loaded = useRef(false);
   const theme = useGui((state) => state.theme);
-  const { engine, live, broken, stopped } = useEngine(parts, sky.view);
+  const view = viewOf(sky, values[sky.id]);
+  const { yaw: east, pitch: up } = view;
+  const { engine, live, broken, stopped } = useEngine(parts, view, (rest) =>
+    setYaw((now) => (now === null ? null : rest))
+  );
+  const playing = wish ? wish === "play" : !frozen && !calm;
   const started = live !== null;
   const still = stopped || broken.includes(sky.id);
 
-  useEffect(() => setPlaying(!frozen && !calm()), [frozen, animations]);
+  useEffect(() => {
+    const saved = savedSky();
+    if (!saved) return;
+    setSky(saved.sky);
+    setValues(saved.values);
+    setDyed(saved.dyed);
+  }, []);
 
-  useEffect(() => engine?.play(playing, !calm()), [engine, playing, animations]);
+  useEffect(() => {
+    if (loaded.current) keepSky({ sky, values, dyed });
+    loaded.current = true;
+  }, [sky, values, dyed]);
+
+  useEffect(() => setWish((now) => (now === "pause" ? now : null)), [frozen, calm]);
+
+  useEffect(() => engine?.play(playing, !calm), [engine, playing, calm]);
 
   useEffect(() => {
     if (!engine) return;
@@ -48,7 +68,12 @@ export function Skies() {
     }
   }, [engine, values]);
 
-  useEffect(() => engine?.show(sky.id, calm()), [engine, sky]);
+  useEffect(() => {
+    setYaw(null);
+    engine?.follow(sky.id, calm);
+  }, [engine, sky, east, up]);
+
+  useEffect(() => engine?.show(sky.id, calm), [engine, sky]);
 
   useEffect(() => {
     if (!engine || !started) return;
@@ -74,31 +99,26 @@ export function Skies() {
     };
   }, [engine, dyed]);
 
-  const pick = (next: Sky) => {
-    if (next === sky) return;
-    setSky(next);
-    setYaw(null);
-  };
-
   return (
     <section id="skies" className={`section ${styles.skies}`}>
       <div className="wrap">
         <div className={styles.top}>
-          <h2 className="title title--mid">{text.title}</h2>
-          <p className="lead">{text.lead}</p>
+          <h2 className="title">{text.title}</h2>
+          <p className="lead">{stopped ? text.leadStill : text.lead}</p>
         </div>
-        <div className={styles.piece}>
+        <div className={styles.piece} data-hold={dyed || undefined}>
           <View
             parts={parts}
             sky={sky}
+            view={view}
             engine={engine}
             live={live}
             yaw={yaw}
             playing={playing}
             onTurn={setYaw}
-            onPlay={setPlaying}
+            onPlay={(play) => setWish(play ? "play" : "pause")}
           />
-          <Cards sky={sky} values={values} list={list} onPick={pick} />
+          <Cards sky={sky} values={values} list={list} onPick={setSky} />
           <Settings
             sky={sky}
             values={values[sky.id]}

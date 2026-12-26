@@ -44,7 +44,7 @@ const julia: Messages["julia"] = {
     {
       title: "HUD",
       text:
-        "Mira, hotbar, marcador, lista de jugadores, chat y nombres, además de una isla dinámica con FPS, ping y hora.",
+        "Punto de mira, hotbar, marcador, lista de jugadores, chat y nombres, además de una isla dinámica con FPS, ping y hora.",
     },
     {
       title: "Menú",
@@ -111,8 +111,6 @@ const julia: Messages["julia"] = {
     source: "Código fuente",
     official: "Página oficial",
   },
-  legal:
-    "Julia no es un producto oficial de Minecraft y no tiene relación con Mojang, Microsoft ni Lunar Client.",
 };
 
 export default julia;

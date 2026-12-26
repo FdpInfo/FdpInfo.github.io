@@ -12,12 +12,16 @@ export type Option = {
   only?: { id: string; value: number };
 };
 
+type View = { yaw: number; pitch: number; fov: number };
+type Aim = (valueOf: (option: string) => number) => Partial<View>;
+
 export type Sky = {
   id: string;
   name: string;
   colors: Pair;
-  view: { yaw: number; pitch: number; fov: number };
-  stars: boolean;
+  view: View;
+  aim?: Aim;
+  shoots: boolean;
   options: Option[];
 };
 
@@ -28,6 +32,13 @@ export const pictureOf = (id: string, tail = "") =>
 
 export const isChanged = ({ options }: Sky, values: Values = {}) =>
   options.some(({ id, value }) => (values[id] ?? value) !== value);
+
+export function viewOf({ view, aim, options }: Sky, values: Values = {}): View {
+  if (!aim) return view;
+  const valueOf = (option: string) =>
+    values[option] ?? options.find(({ id }) => id === option)!.value;
+  return { ...view, ...aim(valueOf) };
+}
 
 const slider = (
   id: string,
@@ -61,35 +72,42 @@ const amount = (id: string, name: string, at: string, value: number): Option =>
 
 const shared = (sky: string, stars: boolean, own: Option[], sized = true): Option[] => [
   ...own,
-  slider(`${sky}.speed`, "Animation Speed", "speed", 1, [0, 3, 0.05], "x"),
-  ...(sized ? [slider(`${sky}.scale`, "Pattern Size", "uScale", 1, [0.5, 2, 0.05], "x")] : []),
+  slider(`${sky}.speed`, "Speed", "speed", 1, [0, 3, 0.05], "x"),
+  ...(sized ? [slider(`${sky}.scale`, "Size", "uScale", 1, [0.5, 2, 0.05], "x")] : []),
   slider(`${sky}.brightness`, "Brightness", "uBright", 1, [0.2, 1.5, 0.05]),
   slider(`${sky}.saturation`, "Saturation", "uSat", 1, [0, 1.5, 0.05]),
   slider(`${sky}.contrast`, "Contrast", "uContrast", 1, [0.5, 1.5, 0.05]),
   ...(stars ? [slider(`${sky}.starDensity`, "Star Density", "uStars", 0.5, [0.05, 1, 0.05])] : []),
 ];
 
+type Extra = { stars?: boolean; shoots?: boolean; own?: Option[]; sized?: boolean; aim?: Aim };
+
 const sky = (
   id: string,
   name: string,
   colors: Pair,
   [yaw, pitch, fov]: [number, number, number],
-  { stars = false, own = [], sized = true }: { stars?: boolean; own?: Option[]; sized?: boolean } = {}
+  { stars = false, shoots = stars, own = [], sized = true, aim }: Extra = {}
 ): Sky => ({
   id,
   name,
   colors,
   view: { yaw, pitch, fov },
-  stars,
+  aim,
+  shoots,
   options: shared(id, stars, own, sized),
 });
 
 export const SKIES: Sky[] = [
-  sky("black_hole", "Black Hole", ["#ff9a3c", "#ffe9bd"], [24, 17, 52]),
+  sky("black_hole", "Black Hole", ["#ff9a3c", "#ffe9bd"], [24, 17, 52], { stars: true, shoots: false }),
   sky("aurora_night", "Aurora Night", ["#38ff9c", "#b04dff"], [0, 20, 70], { stars: true }),
   sky("synthwave", "Synthwave", ["#ff3cac", "#22d3ff"], [0, 14, 70], { stars: true }),
-  sky("golden_hour", "Golden Hour", ["#ff8a3d", "#e0608f"], [-77, 20, 70]),
+  sky("golden_hour", "Golden Hour", ["#ff8a3d", "#e0608f"], [-77, 20, 70], { stars: true, shoots: false }),
   sky("the_watcher", "The Watcher", ["#141414", "#f2eee4"], [0, 18, 54], {
+    aim: (valueOf) => ({
+      yaw: valueOf("watcher.direction"),
+      pitch: Math.max(8, valueOf("watcher.height") - 10),
+    }),
     own: [
       direction("watcher.direction", "Direction", "uOptA.x"),
       slider("watcher.height", "Height", "uOptA.y", 28, [5, 80, 1], "°"),
@@ -103,6 +121,10 @@ export const SKIES: Sky[] = [
   }),
   sky("void_rift", "Void Rift", ["#5b1fd1", "#e040fb"], [8, 28, 82], {
     stars: true,
+    aim: (valueOf) => ({
+      yaw: 8 + (valueOf("rift.placement") === 2 ? valueOf("rift.direction") : 0),
+      pitch: valueOf("rift.placement") === 1 ? 75 : 28,
+    }),
     own: [
       slider("rift.size", "Rift Size", "uOptA.x", 1, [0.5, 2, 0.05], "x"),
       amount("rift.energy", "Energy", "uOptA.y", 0.7),
@@ -122,6 +144,7 @@ export const SKIES: Sky[] = [
     sized: false,
   }),
   sky("firefall", "Firefall", ["#b3200e", "#ff7a1a"], [18, 21, 70], {
+    aim: (valueOf) => ({ yaw: valueOf("firefall.direction") - 2 }),
     own: [
       amount("firefall.rate", "Streak Rate", "uOptA.x", 0.5),
       slider("firefall.angle", "Fall Angle", "uOptA.y", 25, [0, 60, 1], "°"),
@@ -147,6 +170,8 @@ export const SKIES: Sky[] = [
   sky("anime_sky", "Anime Sky", ["#3d8bff", "#a5b8ea"], [4, 17, 70]),
   sky("molten_marble", "Molten Marble", ["#ff1414", "#8a0000"], [-90, 24, 70], { stars: true }),
   sky("kaleidoscope", "Kaleidoscope", ["#c04bff", "#ff5ad9"], [20, 43, 100], {
+    aim: (valueOf) =>
+      valueOf("kaleido.center") ? { yaw: valueOf("kaleido.direction"), pitch: 18 } : {},
     own: [
       slider("kaleido.petals", "Petals", "uOptA.x", 8, [4, 12, 1]),
       slider("kaleido.spacing", "Ring Spacing", "uOptA.y", 1, [0.5, 2, 0.05], "x"),

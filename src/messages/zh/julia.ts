@@ -70,7 +70,7 @@ const julia: Messages["julia"] = {
     guide: "GitHub 上的完整指南（英文）",
   },
   help: {
-    title: "常见问题",
+    title: "遇到问题？",
     items: [
       {
         question: "菜单打不开",
@@ -100,7 +100,6 @@ const julia: Messages["julia"] = {
     source: "源代码",
     official: "官方页面",
   },
-  legal: "Julia 不是 Minecraft 官方产品，与 Mojang、Microsoft 和 Lunar Client 均无关联。",
 };
 
 export default julia;

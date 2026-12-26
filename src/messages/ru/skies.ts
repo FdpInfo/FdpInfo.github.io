@@ -3,6 +3,7 @@ import type { Messages } from "@/messages";
 const skies: Messages["skies"] = {
   title: "Выберите небо",
   lead: "Julia меняет небо в вашем Minecraft на любое из этих. Это шейдеры самого мода: потяните картинку, чтобы осмотреться, сдвиньте ползунок, и небо сразу изменится.",
+  leadStill: "Julia меняет небо в вашем Minecraft на любое из этих. Это шейдеры самого мода.",
   list: "Варианты неба",
   count: "{count} из {total}",
   more: "ещё в Julia",

@@ -2,7 +2,8 @@ import type { Messages } from "@/messages";
 
 const skies: Messages["skies"] = {
   title: "Elige un cielo",
-  lead: "Julia cambia el cielo de tu Minecraft por uno de estos. Son los shaders del mod, en vivo: arrastra para mirar alrededor, mueve un control y cambia al instante.",
+  lead: "Julia cambia el cielo de tu Minecraft por uno de estos. Son los shaders del mod, en vivo: arrastra para mirar alrededor, mueve un control y el cielo cambia al instante.",
+  leadStill: "Julia cambia el cielo de tu Minecraft por uno de estos. Son los shaders del mod.",
   list: "Cielos",
   count: "{count} de {total}",
   more: "más en Julia",
@@ -20,7 +21,7 @@ const skies: Messages["skies"] = {
   land: "El terreno de delante se hizo para esta página. En el juego, el cielo está sobre tu propio mundo.",
   take: {
     title: "Llévalo al juego",
-    text: "Este código guarda el cielo con tus cambios. Cópialo, abre Presets en el menú de Julia (el icono de capas junto a Settings), pulsa Import code y luego Load.",
+    text: "Este código guarda el cielo con tus cambios. Cópialo, abre Presets en el menú de Julia (el icono de láminas apiladas junto a Settings), pulsa Import code y luego Load.",
     keep: "Load reemplaza toda tu configuración. Para conservar la tuya, antes escribe un nombre y pulsa Save as new.",
     copy: "Copiar el código de {name}",
   },
@@ -32,7 +33,7 @@ const skies: Messages["skies"] = {
     the_watcher: "Un ojo gigante hecho de puntos que te observa",
     void_rift: "Una grieta negra en energía violeta hirviente",
     firefall: "Fuego que llueve de un cielo en brasas",
-    neon_lotus: "Una flor de luz neón en el horizonte",
+    neon_lotus: "Una flor de luz de neón en el horizonte",
     code_rain: "Símbolos brillantes que caen como lluvia",
     anime_sky: "Azul intenso con nubes en cel shading",
     molten_marble: "Mármol rojo líquido que fluye en ondas",

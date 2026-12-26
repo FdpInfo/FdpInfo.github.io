@@ -67,6 +67,7 @@ function Control({ option, value, onChange }: { option: Option; value: number; o
 export function Settings({ sky, values = {}, still, dyed, onDye, onChange }: Props) {
   const text = useT("skies");
   const valueOf = ({ id, value }: Option) => values[id] ?? value;
+  const changed = isChanged(sky, values);
   const shown = sky.options.filter(({ only }) => {
     if (!only) return true;
     return valueOf(sky.options.find(({ id }) => id === only.id)!) === only.value;
@@ -84,7 +85,12 @@ export function Settings({ sky, values = {}, still, dyed, onDye, onChange }: Pro
       <div className={styles.bar}>
         <h4>{text.settings}</h4>
         <Switch name={text.colors} on={dyed} onChange={onDye} />
-        <button type="button" className={styles.reset} disabled={!isChanged(sky, values)} onClick={() => onChange({})}>
+        <button
+          type="button"
+          className={styles.reset}
+          aria-disabled={!changed}
+          onClick={() => changed && onChange({})}
+        >
           {text.reset}
         </button>
       </div>

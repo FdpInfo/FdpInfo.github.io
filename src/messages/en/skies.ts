@@ -1,6 +1,7 @@
 const skies = {
   title: "Pick a sky",
   lead: "Julia puts one of these over your Minecraft world. They are the mod's own shaders, running live: drag to look around, move a slider and the sky changes at once.",
+  leadStill: "Julia puts one of these over your Minecraft world. They are the mod's own shaders.",
   list: "Skies",
   count: "{count} of {total}",
   more: "more in Julia",

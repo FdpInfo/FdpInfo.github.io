@@ -3,6 +3,7 @@ import type { Messages } from "@/messages";
 const skies: Messages["skies"] = {
   title: "Escolha um céu",
   lead: "O Julia troca o céu do seu Minecraft por um destes. São os shaders do mod, ao vivo: arraste para olhar em volta, mexa em um controle e o céu muda na hora.",
+  leadStill: "O Julia troca o céu do seu Minecraft por um destes. São os shaders do mod.",
   list: "Céus",
   count: "{count} de {total}",
   more: "a mais no Julia",

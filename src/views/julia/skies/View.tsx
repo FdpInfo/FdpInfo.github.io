@@ -22,6 +22,7 @@ const START = 4;
 type Props = {
   parts: Parts;
   sky: Sky;
+  view: Sky["view"];
   engine: Engine | null;
   live: string | null;
   yaw: number | null;
@@ -47,11 +48,12 @@ function Compass({ tape }: { tape: Parts["tape"] }) {
   );
 }
 
-export function View({ parts, sky, engine, live, yaw, playing, onTurn, onPlay }: Props) {
+export function View({ parts, sky, view, engine, live, yaw, playing, onTurn, onPlay }: Props) {
   const text = useT("skies");
-  const { id, name, view, stars } = sky;
+  const { id, name, shoots } = sky;
   const [used, setUsed] = useState(false);
   const hold = useRef<Hold | null>(null);
+  const look = useRef<HTMLDivElement>(null);
   const covered = live !== id && !engine?.has(id);
   const about = text.about as Record<string, string>;
   const angle = ((Math.round(yaw ?? view.yaw) % 360) + 360) % 360;
@@ -117,6 +119,7 @@ export function View({ parts, sky, engine, live, yaw, playing, onTurn, onPlay }:
         ) : null}
         {engine ? (
           <div
+            ref={look}
             className={styles.look}
             role="slider"
             tabIndex={0}
@@ -139,10 +142,11 @@ export function View({ parts, sky, engine, live, yaw, playing, onTurn, onPlay }:
             type="button"
             className={`${styles.tool} ${styles.back}`}
             aria-label={text.back}
-            title={text.back}
+            data-tip={text.back}
             onClick={() => {
               engine.show(id, calm());
               onTurn(null);
+              look.current?.focus({ preventScroll: true });
             }}
           >
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -164,8 +168,13 @@ export function View({ parts, sky, engine, live, yaw, playing, onTurn, onPlay }:
           </div>
           {engine ? (
             <div className={styles.tools}>
-              {stars ? (
-                <button type="button" className={`${styles.tool} ${styles.star}`} onClick={() => engine.star()}>
+              {shoots ? (
+                <button
+                  type="button"
+                  className={`${styles.tool} ${styles.star}`}
+                  aria-label={text.star}
+                  onClick={() => engine.star()}
+                >
                   <StarIcon size={18} />
                   <span>{text.star}</span>
                 </button>
@@ -174,7 +183,7 @@ export function View({ parts, sky, engine, live, yaw, playing, onTurn, onPlay }:
                 type="button"
                 className={styles.tool}
                 aria-label={playing ? text.pause : text.play}
-                title={playing ? text.pause : text.play}
+                data-tip={playing ? text.pause : text.play}
                 onClick={() => onPlay(!playing)}
               >
                 {playing ? <PauseIcon size={22} /> : <PlayIcon size={22} />}

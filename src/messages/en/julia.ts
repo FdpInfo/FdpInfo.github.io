@@ -109,8 +109,6 @@ const julia = {
     source: "Source code",
     official: "Official page",
   },
-  legal:
-    "Julia is not an official Minecraft product and is not associated with Mojang, Microsoft or Lunar Client.",
 };
 
 export default julia;

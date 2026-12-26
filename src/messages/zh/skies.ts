@@ -3,6 +3,7 @@ import type { Messages } from "@/messages";
 const skies: Messages["skies"] = {
   title: "选一片天空",
   lead: "Julia 可以把你 Minecraft 世界的天空换成其中任意一种。这些就是模组自带的着色器，正在实时运行：拖动画面环顾四周，移动滑块，天空立刻随之改变。",
+  leadStill: "Julia 可以把你 Minecraft 世界的天空换成其中任意一种。这些就是模组自带的着色器。",
   list: "天空",
   count: "{count} / {total}",
   more: "Julia 里还有更多",

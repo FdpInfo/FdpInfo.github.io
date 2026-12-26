@@ -5,6 +5,7 @@ type View = Sky["view"];
 
 const GLIDE = 1.1;
 const NUDGE = 0.22;
+const FOLLOW = 8;
 const REACH = 16;
 const SWING = 15;
 const PERIOD = 44;
@@ -18,6 +19,7 @@ export function createHead(start: View) {
   let view = { ...start };
   let base = { ...start };
   let glide: { from: View; to: View; part: number; time: number } | null = null;
+  let chase: View | null = null;
   let speed = [0, 0];
   let held = false;
   let touched = false;
@@ -26,10 +28,13 @@ export function createHead(start: View) {
   const go = (to: View, time: number, cut: boolean) => {
     speed = [0, 0];
     clock = 0;
+    chase = null;
     base = to;
     glide = cut ? null : { from: view, to, part: 0, time };
     if (cut) view = { ...to };
   };
+
+  const near = (to: View): View => ({ ...to, yaw: view.yaw + around(to.yaw - view.yaw) });
 
   const roam = (dt: number) => {
     clock += dt;
@@ -44,16 +49,21 @@ export function createHead(start: View) {
       return view;
     },
     aim(to: View, cut: boolean) {
-      go({ ...to, yaw: view.yaw + around(to.yaw - view.yaw) }, GLIDE, cut);
+      go(near(to), GLIDE, cut);
+    },
+    follow(to: View, cut: boolean) {
+      const from = view;
+      go(near(to), 0, true);
+      if (!cut) [chase, view] = [view, from];
     },
     nudge(yaw: number, pitch: number, cut: boolean) {
       touched = true;
       const from = glide?.to ?? view;
-      const near = (value: number, now: number) => clamp(value, now - REACH, now + REACH);
+      const reach = (value: number, now: number) => clamp(value, now - REACH, now + REACH);
       const to = {
         fov: from.fov,
-        yaw: near(from.yaw + yaw, view.yaw),
-        pitch: tilted(near(from.pitch + pitch, view.pitch)),
+        yaw: reach(from.yaw + yaw, view.yaw),
+        pitch: tilted(reach(from.pitch + pitch, view.pitch)),
       };
       go(to, NUDGE, cut);
       return to.yaw;
@@ -62,6 +72,7 @@ export function createHead(start: View) {
       held = true;
       touched = true;
       glide = null;
+      chase = null;
       speed = [0, 0];
     },
     drag(x: number, y: number, dt: number) {
@@ -88,6 +99,19 @@ export function createHead(start: View) {
           fov: lerp(from.fov, to.fov, eased),
         };
         if (part === 1) glide = null;
+        return true;
+      }
+      if (chase) {
+        const part = 1 - Math.exp(-dt * FOLLOW);
+        view = {
+          yaw: lerp(view.yaw, chase.yaw, part),
+          pitch: lerp(view.pitch, chase.pitch, part),
+          fov: lerp(view.fov, chase.fov, part),
+        };
+        if (Math.hypot(chase.yaw - view.yaw, chase.pitch - view.pitch) < 0.05) {
+          view = chase;
+          chase = null;
+        }
         return true;
       }
       if (held) return false;

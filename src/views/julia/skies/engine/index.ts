@@ -1,4 +1,5 @@
-import { SKIES, type Pair, type Sky as Info } from "../catalog";
+import { onSight } from "@/lib/sight";
+import { SKIES, viewOf, type Pair, type Sky as Info } from "../catalog";
 import { openGround, type Ground } from "./ground";
 import { createHead } from "./head";
 import { blend, hasGround, lightOf } from "./light";
@@ -20,6 +21,7 @@ type Setup = {
   pixels: number;
   shown: (id: string) => void;
   drawn: (view: Readonly<Info["view"]>) => void;
+  rested: (yaw: number) => void;
   failed: (id: string) => void;
   lost: () => void;
 };
@@ -131,6 +133,7 @@ export function openSky(canvas: HTMLCanvasElement, pack: Pack, setup: Setup) {
   let aim = [0, 0];
   let look = [0, 0];
   let cut = true;
+  let turning = false;
   let last = 0;
   let frame = 0;
   let waiting: Sky[] = [];
@@ -276,6 +279,12 @@ export function openSky(canvas: HTMLCanvasElement, pack: Pack, setup: Setup) {
     useTriangle();
   };
 
+  const cardView = ({ info, values }: Sky): Info["view"] => {
+    const { view: card } = pack.skies[info.id];
+    const { yaw, pitch } = viewOf(info, values);
+    return yaw === info.view.yaw && pitch === info.view.pitch ? card : { yaw, pitch, fov: card.fov };
+  };
+
   const measure = () => {
     const outer = canvas.getBoundingClientRect();
     if (!outer.width || !outer.height) return;
@@ -315,7 +324,7 @@ export function openSky(canvas: HTMLCanvasElement, pack: Pack, setup: Setup) {
       drawGround();
     }
     for (const { sky, box } of panes) {
-      if (sky.places) draw(sky, box, 1, pack.skies[sky.info.id].view);
+      if (sky.places) draw(sky, box, 1, cardView(sky));
     }
   };
 
@@ -330,7 +339,7 @@ export function openSky(canvas: HTMLCanvasElement, pack: Pack, setup: Setup) {
         shown = wanted;
         wanted = null;
         fade = !leaving ? 1 : back ? 1 - fade : 0;
-        head.aim(shown.info.view, cut);
+        head.aim(viewOf(shown.info, shown.values), cut);
         setup.shown(shown.info.id);
       }
     }
@@ -360,7 +369,9 @@ export function openSky(canvas: HTMLCanvasElement, pack: Pack, setup: Setup) {
     last = now;
     busy = false;
     if (moving && dt) pace.watch(dt);
-    const turning = head.step(dt, moving && roaming);
+    const turned = turning;
+    turning = head.step(dt, moving && roaming);
+    if (turned && !turning) setup.rested(head.view.yaw);
     advance(dt);
     waiting = waiting.filter((sky, i) => i >= AHEAD || !(ready(sky) || sky.broken));
     paintAll();
@@ -386,16 +397,15 @@ export function openSky(canvas: HTMLCanvasElement, pack: Pack, setup: Setup) {
     wake();
   };
   const resized = new ResizeObserver(refresh);
-  const near = new IntersectionObserver((entries) => {
-    seen = entries[entries.length - 1].isIntersecting;
+  canvas.addEventListener("webglcontextlost", lost);
+  resized.observe(canvas);
+  resized.observe(view);
+  const forget = onSight(canvas, ({ isIntersecting }) => {
+    seen = isIntersecting;
     last = 0;
     pace.rest();
     wake();
   });
-  canvas.addEventListener("webglcontextlost", lost);
-  resized.observe(canvas);
-  resized.observe(view);
-  near.observe(canvas);
   measure();
   openGround(gl, () => alive)
     .catch(() => null)
@@ -414,8 +424,14 @@ export function openSky(canvas: HTMLCanvasElement, pack: Pack, setup: Setup) {
     show(id: string, still: boolean) {
       const sky = skyOf(id);
       cut = still || !sky.places;
-      if (sky === shown) head.aim(sky.info.view, still);
+      if (sky === shown) head.aim(viewOf(sky.info, sky.values), still);
       wanted = sky === shown ? null : sky;
+      wake();
+    },
+    follow(id: string, still: boolean) {
+      const sky = skies.get(id);
+      if (!sky || sky !== shown) return;
+      head.follow(viewOf(sky.info, sky.values), still);
       wake();
     },
     grab: head.grab,
@@ -453,7 +469,7 @@ export function openSky(canvas: HTMLCanvasElement, pack: Pack, setup: Setup) {
     },
     star() {
       const { yaw, pitch } = head.view;
-      stars.add(yaw + (Math.random() - 0.5) * 50, Math.max(12, pitch) + Math.random() * 20);
+      stars.add(yaw + (Math.random() - 0.5) * 50, Math.max(12, pitch) + 14 + Math.random() * 14);
       wake();
     },
     play(on: boolean, turning: boolean) {
@@ -466,7 +482,7 @@ export function openSky(canvas: HTMLCanvasElement, pack: Pack, setup: Setup) {
       alive = false;
       cancelAnimationFrame(frame);
       resized.disconnect();
-      near.disconnect();
+      forget();
       canvas.removeEventListener("webglcontextlost", lost);
       for (const { program } of skies.values()) gl.deleteProgram(program);
       setTimeout(() => {

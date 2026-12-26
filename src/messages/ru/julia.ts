@@ -111,8 +111,6 @@ const julia: Messages["julia"] = {
     source: "Исходный код",
     official: "Официальная страница",
   },
-  legal:
-    "Julia не является официальным продуктом Minecraft и не связана с Mojang, Microsoft или Lunar Client.",
 };
 
 export default julia;
