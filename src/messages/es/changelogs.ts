@@ -17,10 +17,9 @@ const changelogs: Messages["changelogs"] = {
   found: "Resultados: {count}",
   none: "Nada coincide con “{query}”.",
   clear: "Borrar la búsqueda",
-  more: "Mostrar los {count} cambios",
   issues: {
-    title: "Bugs conocidos",
-    text: "En seguimiento desde la {version}. ¿Encontraste otro? Repórtalo en GitHub.",
+    title: "Bugs conocidos y ya corregidos",
+    text: "En seguimiento desde la {version}. Muchos ya se corrigieron en las versiones de esta página. ¿Encontraste otro? Repórtalo en GitHub.",
     report: "Reportar un bug",
   },
   releases: "Lanzamientos en GitHub",

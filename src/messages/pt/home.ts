@@ -24,11 +24,11 @@ const home: Messages["home"] = {
     },
     inject: {
       title: "Inject",
-      text: "Carrega no Lunar Client ou no Forge com o jogo aberto. Só no Windows.",
+      text: "Carrega no Lunar Client com o jogo aberto. Só no Windows.",
       steps: [
-        "Abra o Lunar Client 1.8.9 ou o Forge 1.8.9 e espere chegar ao menu principal.",
+        "Abra o Lunar Client 1.8.9 e espere chegar ao menu principal.",
         "No ZAVZ, clique em JAR, escolha o .jar do FDP Client Inject e clique em Save selection.",
-        "Clique em Start e depois em Detect, selecione o jogo, clique em Inject e aperte Ctrl direito.",
+        "Clique em Inject e depois em Inject into running Lunar, selecione o jogo, clique em Inject e aperte Ctrl direito.",
       ],
       button: "Baixar build Inject",
       zavz: "Baixar ZAVZ",
@@ -37,11 +37,10 @@ const home: Messages["home"] = {
   },
   themes: {
     title: "{count} temas",
-    lead: "Todos os pares de cores desta roleta vêm do FDP Client. Escolha um e o site inteiro muda de cor.",
+    lead: "Todos os pares de cores desta roleta vêm do FDP Client. O site passa por alguns sozinho, até você escolher o seu.",
     label: "Temas do FDP Client",
     current: "Você está usando",
     random: "Girar a roleta",
-    reset: "Voltar ao Zywl",
   },
   modules: {
     title: "{count} módulos",
@@ -54,6 +53,16 @@ const home: Messages["home"] = {
     lead: "Todas vêm no Cape Manager. Arraste o jogador para girar.",
     label: "Escolha uma capa",
     turn: "Girar o jogador com a capa {name}",
+    own: {
+      title: "Experimente na sua skin",
+      name: "Seu nick no Minecraft",
+      wear: "Vestir",
+      loading: "Procurando {name}…",
+      missing: "Nenhuma skin encontrada para {name}. Confira o nick e tente de novo.",
+      worn: "Usando a skin de {name}.",
+      reset: "Voltar à primeira skin",
+      note: "A skin vem do mc-heads.net.",
+    },
   },
   video: {
     title: "Um minuto de SkyWars",
@@ -72,18 +81,24 @@ const home: Messages["home"] = {
     button: "Conhecer o Julia",
     label: "Julia mudando o céu e a arma no Minecraft 1.8.9",
   },
+  zavz: {
+    title: "O jogo já está aberto?",
+    lead: "O ZAVZ carrega o FDP Client ou o Julia em um Minecraft 1.8.9 que já está rodando. Grátis, de código aberto e só para Windows.",
+    button: "Conhecer o ZAVZ",
+    label: "ZAVZ carregando o FDP Client Inject no Lunar Client",
+  },
   questions: {
     title: "Dúvidas",
     items: [
       {
         question: "O que é o FDP Client?",
         answer:
-          "Um hacked client grátis e de código aberto para Minecraft 1.8.9. Ele nasceu do LiquidBounce, quando aquele projeto abandonou a 1.8.9, e hoje segue por conta própria, com a licença GPL-3.0.",
+          "Um hacked client grátis e de código aberto para Minecraft 1.8.9. Ele nasceu do LiquidBounce, quando esse projeto abandonou a 1.8.9, e hoje segue por conta própria, com a licença GPL-3.0.",
       },
       {
         question: "Em quais versões ele funciona?",
         answer:
-          "Minecraft 1.8.9. Use a build Forge com o Forge 1.8.9, ou a build Inject com o ZAVZ no Lunar Client 1.8.9 e no Forge 1.8.9.",
+          "Minecraft 1.8.9. Use a build Forge com o Forge 1.8.9, ou a build Inject com o ZAVZ no Lunar Client 1.8.9.",
       },
       {
         question: "É grátis mesmo?",

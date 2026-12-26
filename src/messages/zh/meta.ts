@@ -4,7 +4,7 @@ const meta: Messages["meta"] = {
   home: {
     title: "FDP Client：我的世界 1.8.9 免费开源黑客端",
     description:
-      "下载 FDP Client：免费开源的 Minecraft 1.8.9 作弊客户端。数百个模块、66 款主题，提供 Forge 版和 Lunar Client 版，附 SHA-256 校验值。",
+      "下载 FDP Client：免费开源的 Minecraft 1.8.9 作弊客户端。数百个模块、67 款主题，提供 Forge 版和 Lunar Client 版，附 SHA-256 校验值。",
   },
   download: {
     title: "FDP Client 下载：我的世界 1.8.9（Forge 和 Lunar）",
@@ -19,7 +19,7 @@ const meta: Messages["meta"] = {
   changelogs: {
     title: "FDP Client 更新日志与版本说明",
     description:
-      "FDP Client 从最早的测试版到最新构建的全部改动，可以搜索和筛选，还列出了已知问题。",
+      "FDP Client 自 B4 以来的全部改动，可以搜索和筛选，还列出了已知问题。",
   },
   community: {
     title: "FDP Client 社区：Discord、GitHub 和帮助",
@@ -30,6 +30,11 @@ const meta: Messages["meta"] = {
     title: "Julia：我的世界 1.8.9 视觉模组（Forge 和 Lunar Client）",
     description:
       "下载 Julia：Minecraft 1.8.9 视觉模组，有 35 种动态天空、36 种 3D 武器、拖尾和自定义 HUD。同一个 .jar 适用于 Forge 和 Lunar Client。",
+  },
+  zavz: {
+    title: "ZAVZ：我的世界 1.8.9 模组注入器（Windows）",
+    description:
+      "下载 ZAVZ：免费开源的注入器，可以把 FDP Client 或 Julia 加载到正在运行的 Minecraft 1.8.9 中。提供安装版和便携版，附 SHA-256 校验值。",
   },
   donate: {
     title: "支持 FDP Client",

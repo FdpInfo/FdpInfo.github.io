@@ -4,7 +4,7 @@ const meta: Messages["meta"] = {
   home: {
     title: "FDP Client – Hacked client grátis para Minecraft 1.8.9",
     description:
-      "Baixe o FDP Client, hacked client grátis e de código aberto para Minecraft 1.8.9. Centenas de módulos, 66 temas e builds para Forge e Lunar Client.",
+      "Baixe o FDP Client, hacked client grátis e de código aberto para Minecraft 1.8.9. Centenas de módulos, 67 temas e builds para Forge e Lunar Client.",
   },
   download: {
     title: "Baixar FDP Client para Minecraft 1.8.9 (Forge e Lunar)",
@@ -14,12 +14,12 @@ const meta: Messages["meta"] = {
   modules: {
     title: "Módulos do FDP Client: a lista completa e o que cada um faz",
     description:
-      "Lista com busca de todos os módulos do FDP Client para Minecraft 1.8.9, por categoria, com a descrição do que cada um faz.",
+      "Lista de todos os módulos do FDP Client para Minecraft 1.8.9, por categoria, com busca e a descrição do que cada um faz.",
   },
   changelogs: {
     title: "Changelog do FDP Client: o que mudou em cada versão",
     description:
-      "Tudo o que mudou no FDP Client, das primeiras betas até a build mais recente, com busca, filtros e bugs conhecidos.",
+      "Tudo o que mudou no FDP Client desde a B4, com busca, filtros e bugs conhecidos.",
   },
   community: {
     title: "Comunidade do FDP Client: Discord, GitHub e suporte",
@@ -30,6 +30,11 @@ const meta: Messages["meta"] = {
     title: "Julia – Mod visual para Minecraft 1.8.9 (Forge e Lunar)",
     description:
       "Baixe o Julia, mod visual para Minecraft 1.8.9 com 35 céus animados, 36 armas 3D, rastros e um HUD do seu jeito. Um único .jar para Forge e Lunar Client.",
+  },
+  zavz: {
+    title: "ZAVZ – Injetor de mods para Minecraft 1.8.9 no Windows",
+    description:
+      "Baixe o ZAVZ, injetor grátis e de código aberto que carrega o FDP Client ou o Julia com o Minecraft 1.8.9 aberto. Instalador e versão portátil, com SHA-256.",
   },
   donate: {
     title: "Apoie o FDP Client",

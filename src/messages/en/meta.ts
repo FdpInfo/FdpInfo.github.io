@@ -2,7 +2,7 @@ const meta = {
   home: {
     title: "FDP Client – Free, Open-Source Minecraft 1.8.9 Hacked Client",
     description:
-      "Download FDP Client, the free and open-source hacked client for Minecraft 1.8.9. Hundreds of modules, 66 themes, Forge and Lunar Client builds with SHA-256.",
+      "Download FDP Client, the free and open-source hacked client for Minecraft 1.8.9. Hundreds of modules, 67 themes, Forge and Lunar Client builds with SHA-256.",
   },
   download: {
     title: "Download FDP Client for Minecraft 1.8.9 (Forge & Lunar)",
@@ -17,7 +17,7 @@ const meta = {
   changelogs: {
     title: "FDP Client Changelog & Release Notes",
     description:
-      "Everything that changed in FDP Client, from the first betas to the latest build, with search, filters and known issues.",
+      "Everything that changed in FDP Client since B4, with search, filters and known issues.",
   },
   community: {
     title: "FDP Client Community: Discord, GitHub & Support",
@@ -25,9 +25,14 @@ const meta = {
       "Join the FDP Client Discord, follow the project on GitHub, report bugs and meet the people who build it.",
   },
   julia: {
-    title: "Julia – Visual Mod for Minecraft 1.8.9 (Forge & Lunar Client)",
+    title: "Julia – Visual Mod for Minecraft 1.8.9 (Forge & Lunar)",
     description:
       "Download Julia, a visual mod for Minecraft 1.8.9 with 35 animated skies, 36 3D weapons, trails and a custom HUD. One .jar for Forge and Lunar Client.",
+  },
+  zavz: {
+    title: "ZAVZ – Mod Injector for Minecraft 1.8.9 on Windows",
+    description:
+      "Download ZAVZ, the free and open-source injector that loads FDP Client or Julia into a running Minecraft 1.8.9. Installer and portable, with SHA-256.",
   },
   donate: {
     title: "Support FDP Client",

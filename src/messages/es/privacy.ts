@@ -3,7 +3,7 @@ import type { Messages } from "@/messages";
 const privacy: Messages["privacy"] = {
   title: "Política de Privacidad de FDP Client",
   effective: "Fecha de entrada en vigor: 05/08/2024",
-  updated: "Última actualización: 03/16/2024",
+  updated: "Última actualización: 12/25/2026",
   sections: [
     {
       heading: "1. Introducción",
@@ -21,6 +21,7 @@ const privacy: Messages["privacy"] = {
         "1.4. Cloudflare: Utilizamos los servicios de Cloudflare para mejorar el rendimiento, la seguridad y la fiabilidad del sitio web. Cloudflare puede recopilar datos sobre tus interacciones con nuestro sitio web, como direcciones IP e identificadores de dispositivos, para prestar estos servicios. La Política de Privacidad de Cloudflare rige la recopilación y el uso de datos por parte de los servicios de Cloudflare.",
         "1.5. Registros del servidor: Nuestros servidores pueden recopilar automáticamente cierta información cuando accedes a nuestro sitio web o mod, incluyendo, entre otros: tipos y versiones de navegador, sistemas operativos, URLs de referencia (el sitio web desde el que accediste a nuestro sitio), subsitios visitados, fecha y hora de acceso, direcciones de Protocolo de Internet (IP), proveedores de servicios de Internet (ISP) y otros datos e información similares utilizados con fines de seguridad, como detectar y prevenir accesos no autorizados o ataques a nuestros sistemas de tecnología de la información.",
         "1.6. Donaciones: Si decides hacer una donación para apoyar nuestro proyecto, podemos recopilar información personal adicional, como tu nombre, dirección, correo electrónico y datos de pago. Usamos esta información para procesar tu donación y comunicarnos contigo sobre tu contribución. Los proveedores de pago también pueden recopilar y procesar tu información de acuerdo con sus propias políticas de privacidad.",
+        "1.7. Skins de Minecraft: Si escribes un nombre de Minecraft en la parte de capas de la página de inicio y pulsas el botón, tu navegador pide la skin de ese nombre a mc-heads.net. Nosotros no guardamos el nombre.",
       ],
     },
     {

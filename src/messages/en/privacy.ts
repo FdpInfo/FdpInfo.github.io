@@ -1,7 +1,7 @@
 const privacy = {
   title: "FDP Client Privacy Policy",
   effective: "Effective Date: 05/08/2024",
-  updated: "Last Updated: 03/16/2024",
+  updated: "Last Updated: 12/25/2026",
   sections: [
     {
       heading: "1. Introduction",
@@ -19,6 +19,7 @@ const privacy = {
         "1.4. Cloudflare: We utilize Cloudflare services to enhance website performance, security, and reliability. Cloudflare may collect data about your interactions with our website, such as IP addresses and device identifiers, to provide these services. Cloudflare's Privacy Policy governs the collection and use of data by Cloudflare services.",
         "1.5. Server Logs: Our servers may automatically collect certain information when you access our website or mod, including but not limited to: Browser types and versions, Operating systems, Referrer URLs (the website from which you accessed our website), Accessed sub-websites, Date and time of access, Internet Protocol (IP) addresses, Internet Service Providers (ISPs) and other similar data and information used for security purposes, such as detecting and preventing unauthorized access or attacks on our information technology systems.",
         "1.6. Donations: If you choose to make a donation to support our project, we may collect additional personal information from you, such as your name, address, email address, and payment details. We use this information to process your donation and communicate with you about your contribution. Payment providers may also collect and process your information in accordance with their own privacy policies.",
+        "1.7. Minecraft Skins: If you type a Minecraft name in the capes section of the home page and press the button, your browser requests the skin of that name from mc-heads.net. We do not store the name.",
       ],
     },
     {

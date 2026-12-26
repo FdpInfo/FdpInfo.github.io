@@ -3,7 +3,7 @@ import type { Messages } from "@/messages";
 const privacy: Messages["privacy"] = {
   title: "Política de Privacidade do FDP Client",
   effective: "Data de vigência: 05/08/2024",
-  updated: "Última atualização: 03/16/2024",
+  updated: "Última atualização: 12/25/2026",
   sections: [
     {
       heading: "1. Introdução",
@@ -21,6 +21,7 @@ const privacy: Messages["privacy"] = {
         "1.4. Cloudflare: Utilizamos os serviços da Cloudflare para melhorar o desempenho, a segurança e a confiabilidade do site. A Cloudflare pode coletar dados sobre as suas interações com o nosso site, como endereços IP e identificadores de dispositivo, para fornecer esses serviços. A Política de Privacidade da Cloudflare rege a coleta e o uso de dados pelos serviços da Cloudflare.",
         "1.5. Logs de Servidor: Nossos servidores podem coletar automaticamente determinadas informações quando você acessa o nosso site ou mod, incluindo, entre outros: tipos e versões de navegador, sistemas operacionais, URLs de referência (o site a partir do qual você acessou o nosso site), subsites acessados, data e hora de acesso, endereços de Protocolo de Internet (IP), Provedores de Serviços de Internet (ISPs) e outros dados e informações semelhantes usados para fins de segurança, como detectar e prevenir acessos não autorizados ou ataques aos nossos sistemas de tecnologia da informação.",
         "1.6. Doações: Se você optar por fazer uma doação para apoiar o nosso projeto, podemos coletar informações pessoais adicionais suas, como o seu nome, endereço, endereço de e-mail e detalhes de pagamento. Usamos essas informações para processar a sua doação e nos comunicar com você sobre a sua contribuição. Os provedores de pagamento também podem coletar e processar as suas informações de acordo com as suas próprias políticas de privacidade.",
+        "1.7. Skins do Minecraft: Se você digitar um nick do Minecraft na parte de capas da página inicial e apertar o botão, o seu navegador pede a skin desse nick ao mc-heads.net. Nós não guardamos o nick.",
       ],
     },
     {

@@ -11,7 +11,7 @@ const home: Messages["home"] = {
     "{downloads} 次下载，{stars} 个 Star，{people} 人贡献了 {commits} 次提交。全部公开。",
   install: {
     title: "两种安装方式",
-    lead: "客户端一样，模块也一样，按你的玩法选一种就行。",
+    lead: "客户端一样，模块也一样，按你的习惯选一种就行。",
     forge: {
       title: "Forge",
       text: "只需在 mods 文件夹里放一个 .jar。",
@@ -24,11 +24,11 @@ const home: Messages["home"] = {
     },
     inject: {
       title: "Inject",
-      text: "在游戏运行时加载到 Lunar Client 或 Forge 中。仅支持 Windows。",
+      text: "在游戏运行时加载到 Lunar Client 中。仅支持 Windows。",
       steps: [
-        "打开 Lunar Client 1.8.9 或 Forge 1.8.9，等待主菜单出现。",
+        "打开 Lunar Client 1.8.9，等待主菜单出现。",
         "在 ZAVZ 中点击 JAR，选择 FDP Client Inject 的 .jar，然后点击 Save selection。",
-        "依次点击 Start 和 Detect，选择游戏，点击 Inject，然后按右 Ctrl 键。",
+        "依次点击 Inject 和 Inject into running Lunar，选择游戏，点击 Inject，然后按右 Ctrl 键。",
       ],
       button: "获取 Inject 版",
       zavz: "下载 ZAVZ",
@@ -37,11 +37,10 @@ const home: Messages["home"] = {
   },
   themes: {
     title: "{count} 款主题",
-    lead: "转盘上的每组配色都来自客户端。选一组，整个网站都会换上它。",
+    lead: "转盘上的每组配色都来自客户端。网站会自动轮换其中几组，直到你选定一组。",
     label: "客户端主题",
     current: "当前主题",
     random: "转动转盘",
-    reset: "换回 Zywl",
   },
   modules: {
     title: "{count} 个模块",
@@ -54,6 +53,16 @@ const home: Messages["home"] = {
     lead: "全都在 Cape Manager 里。拖动角色就能转动它。",
     label: "选择披风",
     turn: "转动披着 {name} 披风的角色",
+    own: {
+      title: "穿在自己的皮肤上看看",
+      name: "你的 Minecraft 用户名",
+      wear: "换上",
+      loading: "正在查找 {name}…",
+      missing: "没有找到 {name} 的皮肤。请检查用户名后重试。",
+      worn: "已换上 {name} 的皮肤。",
+      reset: "换回最初的皮肤",
+      note: "皮肤来自 mc-heads.net。",
+    },
   },
   video: {
     title: "一分钟空岛战争",
@@ -72,6 +81,12 @@ const home: Messages["home"] = {
     button: "了解 Julia",
     label: "Julia 在 Minecraft 1.8.9 中改变天空和武器",
   },
+  zavz: {
+    title: "游戏已经打开了？",
+    lead: "ZAVZ 把 FDP Client 或 Julia 加载到正在运行的 Minecraft 1.8.9 中。免费开源，仅支持 Windows。",
+    button: "了解 ZAVZ",
+    label: "ZAVZ 正在把 FDP Client Inject 加载到 Lunar Client",
+  },
   questions: {
     title: "常见问题",
     items: [
@@ -83,7 +98,7 @@ const home: Messages["home"] = {
       {
         question: "支持哪些版本？",
         answer:
-          "Minecraft 1.8.9。Forge 1.8.9 用 Forge 版；Lunar Client 1.8.9 和 Forge 1.8.9 都可以配合 ZAVZ 使用 Inject 版。",
+          "Minecraft 1.8.9。Forge 1.8.9 用 Forge 版；Lunar Client 1.8.9 配合 ZAVZ 使用 Inject 版。",
       },
       {
         question: "真的免费吗？",

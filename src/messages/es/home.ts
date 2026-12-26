@@ -11,7 +11,7 @@ const home: Messages["home"] = {
     "{downloads} descargas, {stars} estrellas y {commits} commits de {people} personas. Todo a la vista.",
   install: {
     title: "Dos caminos",
-    lead: "El mismo cliente, los mismos módulos. Elige el que vaya con tu forma de jugar.",
+    lead: "El mismo cliente, los mismos módulos. Elige el camino que vaya con tu forma de jugar.",
     forge: {
       title: "Forge",
       text: "Un solo .jar en la carpeta mods.",
@@ -24,11 +24,11 @@ const home: Messages["home"] = {
     },
     inject: {
       title: "Inject",
-      text: "Se carga en Lunar Client o Forge con el juego abierto. Solo para Windows.",
+      text: "Se carga en Lunar Client con el juego abierto. Solo para Windows.",
       steps: [
-        "Abre Lunar Client 1.8.9 o Forge 1.8.9 y espera a que aparezca el menú principal.",
+        "Abre Lunar Client 1.8.9 y espera a que aparezca el menú principal.",
         "En ZAVZ, pulsa JAR, elige el .jar de FDP Client Inject y guarda la selección.",
-        "Pulsa Start y luego Detect, selecciona el juego, pulsa Inject y abre el menú con Ctrl derecho.",
+        "Pulsa Inject y luego Inject into running Lunar, selecciona el juego, pulsa Inject y abre el menú con Ctrl derecho.",
       ],
       button: "Descargar Inject",
       zavz: "Descargar ZAVZ",
@@ -37,11 +37,10 @@ const home: Messages["home"] = {
   },
   themes: {
     title: "{count} temas",
-    lead: "Cada par de colores de esta ruleta viene del cliente. Elige uno y todo el sitio se lo pone.",
+    lead: "Cada par de colores de esta ruleta viene del cliente. El sitio va pasando por algunos hasta que elijas el tuyo.",
     label: "Temas del cliente",
     current: "Llevas puesto",
     random: "Girar la ruleta",
-    reset: "Volver a Zywl",
   },
   modules: {
     title: "{count} módulos",
@@ -54,6 +53,16 @@ const home: Messages["home"] = {
     lead: "Todas vienen en el Cape Manager. Arrastra al jugador para girarlo.",
     label: "Elige una capa",
     turn: "Girar al jugador con la capa {name}",
+    own: {
+      title: "Pruébalas con tu propia skin",
+      name: "Tu nombre en Minecraft",
+      wear: "Ponérsela",
+      loading: "Buscando a {name}…",
+      missing: "No hay ninguna skin para {name}. Revisa el nombre e inténtalo otra vez.",
+      worn: "Llevas la skin de {name}.",
+      reset: "Volver a la primera skin",
+      note: "La skin viene de mc-heads.net.",
+    },
   },
   video: {
     title: "Un minuto de SkyWars",
@@ -63,7 +72,7 @@ const home: Messages["home"] = {
   },
   changes: {
     title: "Lo nuevo de la {version}",
-    lead: "{count} cambios hasta ahora, y {total} desde la B4.",
+    lead: "{count} cambios hasta ahora y {total} desde la B4.",
     all: "Ver el changelog",
   },
   julia: {
@@ -71,6 +80,12 @@ const home: Messages["home"] = {
     lead: "Julia es un mod visual para el mismo Minecraft 1.8.9: cielos animados, armas 3D, estelas y un HUD a tu gusto.",
     button: "Conoce a Julia",
     label: "Julia cambiando el cielo y el arma en Minecraft 1.8.9",
+  },
+  zavz: {
+    title: "¿Ya tienes el juego abierto?",
+    lead: "ZAVZ carga FDP Client o Julia en un Minecraft 1.8.9 que ya está en marcha. Gratis, de código abierto y solo para Windows.",
+    button: "Conoce ZAVZ",
+    label: "ZAVZ cargando FDP Client Inject en Lunar Client",
   },
   questions: {
     title: "Preguntas",
@@ -83,7 +98,7 @@ const home: Messages["home"] = {
       {
         question: "¿En qué versiones funciona?",
         answer:
-          "En Minecraft 1.8.9. Usa la build de Forge con Forge 1.8.9, o la build de Inject con ZAVZ en Lunar Client 1.8.9 y Forge 1.8.9.",
+          "En Minecraft 1.8.9. Usa la build de Forge con Forge 1.8.9, o la build de Inject con ZAVZ en Lunar Client 1.8.9.",
       },
       {
         question: "¿De verdad es gratis?",
@@ -98,7 +113,7 @@ const home: Messages["home"] = {
       {
         question: "Mi antivirus se queja de ZAVZ. ¿Es normal?",
         answer:
-          "Los antivirus suelen marcar los inyectores porque el malware usa técnicas parecidas. El código fuente de ZAVZ y de FDP Client es público, y cada build de este sitio trae su SHA-256 para que puedas comprobar el archivo que descargaste.",
+          "Los antivirus suelen marcar los inyectores como virus porque el malware usa técnicas parecidas. El código fuente de ZAVZ y de FDP Client es público, y cada build de este sitio trae su SHA-256 para que puedas comprobar el archivo que descargaste.",
       },
       {
         question: "¿Cómo abro el menú en el juego?",
@@ -108,7 +123,7 @@ const home: Messages["home"] = {
       {
         question: "¿Qué idiomas habla el cliente?",
         answer:
-          "La interfaz está en inglés, portugués de Brasil y de Portugal, ruso, búlgaro, y chino simplificado y tradicional.",
+          "La interfaz está en inglés, portugués de Brasil y de Portugal, ruso, búlgaro y chino simplificado y tradicional.",
       },
     ],
     more: "¿Otra duda? Pregunta en Discord",

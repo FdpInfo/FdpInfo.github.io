@@ -21,11 +21,11 @@ const community: Messages["community"] = {
     title: "Achou um bug?",
     text: "Diga qual build você usa, em qual servidor estava e o que deveria ter acontecido. Prints ajudam.",
     button: "Reportar no GitHub",
-    issues: "Ver os bugs conhecidos",
+    issues: "Ver bugs conhecidos e corrigidos",
   },
   team: {
     title: "Quem faz",
-    text: "{count} pessoas já escreveram código para o FDP Client. Estas são as que cuidam dele.",
+    text: "{count} pessoas já escreveram código para o FDP Client. A equipe abaixo cuida dele.",
     owner: "Dono",
     developer: "Desenvolvedor",
     all: "Todo mundo que contribuiu",

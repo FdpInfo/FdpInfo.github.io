@@ -4,7 +4,7 @@ const meta: Messages["meta"] = {
   home: {
     title: "FDP Client: бесплатный чит-клиент на Майнкрафт 1.8.9",
     description:
-      "Скачайте FDP Client, бесплатный чит для Minecraft 1.8.9 с открытым исходным кодом. Сотни модулей, 66 тем, сборки для Forge и Lunar Client с SHA-256.",
+      "Скачайте FDP Client, бесплатный чит для Minecraft 1.8.9 с открытым исходным кодом. Сотни модулей, 67 тем, сборки для Forge и Lunar Client с SHA-256.",
   },
   download: {
     title: "Скачать FDP Client: чит на Майнкрафт 1.8.9 (Forge и Lunar)",
@@ -19,7 +19,7 @@ const meta: Messages["meta"] = {
   changelogs: {
     title: "Обновления FDP Client: список изменений по версиям",
     description:
-      "Всё, что изменилось в FDP Client, от первых бета-версий до последней сборки: поиск, фильтры и известные ошибки.",
+      "Всё, что изменилось в FDP Client с версии B4: поиск, фильтры и известные ошибки.",
   },
   community: {
     title: "Сообщество FDP Client: Discord, GitHub и поддержка",
@@ -29,7 +29,12 @@ const meta: Messages["meta"] = {
   julia: {
     title: "Julia: визуальный мод на Майнкрафт 1.8.9 (Forge и Lunar)",
     description:
-      "Скачайте Julia, визуальный мод для Minecraft 1.8.9: 35 вариантов анимированного неба, 36 моделей 3D-оружия, следы и свой HUD. Один .jar для Forge и Lunar Client.",
+      "Скачайте визуальный мод Julia для Minecraft 1.8.9: 35 видов анимированного неба, 36 моделей 3D-оружия, следы и свой HUD. Один .jar для Forge и Lunar Client.",
+  },
+  zavz: {
+    title: "ZAVZ: инжектор модов для Майнкрафт 1.8.9 на Windows",
+    description:
+      "Скачайте ZAVZ, бесплатный инжектор с открытым кодом: он загружает FDP Client или Julia в запущенный Minecraft 1.8.9. Установщик и портативная версия.",
   },
   donate: {
     title: "Поддержать FDP Client",
@@ -44,7 +49,7 @@ const meta: Messages["meta"] = {
     description: "Правила использования сайта FDP Client.",
   },
   terms: {
-    title: "Условия и положения FDP Client",
+    title: "Условия использования FDP Client",
     description: "Условия скачивания и использования FDP Client.",
   },
   refund: {

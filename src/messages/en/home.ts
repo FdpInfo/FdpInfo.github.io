@@ -22,11 +22,11 @@ const home = {
     },
     inject: {
       title: "Inject",
-      text: "Loads into Lunar Client or Forge while the game is open. Windows only.",
+      text: "Loads into Lunar Client while the game is open. Windows only.",
       steps: [
-        "Open Lunar Client 1.8.9 or Forge 1.8.9 and wait for the main menu.",
+        "Open Lunar Client 1.8.9 and wait for the main menu.",
         "In ZAVZ, click JAR, choose the FDP Client Inject .jar and save the selection.",
-        "Click Start, then Detect, select the game, click Inject and press Right Ctrl.",
+        "Click Inject, then Inject into running Lunar, select the game, click Inject and press Right Ctrl.",
       ],
       button: "Get the Inject build",
       zavz: "Download ZAVZ",
@@ -35,11 +35,10 @@ const home = {
   },
   themes: {
     title: "{count} themes",
-    lead: "Every pair of colors on this wheel comes from the client. Pick one and the whole site wears it.",
+    lead: "Every pair of colors on this wheel comes from the client. The site goes through a few on its own until you pick yours.",
     label: "Client themes",
     current: "You are wearing",
     random: "Spin the wheel",
-    reset: "Back to Zywl",
   },
   modules: {
     title: "{count} modules",
@@ -52,6 +51,16 @@ const home = {
     lead: "They all come in the Cape Manager. Drag the player to turn it around.",
     label: "Choose a cape",
     turn: "Turn the player wearing the {name} cape",
+    own: {
+      title: "Try them on your own skin",
+      name: "Your Minecraft name",
+      wear: "Wear it",
+      loading: "Looking for {name}…",
+      missing: "No skin found for {name}. Check the name and try again.",
+      worn: "Wearing the skin of {name}.",
+      reset: "Back to the first skin",
+      note: "The skin comes from mc-heads.net.",
+    },
   },
   video: {
     title: "One minute of SkyWars",
@@ -70,6 +79,12 @@ const home = {
     button: "Meet Julia",
     label: "Julia changing the sky and the weapon in Minecraft 1.8.9",
   },
+  zavz: {
+    title: "Game already open?",
+    lead: "ZAVZ loads FDP Client or Julia into a Minecraft 1.8.9 that is already running. Free, open source and only for Windows.",
+    button: "Meet ZAVZ",
+    label: "ZAVZ loading FDP Client Inject into Lunar Client",
+  },
   questions: {
     title: "Questions",
     items: [
@@ -81,7 +96,7 @@ const home = {
       {
         question: "Which versions does it run on?",
         answer:
-          "Minecraft 1.8.9. Use the Forge build with Forge 1.8.9, or the Inject build with ZAVZ on Lunar Client 1.8.9 and Forge 1.8.9.",
+          "Minecraft 1.8.9. Use the Forge build with Forge 1.8.9, or the Inject build with ZAVZ on Lunar Client 1.8.9.",
       },
       {
         question: "Is it really free?",

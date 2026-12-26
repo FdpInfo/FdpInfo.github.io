@@ -7,8 +7,15 @@
 
 .columns {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: auto repeat(5, minmax(0, 1fr));
   gap: 36px 24px;
+}
+
+.logo {
+  --size: clamp(150px, 15vw, 212px);
+  --dot: 7px;
+
+  margin: -22px 8px -22px -12px;
 }
 
 .columns h2 {
@@ -97,6 +104,10 @@
 @media (max-width: 860px) {
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .logo {
+    grid-column: 1 / -1;
   }
 
   .columns a {

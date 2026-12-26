@@ -11,7 +11,7 @@ const donate: Messages["donate"] = {
     },
     {
       title: "报告 Bug",
-      text: "一份清楚的报告比钱更有价值。说明发生了什么，以及是在哪个构建里。",
+      text: "一份清楚的报告比钱更有价值。说明发生了什么，以及你用的是哪个构建。",
       button: "报告 Bug",
     },
     {

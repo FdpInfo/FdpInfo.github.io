@@ -19,9 +19,9 @@ const community: Messages["community"] = {
   },
   bug: {
     title: "发现 Bug 了？",
-    text: "写清楚你用的是哪个构建、当时在哪个服务器，以及你本来期望发生什么。有截图更好。",
+    text: "写清楚你用的是哪个构建、当时在哪个服务器，以及正常应该是什么效果。有截图更好。",
     button: "在 GitHub 上报告",
-    issues: "查看已知问题",
+    issues: "查看已知问题与修复",
   },
   team: {
     title: "开发团队",

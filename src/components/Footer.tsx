@@ -1,22 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment } from "react";
 import { openDialog } from "@/gui/store";
 import { useHref, useT } from "@/lib/i18n/client";
-import { CLIENT_ISSUE_NEW, CLIENT_RELEASES, CLIENT_REPO, DISCORD, LUCAS, ZAVZ_REPO } from "@/lib/links";
+import { CLIENT_ISSUE_NEW, CLIENT_RELEASES, CLIENT_REPO, DISCORD, LUCAS } from "@/lib/links";
 import styles from "./Footer.module.css";
 import { LanguageLinks } from "./LanguageMenu";
-
-function Split({ text, slot }: { text: string; slot: React.ReactNode }) {
-  const parts = text.split(/\{\w+\}/);
-  return parts.map((part, index) => (
-    <Fragment key={index}>
-      {part}
-      {index < parts.length - 1 ? slot : null}
-    </Fragment>
-  ));
-}
+import { Logo } from "./Logo";
+import { Split } from "./Split";
 
 export function Footer() {
   const { footer, targets, nav } = useT("common");
@@ -37,6 +28,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`wrap ${styles.columns}`}>
+        <Logo large className={styles.logo} />
         <div>
           <h2>{footer.client}</h2>
           <ul role="list">
@@ -54,9 +46,9 @@ export function Footer() {
             {pages([
               ["/community/", targets.community],
               ["/julia/", targets.julia],
+              ["/zavz/", targets.zavz],
               ["/donate/", targets.donate],
             ])}
-            {links([[ZAVZ_REPO, targets.zavz]])}
           </ul>
         </div>
         <div>
@@ -88,7 +80,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <button type="button" className={styles.word} onClick={() => openDialog("gui")} aria-label={nav.gui}>
+      <button type="button" className={styles.word} onClick={() => openDialog("gui")} aria-label={`FDP Client: ${nav.gui}`}>
         <span aria-hidden="true">FDP Client</span>
       </button>
       <div className={`wrap ${styles.end}`}>

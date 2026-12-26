@@ -2,7 +2,7 @@ import type { Messages } from "@/messages";
 
 const download: Messages["download"] = {
   title: "下载",
-  lead: "同一个客户端的两个版本，都由 GitHub Actions 直接从源代码构建。按你的玩法选一个就行。",
+  lead: "同一个客户端的两个版本，都由 GitHub Actions 直接从源代码构建。按你的习惯选一个就行。",
   forge: {
     title: "Forge",
     text: "适用于 Windows、macOS 和 Linux 上的 Minecraft Forge 1.8.9。",
@@ -11,7 +11,7 @@ const download: Messages["download"] = {
   },
   inject: {
     title: "Inject",
-    text: "用于已经打开的 Lunar Client 1.8.9 或 Forge 1.8.9。仅支持 Windows，需要 ZAVZ。",
+    text: "用于已经打开的 Lunar Client 1.8.9。仅支持 Windows，需要 ZAVZ。",
     button: "下载 Inject 版",
     soon: "即将推出",
     zavz: "下载 ZAVZ",
@@ -25,16 +25,16 @@ const download: Messages["download"] = {
     forge: "使用 Forge",
     forgeSteps: [
       "安装 Java 8 和 Forge 1.8.9。在 Minecraft 启动器中选择 Forge，启动一次游戏后关闭。",
-      "解压下载的文件，把 FDP Client 的 .jar 放入 %appdata%\\.minecraft 中的 mods 文件夹。",
       "如果是更新，请先删除旧的 FDP Client .jar。",
+      "解压下载的文件，把 FDP Client 的 .jar 放入 %appdata%\\.minecraft 中的 mods 文件夹。",
       "再次启动 Forge，按右 Shift 键打开菜单。",
     ],
-    inject: "在 Lunar Client 或 Forge 上使用 ZAVZ",
+    inject: "在 Lunar Client 上使用 ZAVZ",
     injectSteps: [
-      "安装 ZAVZ（仅支持 Windows）。",
-      "打开 Lunar Client 1.8.9 或 Forge 1.8.9，等待主菜单出现。",
+      "下载并打开 ZAVZ（仅支持 Windows）。",
+      "打开 Lunar Client 1.8.9，等待主菜单出现。",
       "在 ZAVZ 中点击 JAR，选择 FDP Client Inject 的 .jar，然后点击 Save selection。",
-      "依次点击 Start 和 Detect，选择游戏后点击 Inject。",
+      "依次点击 Inject 和 Inject into running Lunar，选择游戏后点击 Inject。",
       "按右 Ctrl 键打开菜单。",
     ],
     java: "下载 Java 8",
@@ -44,7 +44,7 @@ const download: Messages["download"] = {
   },
   check: {
     title: "核对你的文件",
-    text: "这里的每个构建都标有 SHA-256。对你下载的文件运行下面对应系统的命令，得到的结果必须与它一致。",
+    text: "这里的每个构建都标有 SHA-256。用下面对应你系统的命令检查下载的文件，结果必须与它一致。",
     windows: "Windows",
     unix: "macOS 和 Linux",
     copy: "复制命令",

@@ -19,11 +19,11 @@ const community = {
     title: "Found a bug?",
     text: "Say which build you use, which server you were on and what you expected to happen. Screenshots help.",
     button: "Report it on GitHub",
-    issues: "See the known issues",
+    issues: "See known issues and fixes",
   },
   team: {
     title: "Who makes it",
-    text: "{count} people have written code for FDP Client. These are the ones who take care of it.",
+    text: "{count} people have written code for FDP Client. The team below takes care of it.",
     owner: "Owner",
     developer: "Developer",
     all: "Everyone who contributed",
