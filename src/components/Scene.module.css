@@ -1,4 +1,8 @@
 .scene {
+  --focus: 50% 50%;
+  --text: #f4f1f3;
+  --muted: #dcd8dc;
+
   position: relative;
   display: grid;
   align-items: end;
@@ -7,16 +11,21 @@
   overflow: hidden;
   isolation: isolate;
   color: #fff;
-  background: #2b222b;
+  background: color-mix(in srgb, var(--c1), #0d0c0e 78%);
 }
 
-.scene > img {
+.scene > img,
+.scene > [data-sky] {
   position: absolute;
   inset: 0;
   z-index: -2;
+}
+
+.scene > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--focus);
 }
 
 .scene::after {
@@ -35,11 +44,9 @@
 
 @media (max-width: 860px) {
   .scene {
-    min-height: 380px;
-  }
+    --focus: 68% 50%;
 
-  .scene > img {
-    object-position: 68% 50%;
+    min-height: 380px;
   }
 
   .scene::after {

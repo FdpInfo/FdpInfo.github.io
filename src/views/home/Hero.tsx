@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { useRef, useState, type CSSProperties } from "react";
 import { DownloadIcon, GitHubIcon } from "@/components/icons";
+import { Logo } from "@/components/Logo";
+import { Sky } from "@/components/Sky";
 import { useClip } from "@/components/useClip";
 import { ClickGui, Explanation } from "@/gui/ClickGui";
 import { ArrayList } from "@/gui/Hud";
 import { displayName } from "@/gui/live";
 import { useOn } from "@/gui/store";
+import { ThemeSwitch } from "@/gui/ThemeSwitch";
 import { asset } from "@/lib/asset";
 import { MODULES } from "@/lib/client-data";
 import { useHref, useT } from "@/lib/i18n/client";
@@ -27,11 +30,11 @@ const FIREFLIES = Array.from({ length: 16 }, (_, index) => ({
 function Stage() {
   const sunset = useOn("Ambience");
   const fireflies = useOn("FireFlies");
-  const name = sunset ? "sky-sunset" : "sky-red";
+  const name = sunset ? "sky-sunset" : "sky";
   const ref = useRef<HTMLVideoElement>(null);
   const { events } = useClip(ref, name);
   return (
-    <div className={styles.stage} aria-hidden="true">
+    <div className={styles.stage} aria-hidden="true" data-plain="">
       <video
         key={name}
         ref={ref}
@@ -46,6 +49,7 @@ function Stage() {
         tabIndex={-1}
         {...events}
       />
+      {sunset ? null : <Sky media={ref} />}
       {fireflies
         ? FIREFLIES.map((style, index) => (
             <i key={index} className={styles.firefly} style={style as CSSProperties} />
@@ -66,8 +70,9 @@ export function Hero({ about: first }: { about: Descriptions }) {
       <Stage />
       <ArrayList className={styles.hud} />
       <div className={`wrap ${styles.intro}`}>
-        <h1>
-          FDP <span>Client</span>
+        <h1 data-plain="">
+          <span>FDP</span>
+          <Logo large className={styles.logo} /> <span>Client</span>
         </h1>
         <p className={styles.lead}>{hero.lead}</p>
         <div className="actions">
@@ -82,16 +87,19 @@ export function Hero({ about: first }: { about: Descriptions }) {
         </div>
       </div>
       <div className={`wrap ${styles.menu}`}>
-        <p className={styles.about}>
-          {pointed ? (
-            <>
-              <strong>{displayName(pointed)}</strong>{" "}
-              <Explanation name={pointed} about={about} total={MODULES.length} />
-            </>
-          ) : (
-            hero.gui
-          )}
-        </p>
+        <div className={styles.line}>
+          <p className={styles.about}>
+            {pointed ? (
+              <>
+                <strong>{displayName(pointed)}</strong>{" "}
+                <Explanation name={pointed} about={about} total={MODULES.length} />
+              </>
+            ) : (
+              hero.gui
+            )}
+          </p>
+          <ThemeSwitch name className={styles.colors} />
+        </div>
         <ClickGui
           className={styles.gui}
           panels={HERO_PANELS}

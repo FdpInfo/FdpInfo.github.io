@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { BASE_PATH, asset } from "@/lib/asset";
 import { themeByName } from "@/lib/client-data";
 import { localePath, pathLocale } from "@/lib/i18n/config";
-import { DEFAULT_THEME, THEME_KEY, themeVars } from "@/lib/theme";
+import { CYCLE, DEFAULT_THEME, THEME_KEY, themeVars } from "@/lib/theme";
 import {
   DEFAULT_ON,
   MODS_KEY,
@@ -24,6 +24,7 @@ export type Dialog = "gui" | "search" | "menu" | "snake" | null;
 type State = {
   on: ReadonlySet<string>;
   theme: string;
+  auto: boolean;
   dialog: Dialog;
   notes: readonly Note[];
   ready: boolean;
@@ -32,6 +33,7 @@ type State = {
 const SERVER: State = {
   on: new Set(DEFAULT_ON),
   theme: DEFAULT_THEME,
+  auto: true,
   dialog: null,
   notes: [],
   ready: false,
@@ -41,6 +43,7 @@ const NOTE_LIFE = 2600;
 const listeners = new Set<() => void>();
 let state = SERVER;
 let noteId = 0;
+let changes = 0;
 
 function commit(patch: Partial<State>) {
   state = { ...state, ...patch };
@@ -68,6 +71,14 @@ export function isOn(name: string): boolean {
   return state.on.has(name);
 }
 
+function changing({ auto, on }: State): boolean {
+  return auto && on.has("Animations") && !on.has("Freeze");
+}
+
+export function useChanging(): boolean {
+  return useGui(changing);
+}
+
 export function calm(): boolean {
   return (
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -75,9 +86,10 @@ export function calm(): boolean {
   );
 }
 
-function save(key: string, value: string) {
+function save(key: string, value: string | null) {
   try {
-    window.localStorage.setItem(key, value);
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, value);
   } catch {}
 }
 
@@ -91,14 +103,18 @@ export function boot() {
   const quiet = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let on: readonly string[] = quiet ? QUIET_ON : DEFAULT_ON;
   let theme: string = DEFAULT_THEME;
+  let auto = true;
   try {
     const mods = window.localStorage.getItem(MODS_KEY);
     if (mods !== null) on = mods.split(" ").filter((name) => REMEMBERED.has(name));
     const saved = window.localStorage.getItem(THEME_KEY)?.split("|")[0];
-    if (saved && themeByName(saved)) theme = saved;
+    if (saved && themeByName(saved)) {
+      theme = saved;
+      auto = false;
+    }
   } catch {}
   document.documentElement.dataset.mods = on.join(" ");
-  commit({ on: new Set(on), theme, ready: true });
+  commit({ on: new Set(on), theme, auto, ready: true });
 }
 
 export function notify(kind: Note["kind"], name: string) {
@@ -120,19 +136,58 @@ export function setOn(name: string, next: boolean, quiet = false) {
   if (!quiet) notify(next ? "on" : "off", name);
 }
 
-export function setTheme(name: string, quiet = false) {
+function wear(name: string, auto: boolean) {
   const theme = themeByName(name);
   if (!theme) return;
+  changes++;
   const vars = themeVars(theme);
   const root = document.documentElement;
+  root.toggleAttribute("data-auto", auto);
   for (const [key, value] of Object.entries(vars)) root.style.setProperty(key, value);
   root.dataset.theme = theme.animated ? "animated" : "";
-  commit({ theme: name });
+  commit({ theme: name, auto });
   save(
     THEME_KEY,
-    [name, theme.animated ? "animated" : "", ...Object.entries(vars).flat()].join("|")
+    auto
+      ? null
+      : [name, theme.animated ? "animated" : "", ...Object.entries(vars).flat()].join("|")
   );
+}
+
+export function themeChanges(): number {
+  return changes;
+}
+
+export function setTheme(name: string, quiet = false) {
+  wear(name, false);
   if (!quiet) notify("theme", name);
+}
+
+function watchPace() {
+  const { dataset } = document.documentElement;
+  if ("snap" in dataset) return;
+  const start = performance.now();
+  let frames = 0;
+  const count = () => {
+    frames++;
+    const spent = performance.now() - start;
+    if (spent < 400) requestAnimationFrame(count);
+    else if (frames < 12 && spent < 1500) dataset.snap = "";
+  };
+  requestAnimationFrame(count);
+}
+
+export function nextTheme() {
+  const index = (CYCLE as readonly string[]).indexOf(state.theme);
+  wear(CYCLE[(index + 1) % CYCLE.length], true);
+  watchPace();
+}
+
+export function switchAuto() {
+  if (changing(state)) return wear(state.theme, false);
+  setOn("Freeze", false, true);
+  setOn("Animations", true, true);
+  nextTheme();
 }
 
 export function openDialog(dialog: Exclude<Dialog, null>) {
@@ -147,7 +202,8 @@ export function panic() {
   const on = new Set<string>(["HUD"].filter((name) => state.on.has(name)));
   commit({ on });
   writeMods(on);
-  setTheme(DEFAULT_THEME, true);
+  wear(DEFAULT_THEME, false);
+  save(THEME_KEY, null);
   notify("panic", "Panic");
 }
 
@@ -157,18 +213,26 @@ function teleport() {
     (stop) => Math.abs(stop.getBoundingClientRect().top) > window.innerHeight * 0.5
   );
   const target = far[Math.floor(Math.random() * far.length)];
+  closeDialog();
   if (!target) return;
+  setOn("AutoWalk", false, true);
   target.scrollIntoView({ behavior: "instant", block: "start" });
   notify("teleport", "Teleport");
 }
 
 const ACTIONS: Record<(typeof ACTION_NAMES)[number], () => void> = {
   ClickGUI: () => openDialog("gui"),
-  HighJump: () => window.scrollTo({ top: 0 }),
+  HighJump: () => {
+    closeDialog();
+    setOn("AutoWalk", false, true);
+    window.scrollTo({ top: 0 });
+  },
   SnakeGame: () => openDialog("snake"),
   Panic: panic,
   Teleport: teleport,
   CapeManager: () => {
+    closeDialog();
+    setOn("AutoWalk", false, true);
     const capes = document.getElementById("capes");
     if (capes) return capes.scrollIntoView({ block: "start" });
     const locale = pathLocale(window.location.pathname.slice(BASE_PATH.length));

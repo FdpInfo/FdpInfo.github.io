@@ -6,13 +6,30 @@ export type Theme = {
 };
 
 const DARK = "#0d0c0e";
-const LIGHT = "#f2f0ee";
+const LIGHT = "#e8e4e1";
+const PANEL = "#1d1c1f";
 const WHITE = "#ffffff";
 
-export const THEME_KEY = "fdp-theme";
-export const DEFAULT_THEME = "Zywl";
+export const THEME_KEY = "fdp-look";
+export const DEFAULT_THEME = "Purplin";
 
-type Rgb = [number, number, number];
+export const CYCLE = [
+  DEFAULT_THEME,
+  "Amin",
+  "Cyber",
+  "Quepal",
+  "Venom",
+  "Lava",
+  "Fire",
+  "SinCityRed",
+  "Amethyst",
+] as const;
+
+export function stay(theme: string): number {
+  return theme === DEFAULT_THEME ? 9000 : 6000;
+}
+
+export type Rgb = [number, number, number];
 
 function rgb(hex: string): Rgb {
   return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
@@ -75,13 +92,22 @@ export function mainColor(theme: Pick<Theme, "from" | "to">): string {
 export function themeVars(theme: Theme): Record<string, string> {
   const c1 = mainColor(theme);
   const c2 = c1 === theme.from ? theme.to : theme.from;
-  const on = contrast(WHITE, c1) >= 3.4 ? WHITE : DARK;
+  const on = !theme.animated && contrast(WHITE, c1) >= 3.4 ? WHITE : DARK;
   return {
     "--c1": c1,
     "--c2": c2,
     "--c1-low": mix(c1, "#000000", on === WHITE ? 0.3 : 0.12),
     "--on": on,
-    "--ink-on-dark": readable(c1, "#1d1c1f", WHITE),
+    "--ink-on-dark": readable(c1, PANEL, WHITE),
+    "--ink-2-on-dark": readable(c2, PANEL, WHITE),
     "--ink-on-light": readable(c1, LIGHT, "#000000"),
   };
+}
+
+export function skyColor(color: string): Rgb {
+  const channels = rgb(color).map((n) => n / 255) as Rgb;
+  const top = Math.max(...channels, 0.01);
+  const full = channels.map((n) => n / top) as Rgb;
+  const light = 0.2126 * full[0] + 0.7152 * full[1] + 0.0722 * full[2];
+  return full.map((n) => n * Math.min(1, 0.5 / light)) as Rgb;
 }

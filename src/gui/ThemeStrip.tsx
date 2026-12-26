@@ -30,7 +30,7 @@ export function ThemeStrip() {
   const current = useGui((state) => state.theme);
   const { gui } = useT("common");
   return (
-    <div className={styles.themes} role="radiogroup" aria-label={gui.themes} onKeyDown={moveChoice}>
+    <div className={styles.themes} role="radiogroup" aria-label={gui.themes} data-hold="" onKeyDown={moveChoice}>
       {WHEEL.map(({ name, from, to }) => (
         <button
           key={name}

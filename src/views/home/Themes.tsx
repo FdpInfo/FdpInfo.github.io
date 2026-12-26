@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { calm, setTheme, useGui } from "@/gui/store";
+import { PauseIcon, PlayIcon } from "@/components/icons";
+import { calm, setTheme, switchAuto, themeChanges, useChanging, useGui } from "@/gui/store";
 import { WHEEL, moveChoice } from "@/gui/ThemeStrip";
 import { THEMES, themeByName } from "@/lib/client-data";
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
-import { DEFAULT_THEME, contrast } from "@/lib/theme";
+import { contrast } from "@/lib/theme";
 import styles from "./Themes.module.css";
 
 const STEP = 360 / WHEEL.length;
@@ -28,7 +29,7 @@ const WEDGE = [
 ].join("");
 
 function inkOn(color: string): string {
-  return contrast("#ffffff", color) >= 2.6 ? "#fff" : "#141216";
+  return contrast("#ffffff", color) >= 3 ? "#fff" : "#141216";
 }
 
 const WEDGES = WHEEL.map((theme, index) => ({
@@ -39,6 +40,8 @@ const WEDGES = WHEEL.map((theme, index) => ({
 
 export function Themes() {
   const { themes } = useT("home");
+  const { colors } = useT("common");
+  const changing = useChanging();
   const current = useGui((state) => state.theme);
   const theme = themeByName(current)!;
   const wheel = useRef<SVGSVGElement>(null);
@@ -63,19 +66,21 @@ export function Themes() {
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const spin = () => {
+    if (spinning) return;
     const next = Math.floor(Math.random() * WEDGES.length);
     if (calm()) return setTheme(WEDGES[next].name, true);
     const away = (((-next * STEP - turn.current) % 360) - 360) % 360;
+    const before = themeChanges();
     rotate(turn.current + away - 720, 3.2);
     setSpinning(true);
     timer.current = window.setTimeout(() => {
-      setTheme(WEDGES[next].name);
+      if (themeChanges() === before) setTheme(WEDGES[next].name);
       setSpinning(false);
     }, 3200);
   };
 
   return (
-    <section id="themes" className={styles.themes}>
+    <section id="themes" className={styles.themes} data-spinning={spinning || undefined}>
       <div className="wrap">
         <div className={styles.text}>
           <h2 className="title">{fill(themes.title, { count: THEMES.length })}</h2>
@@ -91,14 +96,13 @@ export function Themes() {
             <code>{theme.to}</code>
           </p>
           <div className="actions">
-            <button type="button" className="btn" disabled={spinning} onClick={spin}>
+            <button type="button" className="btn" aria-disabled={spinning} onClick={spin}>
               {themes.random}
             </button>
-            {current === DEFAULT_THEME ? null : (
-              <button type="button" className="btn btn--plain" onClick={() => setTheme(DEFAULT_THEME, true)}>
-                {themes.reset}
-              </button>
-            )}
+            <button type="button" className="btn btn--plain" onClick={switchAuto}>
+              {changing ? <PauseIcon size={20} /> : <PlayIcon size={20} />}
+              {changing ? colors.stop : colors.start}
+            </button>
           </div>
         </div>
       </div>
@@ -109,6 +113,7 @@ export function Themes() {
           viewBox="-610 -610 1220 1220"
           role="radiogroup"
           aria-label={themes.label}
+          data-hold=""
           onKeyDown={moveChoice}
         >
           <defs>

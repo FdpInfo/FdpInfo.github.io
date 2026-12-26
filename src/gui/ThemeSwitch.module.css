@@ -1,0 +1,51 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--on);
+  background: linear-gradient(var(--c1) 80%, var(--c2) 0);
+  border-radius: 4px;
+}
+
+.swatch svg {
+  translate: 0 -2px;
+}
+
+.button:hover .swatch {
+  filter: brightness(1.18);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.button i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--c1);
+  transform-origin: left;
+  animation: fill var(--stay) linear both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
