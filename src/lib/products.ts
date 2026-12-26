@@ -1,10 +1,16 @@
 import {
-  CLIENT_ISSUE_NEW,
+  CLIENT_BUG,
+  CLIENT_CONTRIBUTING,
+  CLIENT_IDEA,
   CLIENT_RELEASES,
   CLIENT_REPO,
-  JULIA_ISSUE_NEW,
+  JULIA_BUG,
+  JULIA_CONTRIBUTING,
+  JULIA_IDEA,
   JULIA_REPO,
-  ZAVZ_ISSUE_NEW,
+  ZAVZ_BUG,
+  ZAVZ_CONTRIBUTING,
+  ZAVZ_IDEA,
   ZAVZ_RELEASES,
   ZAVZ_REPO,
 } from "./links";
@@ -23,7 +29,9 @@ export type Product = {
   home: string;
   icon: string;
   repo: string;
-  issue: string;
+  bug: string;
+  idea: string;
+  guide: string;
   releases: string;
   changelog: string;
   tabs: Tab[];
@@ -44,7 +52,9 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     home: "/",
     icon: "/media/fdp.svg",
     repo: CLIENT_REPO,
-    issue: CLIENT_ISSUE_NEW,
+    bug: CLIENT_BUG,
+    idea: CLIENT_IDEA,
+    guide: CLIENT_CONTRIBUTING,
     releases: CLIENT_RELEASES,
     changelog: "/changelogs/",
     tabs: [
@@ -59,7 +69,9 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     home: "/julia/",
     icon: "/media/julia/icon.webp",
     repo: JULIA_REPO,
-    issue: JULIA_ISSUE_NEW,
+    bug: JULIA_BUG,
+    idea: JULIA_IDEA,
+    guide: JULIA_CONTRIBUTING,
     releases: `${JULIA_REPO}/releases`,
     changelog: "/julia/changelogs/",
     tabs: own("/julia/", "#changes"),
@@ -70,7 +82,9 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     home: "/zavz/",
     icon: "/media/zavz/icon.webp",
     repo: ZAVZ_REPO,
-    issue: ZAVZ_ISSUE_NEW,
+    bug: ZAVZ_BUG,
+    idea: ZAVZ_IDEA,
+    guide: ZAVZ_CONTRIBUTING,
     releases: ZAVZ_RELEASES,
     changelog: "/zavz/changelogs/",
     tabs: own("/zavz/", "#features"),

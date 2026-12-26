@@ -17,12 +17,6 @@ const community: Messages["community"] = {
     commits: "коммиты",
     downloads: "скачивания",
   },
-  bug: {
-    title: "Нашли баг?",
-    text: "Напишите, какая у вас сборка, на каком сервере вы играли и что должно было произойти. Скриншоты пригодятся.",
-    button: "Сообщить на GitHub",
-    issues: "Известные и исправленные ошибки",
-  },
   team: {
     title: "Кто делает клиент",
     text: "Всего авторов кода: {count}. А вот те, кто ведёт проект.",
@@ -37,12 +31,6 @@ const community: Messages["community"] = {
       "Best bypasses, this is definitely the BEST client open source, also the visuals are AMAZING, it even has an extremely fast speed (WITH A LONGJUMP).",
       "my favorite client, very frequent updates and great support team. very friendly community and overall great bypasses and blatant cheating",
     ],
-  },
-  support: {
-    title: "Хотите помочь?",
-    text: "FDP Client бесплатный. Лучший способ отблагодарить — код, переводы и сообщения об ошибках.",
-    code: "Как внести вклад",
-    donate: "О донатах",
   },
 };
 

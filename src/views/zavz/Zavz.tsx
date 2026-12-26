@@ -4,6 +4,8 @@ import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
 import { DownloadIcon } from "@/components/icons";
 import { LoopVideo } from "@/components/LoopVideo";
+import { StarLink } from "@/components/StarLink";
+import { Support } from "@/components/Support";
 import { useOn } from "@/gui/store";
 import { asset } from "@/lib/asset";
 import { useHref, useT } from "@/lib/i18n/client";
@@ -51,6 +53,7 @@ export function Zavz() {
               <a className="btn btn--plain" href="#install">
                 {text.install.title}
               </a>
+              <StarLink product="zavz" />
             </div>
             <p className={styles.works}>
               {text.works} · <span translate="no">{version}</span>
@@ -154,6 +157,8 @@ export function Zavz() {
           </div>
         </div>
       </section>
+
+      <Support product="zavz" />
 
       <section id="help" className="section raised">
         <div className={`wrap ${styles.help}`}>

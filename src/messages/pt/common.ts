@@ -12,6 +12,7 @@ const common: Messages["common"] = {
     zavz: "ZAVZ",
     new: "Novo",
     community: "Comunidade",
+    github: "{name} no GitHub",
     skip: "Pular para o conteúdo",
     menu: "Menu",
     close: "Fechar",
@@ -19,6 +20,36 @@ const common: Messages["common"] = {
     language: "Idioma",
     gui: "Abrir o ClickGUI",
     rightShift: "Shift direito",
+  },
+  support: {
+    star: "Dar estrela no GitHub",
+    title: "Ajude o {name} a crescer",
+    text: "É grátis, e o código está no GitHub. São cinco jeitos de ajudar, e o primeiro leva dois segundos.",
+    tab: "abre em uma nova aba",
+    count: "{done} de {total}",
+    got: "Conquista desbloqueada!",
+    quests: {
+      star: {
+        title: "Dê uma estrela",
+        text: "Mostra para outros jogadores que o projeto está vivo.",
+      },
+      follow: {
+        title: "Siga Zywl",
+        text: "As versões e os projetos novos aparecem no seu feed.",
+      },
+      idea: {
+        title: "Sugira uma ideia",
+        text: "Conte o que falta ou o que pode ficar melhor.",
+      },
+      bug: {
+        title: "Reporte um bug",
+        text: "Conte qual versão você usa, o que aconteceu e como repetir.",
+      },
+      code: {
+        title: "Mande código",
+        text: "Faça um fork, mude o que quiser e abra um pull request.",
+      },
+    },
   },
   colors: {
     stop: "Parar a troca de cores",

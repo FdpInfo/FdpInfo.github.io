@@ -15,12 +15,6 @@ const community = {
     commits: "commits",
     downloads: "downloads",
   },
-  bug: {
-    title: "Found a bug?",
-    text: "Say which build you use, which server you were on and what you expected to happen. Screenshots help.",
-    button: "Report it on GitHub",
-    issues: "See known issues and fixes",
-  },
   team: {
     title: "Who makes it",
     text: "{count} people have written code for FDP Client. The team below takes care of it.",
@@ -35,12 +29,6 @@ const community = {
       "Best bypasses, this is definitely the BEST client open source, also the visuals are AMAZING, it even has an extremely fast speed (WITH A LONGJUMP).",
       "my favorite client, very frequent updates and great support team. very friendly community and overall great bypasses and blatant cheating",
     ],
-  },
-  support: {
-    title: "Want to help?",
-    text: "FDP Client is free. Code, translations and bug reports are the best way to give something back.",
-    code: "How to contribute",
-    donate: "About donations",
   },
 };
 

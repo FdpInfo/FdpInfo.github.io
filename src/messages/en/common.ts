@@ -10,6 +10,7 @@ const common = {
     zavz: "ZAVZ",
     new: "New",
     community: "Community",
+    github: "{name} on GitHub",
     skip: "Skip to content",
     menu: "Menu",
     close: "Close",
@@ -17,6 +18,36 @@ const common = {
     language: "Language",
     gui: "Open the ClickGUI",
     rightShift: "Right Shift",
+  },
+  support: {
+    star: "Star on GitHub",
+    title: "Help {name} grow",
+    text: "It is free, and the code is on GitHub. There are five ways to help, and the first one takes two seconds.",
+    tab: "opens in a new tab",
+    count: "{done} of {total} done",
+    got: "Achievement get!",
+    quests: {
+      star: {
+        title: "Give it a star",
+        text: "It tells other players the project is alive.",
+      },
+      follow: {
+        title: "Follow Zywl",
+        text: "New versions and new projects show up in your feed.",
+      },
+      idea: {
+        title: "Suggest an idea",
+        text: "Say what is missing or what could work better.",
+      },
+      bug: {
+        title: "Report a bug",
+        text: "Say which version you use, what happened and how to repeat it.",
+      },
+      code: {
+        title: "Send code",
+        text: "Fork it, change it and open a pull request.",
+      },
+    },
   },
   colors: {
     stop: "Stop changing colors",

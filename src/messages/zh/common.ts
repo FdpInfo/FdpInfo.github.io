@@ -12,6 +12,7 @@ const common: Messages["common"] = {
     zavz: "ZAVZ",
     new: "新",
     community: "社区",
+    github: "{name} 的 GitHub",
     skip: "跳到正文",
     menu: "菜单",
     close: "关闭",
@@ -19,6 +20,36 @@ const common: Messages["common"] = {
     language: "语言",
     gui: "打开 ClickGUI",
     rightShift: "右 Shift",
+  },
+  support: {
+    star: "在 GitHub 点星标",
+    title: "帮助 {name} 成长",
+    text: "项目免费，代码就在 GitHub 上。有五种支持方式，第一种只需两秒。",
+    tab: "在新标签页中打开",
+    count: "{done}/{total}",
+    got: "成就达成！",
+    quests: {
+      star: {
+        title: "点个星标",
+        text: "让其他玩家知道这个项目仍在更新。",
+      },
+      follow: {
+        title: "关注 Zywl",
+        text: "新版本和新项目会出现在你的动态里。",
+      },
+      idea: {
+        title: "提个建议",
+        text: "告诉我们还缺什么，或者哪里可以更好。",
+      },
+      bug: {
+        title: "报告 Bug",
+        text: "说明你使用的版本、发生了什么，以及如何重现。",
+      },
+      code: {
+        title: "贡献代码",
+        text: "Fork 仓库，修改后提交 Pull Request。",
+      },
+    },
   },
   colors: {
     stop: "停止自动换色",

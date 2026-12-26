@@ -15,7 +15,7 @@ import {
 
 export type Note = {
   id: number;
-  kind: "on" | "off" | "theme" | "kill" | "panic" | "cape" | "teleport" | "spam";
+  kind: "on" | "off" | "theme" | "kill" | "panic" | "cape" | "teleport" | "spam" | "help";
   name: string;
 };
 

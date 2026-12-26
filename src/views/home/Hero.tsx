@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useRef, useState, type CSSProperties } from "react";
-import { DownloadIcon, GitHubIcon } from "@/components/icons";
+import { DownloadIcon } from "@/components/icons";
 import { Logo } from "@/components/Logo";
 import { Sky } from "@/components/Sky";
+import { StarLink } from "@/components/StarLink";
 import { useClip } from "@/components/useClip";
 import { ClickGui, Explanation } from "@/gui/ClickGui";
 import { ArrayList } from "@/gui/Hud";
@@ -16,7 +17,6 @@ import { MODULES } from "@/lib/client-data";
 import { useHref, useT } from "@/lib/i18n/client";
 import type { Descriptions } from "@/lib/i18n/descriptions";
 import { useDescriptions } from "@/lib/i18n/useDescriptions";
-import { CLIENT_REPO } from "@/lib/links";
 import styles from "./Hero.module.css";
 import { HERO_PANELS } from "./heroPanels";
 
@@ -59,7 +59,7 @@ function Stage() {
   );
 }
 
-export function Hero({ about: first }: { about: Descriptions }) {
+export function Hero({ about: first, stars }: { about: Descriptions; stars: number }) {
   const { hero } = useT("home");
   const href = useHref();
   const about = useDescriptions(first);
@@ -80,10 +80,7 @@ export function Hero({ about: first }: { about: Descriptions }) {
             <DownloadIcon size={24} />
             {hero.download}
           </Link>
-          <a className="btn btn--plain" href={CLIENT_REPO}>
-            <GitHubIcon size={24} />
-            {hero.source}
-          </a>
+          <StarLink product="fdp" stars={stars} />
         </div>
       </div>
       <div className={`wrap ${styles.menu}`}>

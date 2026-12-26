@@ -1,3 +1,4 @@
+import { Support } from "@/components/Support";
 import { getChangelog } from "@/lib/changelog";
 import { PageMessages } from "@/lib/i18n/client";
 import type { Locale } from "@/lib/i18n/config";
@@ -58,7 +59,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
           __html: JSON.stringify(clientJsonLd(meta.home.description)),
         }}
       />
-      <Hero about={about} />
+      <Hero about={about} stars={stats.stars} />
       <Servers />
       <Statement stats={stats} />
       <Duo />
@@ -68,6 +69,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
       <Capes />
       <Showcase />
       <Changes teaser={getTeaser()} />
+      <Support product="fdp" stars={stats.stars} />
       <Questions />
     </PageMessages>
   );

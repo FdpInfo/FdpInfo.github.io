@@ -4,7 +4,6 @@ const home: Messages["home"] = {
   hero: {
     lead: "Бесплатный чит-клиент с открытым кодом для Minecraft 1.8.9.",
     download: "Скачать",
-    source: "Исходный код",
     gui: "Это меню работает. Включите модуль, и страница изменится.",
   },
   servers: "Серверы Minecraft",

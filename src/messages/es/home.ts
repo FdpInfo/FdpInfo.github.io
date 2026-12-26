@@ -4,7 +4,6 @@ const home: Messages["home"] = {
   hero: {
     lead: "El cliente de hacks gratis y de código abierto para Minecraft 1.8.9.",
     download: "Descargar",
-    source: "Código fuente",
     gui: "Este menú funciona de verdad. Activa un módulo y mira qué le pasa a la página.",
   },
   servers: "Servidores de Minecraft",

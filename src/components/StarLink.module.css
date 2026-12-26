@@ -1,0 +1,22 @@
+.star {
+  color: #17141a;
+  background: linear-gradient(#fff, #dcd8df);
+}
+
+.star > span {
+  display: flex;
+  gap: 0.3em;
+  align-items: center;
+  align-self: stretch;
+  padding-left: 0.6em;
+  border-left: 2px solid rgb(23 20 26 / 0.16);
+}
+
+.star > span svg {
+  color: #c07c00;
+  transition: transform 0.35s;
+}
+
+.star:hover > span svg {
+  transform: rotate(72deg) scale(1.25);
+}

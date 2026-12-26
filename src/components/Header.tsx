@@ -6,8 +6,9 @@ import { openDialog } from "@/gui/store";
 import { ThemeSwitch } from "@/gui/ThemeSwitch";
 import { asset } from "@/lib/asset";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
 import styles from "./Header.module.css";
-import { MenuIcon, SearchIcon } from "./icons";
+import { GitHubIcon, MenuIcon, SearchIcon } from "./icons";
 import { LanguageMenu } from "./LanguageMenu";
 import { Logo } from "./Logo";
 import { NavLabel, useNav } from "./nav";
@@ -70,6 +71,14 @@ export function Header() {
             <SearchIcon />
           </button>
           <LanguageMenu />
+          <a
+            className={styles.github}
+            href={product.repo}
+            aria-label={fill(nav.github, { name: product.name })}
+          >
+            <GitHubIcon size={22} />
+            <span aria-hidden="true">GitHub</span>
+          </a>
           <button
             type="button"
             className={`${styles.tool} ${styles.gui}`}

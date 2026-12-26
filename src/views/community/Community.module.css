@@ -130,16 +130,6 @@
   color: var(--muted);
 }
 
-.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(40px, 6vw, 110px);
-}
-
-.pair :global(.actions) {
-  gap: 12px 24px;
-}
-
 .quotes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -183,7 +173,6 @@
 
   .doors,
   .team,
-  .pair,
   .quotes {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
 import { DownloadIcon } from "@/components/icons";
 import { LoopVideo } from "@/components/LoopVideo";
+import { StarLink } from "@/components/StarLink";
+import { Support } from "@/components/Support";
 import { useOn } from "@/gui/store";
 import { asset } from "@/lib/asset";
 import { JULIA_BUILDS } from "@/lib/builds";
@@ -76,6 +78,7 @@ export function Julia() {
               <a className="btn btn--plain" href="#install">
                 {text.install.title}
               </a>
+              <StarLink product="julia" />
             </div>
             <p className={styles.works}>{text.works}</p>
           </div>
@@ -200,6 +203,8 @@ export function Julia() {
           <p className="lead">{text.install.note}</p>
         </div>
       </section>
+
+      <Support product="julia" />
 
       <section id="help" className="section raised">
         <div className={`wrap ${styles.help}`}>

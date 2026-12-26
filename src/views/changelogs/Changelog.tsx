@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Scene } from "@/components/Scene";
 import { SearchField } from "@/components/SearchField";
+import { Support } from "@/components/Support";
 import { asset } from "@/lib/asset";
 import type { ChangeType, Version } from "@/lib/changelog";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
@@ -52,7 +53,7 @@ type Props = {
 };
 
 export function Changelog({ product, versions, issues }: Props) {
-  const { name: owner, issue, releases } = PRODUCTS[product];
+  const { name: owner, bug, releases } = PRODUCTS[product];
   const own = product !== "fdp";
   const href = useHref();
   const text = useT("changelogs");
@@ -171,7 +172,7 @@ export function Changelog({ product, versions, issues }: Props) {
               <h2>{text.issues.title}</h2>
               <p>
                 {fill(text.issues.text, { version: issues.version })}{" "}
-                <a href={issue}>{text.issues.report}</a>
+                <a href={bug}>{text.issues.report}</a>
               </p>
               <ul lang="en">
                 {issues.items.map((item) => (
@@ -182,6 +183,7 @@ export function Changelog({ product, versions, issues }: Props) {
           ) : null}
         </div>
       </div>
+      <Support product={product} />
     </>
   );
 }

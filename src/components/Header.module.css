@@ -127,6 +127,30 @@
   flex: none;
 }
 
+.github {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 40px;
+  margin-left: 6px;
+  padding-inline: 11px 13px;
+  color: #17141a;
+  font-weight: 700;
+  text-decoration: none;
+  background: #fff;
+  border-radius: 3px;
+}
+
+.github:hover {
+  color: var(--on);
+  background: var(--c1);
+}
+
+:global(html[data-mods~="Fullbright"]) .header .github:not(:hover) {
+  color: #fff;
+  background: #17141a;
+}
+
 .gui {
   margin-left: 6px;
 }
@@ -151,19 +175,35 @@
   border-color: rgb(255 255 255 / 0.3);
 }
 
-@media (max-width: 1330px) {
+@media ((width > 1250px) and (width < 1500px)) or (max-width: 600px) {
+  .github {
+    padding-inline: 9px;
+  }
+
+  .github span {
+    display: none;
+  }
+}
+
+@media (max-width: 1410px) {
   .gui {
     display: none;
   }
 }
 
-@media (max-width: 1130px) {
+@media (max-width: 1250px) {
   .nav {
     display: none;
   }
 
   .menu {
     display: grid;
+  }
+}
+
+@media (max-width: 480px) {
+  .github {
+    display: none;
   }
 }
 

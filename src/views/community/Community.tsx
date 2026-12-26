@@ -1,15 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { DiscordIcon, GitHubIcon } from "@/components/icons";
 import { Scene } from "@/components/Scene";
+import { Support } from "@/components/Support";
 import { asset } from "@/lib/asset";
-import { useHref, useLocale, useT } from "@/lib/i18n/client";
+import { useLocale, useT } from "@/lib/i18n/client";
 import { fill, number } from "@/lib/i18n/format";
 import {
-  CLIENT_CONTRIBUTING,
   CLIENT_CONTRIBUTORS,
-  CLIENT_ISSUE_NEW,
   CLIENT_REPO,
   DISCORD,
 } from "@/lib/links";
@@ -28,7 +26,6 @@ const PLAYERS = ["heisthacks", "imnotglitch", "n1cky"];
 export function Community({ stats }: { stats: Stats }) {
   const text = useT("community");
   const { locale } = useLocale();
-  const href = useHref();
   const figures = ["stars", "forks", "commits", "downloads"] as const;
 
   return (
@@ -91,35 +88,6 @@ export function Community({ stats }: { stats: Stats }) {
         </div>
       </section>
 
-      <section id="bugs" className="section raised">
-        <div className={`wrap ${styles.pair}`}>
-          <div>
-            <h2 className="title title--mid">{text.bug.title}</h2>
-            <p className="lead">{text.bug.text}</p>
-            <div className="actions">
-              <a className="btn" href={CLIENT_ISSUE_NEW}>
-                {text.bug.button}
-              </a>
-              <Link className="link" href={href("/changelogs/#issues")}>
-                {text.bug.issues}
-              </Link>
-            </div>
-          </div>
-          <div>
-            <h2 className="title title--mid">{text.support.title}</h2>
-            <p className="lead">{text.support.text}</p>
-            <div className="actions">
-              <a className="btn btn--plain" href={CLIENT_CONTRIBUTING}>
-                {text.support.code}
-              </a>
-              <Link className="link" href={href("/donate/")}>
-                {text.support.donate}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section id="players" className="section">
         <div className="wrap">
           <h2 className="title title--mid">{text.players.title}</h2>
@@ -133,6 +101,8 @@ export function Community({ stats }: { stats: Stats }) {
           </div>
         </div>
       </section>
+
+      <Support product="fdp" stars={stats.stars} />
     </>
   );
 }
