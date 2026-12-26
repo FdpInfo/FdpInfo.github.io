@@ -2,7 +2,7 @@ import type { Messages } from "@/messages";
 
 const check: Messages["check"] = {
   title: "Confira o arquivo",
-  lead: "Solte aqui qualquer arquivo do FDP Client, da Julia ou do ZAVZ e veja qual versão é. Quem lê o arquivo é o seu computador, e nada é enviado.",
+  lead: "Solte aqui qualquer arquivo do FDP Client, do Julia ou do ZAVZ e veja qual versão é. Quem lê o arquivo é o seu computador, e nada é enviado.",
   slot: "Escolher um arquivo para conferir",
   idle: {
     name: "Slot vazio",
