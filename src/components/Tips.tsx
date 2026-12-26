@@ -60,6 +60,7 @@ export function Tips() {
     document.addEventListener("keydown", hide, true);
     window.addEventListener("scroll", hide, true);
     window.addEventListener("blur", hide);
+    document.documentElement.addEventListener("pointerleave", hide);
     return () => {
       hide();
       document.removeEventListener("pointerover", point);
@@ -68,6 +69,7 @@ export function Tips() {
       document.removeEventListener("keydown", hide, true);
       window.removeEventListener("scroll", hide, true);
       window.removeEventListener("blur", hide);
+      document.documentElement.removeEventListener("pointerleave", hide);
     };
   }, []);
 

@@ -111,7 +111,7 @@ function Paint({ name, value, onChange }: { name: string; value: Color; onChange
   const theme = useGui((state) => state.theme);
   const { hex, follow } = value;
   const [solid, opacity] = [hex.slice(0, 7), hex.slice(7)];
-  const code = opacity + (follow ? themeByName(theme)!.from : solid).slice(1);
+  const code = (follow ? themeByName(theme)!.from : solid).slice(1) + opacity;
   const own = (next: string) => onChange({ hex: next, follow: false });
   return (
     <div className={styles.paint} role="group" aria-label={name}>

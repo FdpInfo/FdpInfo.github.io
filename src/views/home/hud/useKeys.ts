@@ -25,7 +25,9 @@ function actionOf(event: Press, { state }: Desk, tools: Tools): (() => void) | n
   if (key === "Escape") return state.selected || state.creating ? tools.leave : null;
   const id = target.closest<HTMLElement>("[data-piece]")?.dataset.piece ?? state.selected;
   if (!id || writing) return null;
-  if (key === "Delete" || key === "Backspace") return () => tools.remove(id);
+  if (key === "Delete" || key === "Backspace") {
+    return target.closest("input, [role=combobox], [role=listbox]") ? null : () => tools.remove(id);
+  }
   const step = ARROWS[key];
   if (!step || target.matches("input")) return null;
   const by = shiftKey ? FAR : 1;

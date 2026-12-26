@@ -159,9 +159,10 @@ export function ColorField({ label, value, described, bare, onOpen, onChange }: 
           className={`${styles.popup} ${styles.picker}`}
           aria-label={label}
           onKeyDown={(event) => {
+            if (event.key === "Tab") return;
+            event.stopPropagation();
             if (event.key !== "Escape" && event.key !== "Enter") return;
             event.preventDefault();
-            event.stopPropagation();
             close();
           }}
         >

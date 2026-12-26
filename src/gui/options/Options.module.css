@@ -408,7 +408,7 @@
 
   .options[data-wide] {
     --o-row: 38px;
-    --o-covered: calc(50vw + var(--below-bar, 12px) + 72px);
+    --o-covered: calc(min(50vw, 34svh) + var(--below-bar, 12px) + 72px);
   }
 
   .options[data-wide][data-preview] {

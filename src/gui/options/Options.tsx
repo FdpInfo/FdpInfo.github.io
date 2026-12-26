@@ -7,6 +7,8 @@ import {
   useRef,
   type ComponentType,
   type CSSProperties,
+  type MouseEvent,
+  type PointerEvent,
   type ReactNode,
 } from "react";
 import { ColorField } from "@/components/fields/ColorField";
@@ -110,19 +112,43 @@ function useScale({ min, max, kind }: Ranged) {
   }, [min, max, kind]);
 }
 
-function Rail({ from, to, children }: { from: string; to: string; children: ReactNode }) {
+type RailProps = {
+  from: string;
+  to: string;
+  children: ReactNode;
+  onSlide?: (event: PointerEvent<HTMLSpanElement>) => void;
+};
+
+const keepFocus = (event: MouseEvent) => {
+  if (event.target === event.currentTarget) event.preventDefault();
+};
+
+function Rail({ from, to, children, onSlide }: RailProps) {
   return (
-    <span className={styles.track} style={{ "--from": from, "--to": to } as CSSProperties}>
+    <span
+      className={styles.track}
+      style={{ "--from": from, "--to": to } as CSSProperties}
+      onMouseDown={onSlide && keepFocus}
+      onPointerDown={onSlide}
+      onPointerMove={onSlide}
+      onPointerUp={onSlide}
+    >
       {children}
     </span>
   );
+}
+
+type Scale = ReturnType<typeof useScale>;
+
+function valueAt(scale: Scale, start: number, position: number): number {
+  return position === scale.at(start) ? start : scale.value(position);
 }
 
 type SliderProps = {
   label: string;
   described?: string;
   option: Ranged;
-  scale: ReturnType<typeof useScale>;
+  scale: Scale;
   value: number;
   start: number;
   over?: boolean;
@@ -141,10 +167,7 @@ function Slider({ label, described, option, scale, value, start, over, onChange 
       max={scale.last}
       value={scale.at(value)}
       data-over={over || undefined}
-      onChange={(event) => {
-        const position = Number(event.target.value);
-        onChange(position === scale.at(start) ? start : scale.value(position));
-      }}
+      onChange={(event) => onChange(valueAt(scale, start, Number(event.target.value)))}
     />
   );
 }
@@ -192,8 +215,35 @@ function Two({
 }) {
   const { options: text } = useT("common");
   const scale = useScale(option);
+  const held = useRef(0);
+
+  const moves = [
+    (next: number) => onChange([next, Math.max(next, high)]),
+    (next: number) => onChange([Math.min(next, low), next]),
+  ];
+
+  const slide = (event: PointerEvent<HTMLSpanElement>) => {
+    const { currentTarget: rail, pointerId, pointerType, type } = event;
+    const mouse = pointerType === "mouse";
+    const pressed =
+      event.target === rail &&
+      event.button === 0 &&
+      type === (mouse ? "pointerdown" : "pointerup");
+    if (!pressed && !(mouse && rail.hasPointerCapture(pointerId))) return;
+    const { left, width } = rail.getBoundingClientRect();
+    const share = Math.min(1, Math.max(0, (event.clientX - left) / width));
+    const position = Math.round(share * scale.last);
+    if (pressed) {
+      const [below, above] = [low, high].map((end) => Math.abs(scale.at(end) - position));
+      held.current = below < above || (below === above && position < scale.at(low)) ? 0 : 1;
+      rail.querySelectorAll("input")[held.current].focus({ preventScroll: true });
+      if (mouse) rail.setPointerCapture(pointerId);
+    }
+    moves[held.current](valueAt(scale, option.value[held.current], position));
+  };
+
   return (
-    <Rail from={scale.place(low)} to={scale.place(high)}>
+    <Rail from={scale.place(low)} to={scale.place(high)} onSlide={slide}>
       <Slider
         label={fill(text.from, { name: option.name })}
         described={described}
@@ -202,7 +252,7 @@ function Two({
         value={low}
         start={option.value[0]}
         over={scale.at(low) > scale.last / 2}
-        onChange={(next) => onChange([next, Math.max(next, high)])}
+        onChange={moves[0]}
       />
       <Slider
         label={fill(text.to, { name: option.name })}
@@ -211,7 +261,7 @@ function Two({
         scale={scale}
         value={high}
         start={option.value[1]}
-        onChange={(next) => onChange([Math.min(next, low), next])}
+        onChange={moves[1]}
       />
     </Rail>
   );
