@@ -142,6 +142,7 @@ const common = {
     CapeManager: "takes you to the capes.",
     ClickGUI: "opens all {count} modules.",
     HUD: "shows or hides the list in the corner.",
+    HudDesigner: "takes you to the HUD editor.",
     SnakeGame: "opens the snake game.",
   },
   notes: {
@@ -188,6 +189,8 @@ const common = {
     refund: "Refund policy",
     install: "How to install",
     themes: "Themes",
+    hud: "HUD Designer",
+    skies: "Skies",
     capes: "Capes",
     video: "Gameplay video",
     questions: "Questions",

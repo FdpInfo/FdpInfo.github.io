@@ -144,6 +144,7 @@ const common: Messages["common"] = {
     CapeManager: "leva você até as capas.",
     ClickGUI: "abre todos os {count} módulos.",
     HUD: "mostra ou esconde a lista no canto da tela.",
+    HudDesigner: "leva você até o editor de HUD.",
     SnakeGame: "abre o jogo da cobrinha.",
   },
   notes: {
@@ -190,6 +191,8 @@ const common: Messages["common"] = {
     refund: "Política de reembolso",
     install: "Como instalar",
     themes: "Temas",
+    hud: "HUD Designer",
+    skies: "Céus",
     capes: "Capas",
     video: "Vídeo de gameplay",
     questions: "Dúvidas",

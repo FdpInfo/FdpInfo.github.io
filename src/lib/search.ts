@@ -29,6 +29,7 @@ export const PLACES: Record<ProductKey, Target[]> = {
     { key: "install", href: "/#install", words: `${STEPS} forge inject lunar java` },
     { key: "check", href: "/download/#check", words: HASH },
     { key: "themes", href: "/#themes", words: "colors cores colores цвета 主题" },
+    { key: "hud", href: "/#hud", words: "hud designer editor layout elements arraylist scoreboard watermark keystrokes редактор 编辑器" },
     { key: "capes", href: "/#capes", words: "cape manager skin capa плащ 披风" },
     { key: "video", href: "/#video", words: "gameplay skywars demo" },
     { key: "questions", href: "/#questions", words: `${HELP} ban antivirus` },
@@ -37,7 +38,8 @@ export const PLACES: Record<ProductKey, Target[]> = {
   julia: [
     { key: "home", href: "/julia/", words: "visual mod visuals" },
     { key: "download", href: "/julia/#download", words: "get baixar descargar скачать 下载 jar latest build" },
-    { key: "features", href: "/julia/#changes", words: "sky skies shader background ceu cielo небо 天空 weapons trails particles hud menu presets motion blur" },
+    { key: "features", href: "/julia/#changes", words: "weapons trails particles hud menu presets motion blur" },
+    { key: "skies", href: "/julia/#skies", words: "sky dynamic shader background black hole aurora night synthwave ceu cielo небо 天空" },
     { key: "changelogs", href: "/julia/changelogs/", words: NOTES },
     { key: "install", href: "/julia/#install", words: `${STEPS} forge lunar` },
     { key: "check", href: "/julia/#check", words: HASH },

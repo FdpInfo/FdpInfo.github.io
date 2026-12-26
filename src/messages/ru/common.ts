@@ -144,6 +144,7 @@ const common: Messages["common"] = {
     CapeManager: "переносит вас к плащам.",
     ClickGUI: "открывает все модули, их {count}.",
     HUD: "показывает или скрывает список в углу.",
+    HudDesigner: "переносит вас к редактору HUD.",
     SnakeGame: "открывает игру в змейку.",
   },
   notes: {
@@ -190,6 +191,8 @@ const common: Messages["common"] = {
     refund: "Политика возврата средств",
     install: "Как установить",
     themes: "Темы",
+    hud: "HUD Designer",
+    skies: "Варианты неба",
     capes: "Плащи",
     video: "Видео геймплея",
     questions: "Вопросы",

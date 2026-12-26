@@ -21,7 +21,7 @@ export const LIVE: Record<Category, readonly string[]> = {
   ],
   exploit: ["Ghost", "NoPitchLimit", "Teleport"],
   other: ["FakePlayer", "Notebot", "Panic", "Spammer"],
-  client: ["Animations", "CapeManager", "ClickGUI", "HUD", "SnakeGame"],
+  client: ["Animations", "CapeManager", "ClickGUI", "HUD", "HudDesigner", "SnakeGame"],
 };
 
 export const LIVE_NAMES: ReadonlySet<string> = new Set(
@@ -32,6 +32,7 @@ export const ACTION_NAMES = [
   "CapeManager",
   "ClickGUI",
   "HighJump",
+  "HudDesigner",
   "Panic",
   "SnakeGame",
   "Teleport",

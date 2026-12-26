@@ -144,6 +144,7 @@ const common: Messages["common"] = {
     CapeManager: "带你去看披风。",
     ClickGUI: "打开菜单，里面有全部 {count} 个模块。",
     HUD: "显示或隐藏角落里的列表。",
+    HudDesigner: "带你去 HUD 编辑器。",
     SnakeGame: "打开贪吃蛇游戏。",
   },
   notes: {
@@ -190,6 +191,8 @@ const common: Messages["common"] = {
     refund: "退款政策",
     install: "安装方法",
     themes: "主题",
+    hud: "HUD Designer",
+    skies: "天空",
     capes: "披风",
     video: "游戏视频",
     questions: "常见问题",

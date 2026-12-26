@@ -275,6 +275,15 @@ function teleport() {
   notify("teleport", "Teleport");
 }
 
+function visit(id: string) {
+  closeDialog();
+  setOn("AutoWalk", false, true);
+  const section = document.getElementById(id);
+  if (section) return section.scrollIntoView({ block: "start" });
+  const locale = pathLocale(window.location.pathname.slice(BASE_PATH.length));
+  window.location.assign(asset(localePath(`/#${id}`, locale)));
+}
+
 const ACTIONS: Record<(typeof ACTION_NAMES)[number], () => void> = {
   ClickGUI: () => openDialog("gui"),
   HighJump: () => {
@@ -285,14 +294,8 @@ const ACTIONS: Record<(typeof ACTION_NAMES)[number], () => void> = {
   SnakeGame: () => openDialog("snake"),
   Panic: panic,
   Teleport: teleport,
-  CapeManager: () => {
-    closeDialog();
-    setOn("AutoWalk", false, true);
-    const capes = document.getElementById("capes");
-    if (capes) return capes.scrollIntoView({ block: "start" });
-    const locale = pathLocale(window.location.pathname.slice(BASE_PATH.length));
-    window.location.assign(asset(localePath("/#capes", locale)));
-  },
+  CapeManager: () => visit("capes"),
+  HudDesigner: () => visit("hud"),
 };
 
 export function toggle(name: string) {
