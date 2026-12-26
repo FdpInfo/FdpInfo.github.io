@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { calm, useOn } from "@/gui/store";
+import { onSight } from "@/lib/sight";
 import styles from "./Stage.module.css";
 
 type Drop = { x: number; y: number; size: number; pace: number };
@@ -50,18 +51,17 @@ export function Rain({ thunder }: { thunder: boolean }) {
       });
       if (still) draw(0);
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      last = 0;
-      if (entry.isIntersecting) frame = requestAnimationFrame(draw);
-    });
 
     size();
-    observer.observe(node);
+    const forget = onSight(node, ({ isIntersecting }) => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (isIntersecting) frame = requestAnimationFrame(draw);
+    });
     window.addEventListener("resize", size);
     return () => {
       cancelAnimationFrame(frame);
-      observer.disconnect();
+      forget();
       window.removeEventListener("resize", size);
     };
   }, [frozen, moving]);

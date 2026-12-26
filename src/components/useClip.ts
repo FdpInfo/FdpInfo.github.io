@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useOn } from "@/gui/store";
+import { onSight } from "@/lib/sight";
 
 export function useClip(
   ref: RefObject<HTMLVideoElement | null>,
@@ -25,16 +26,15 @@ export function useClip(
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       wanted.current = false;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible.current = entry.isIntersecting;
-        if (!entry.isIntersecting) video.pause();
+    return onSight(
+      video,
+      ({ isIntersecting }) => {
+        visible.current = isIntersecting;
+        if (!isIntersecting) video.pause();
         else if (wanted.current && !halt.current) video.play().catch(() => {});
       },
       { threshold: 0.15 }
     );
-    observer.observe(video);
-    return () => observer.disconnect();
   }, [ref, source]);
 
   useEffect(() => {

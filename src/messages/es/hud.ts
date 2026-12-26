@@ -19,7 +19,7 @@ const hud: Messages["hud"] = {
     keys: "Enter abre las opciones, las flechas mueven el elemento, Shift acelera y Supr lo quita.",
   },
   tips: [
-    { key: "Rueda del ratón", text: "tamaño del elemento elegido" },
+    { key: "Rueda del mouse", text: "tamaño del elemento elegido" },
     { key: "← ↑ ↓ →", text: "1 px, con Shift 10 px" },
     { key: "Alt", text: "arrastra sin encajar" },
     { key: "Supr", text: "quita" },
@@ -35,7 +35,7 @@ const hud: Messages["hud"] = {
     opacity: "Opacidad",
   },
   news: {
-    added: "{name} añadido",
+    added: "{name} agregado",
     removed: "{name} quitado",
     undo: "Cambio deshecho",
     redo: "Cambio rehecho",

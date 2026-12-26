@@ -4,19 +4,20 @@
 }
 
 .stage {
-  --u: clamp(11px, 1.32vw, 20px);
-
   position: relative;
   display: grid;
   place-items: center;
-  min-height: calc(var(--u) * 46);
+  min-height: 640px;
   overflow: hidden;
   background: linear-gradient(var(--c1) 77%, color-mix(in srgb, var(--c1), #000 30%) 0);
   cursor: grab;
-  container-type: inline-size;
-  perspective: calc(var(--u) * 90);
+  container-type: size;
   touch-action: pan-y;
   user-select: none;
+}
+
+.stage > * {
+  --u: min(2.3cqh, 2.9cqw);
 }
 
 .stage:active {
@@ -30,7 +31,7 @@
 
 .name {
   position: absolute;
-  top: calc(var(--u) * 2.200);
+  top: calc(var(--u) * 2.2);
   left: 50%;
   color: color-mix(in srgb, var(--c1), #000 24%);
   font: 900 min(calc(92cqw / (var(--letters) * 0.46)), calc(var(--u) * 24)) / 0.8 var(--display);
@@ -41,11 +42,11 @@
 
 .choose {
   align-self: center;
-  padding: var(--gap) var(--side) var(--gap) clamp(28px, 5vw, 88px);
+  padding: clamp(56px, 5vw, 88px) var(--side) clamp(56px, 5vw, 88px) clamp(28px, 5vw, 88px);
 }
 
 .tilt {
-  transform: rotateX(-9deg);
+  transform: perspective(calc(var(--u) * 90)) rotateX(-9deg);
   transform-style: preserve-3d;
 }
 
@@ -123,8 +124,8 @@
 
 .rack {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
-  gap: 16px 10px;
+  grid-template-columns: repeat(5, minmax(0, 92px));
+  gap: 16px 12px;
   margin-top: 34px;
 }
 
@@ -160,9 +161,7 @@
   }
 
   .stage {
-    --u: 10px;
-
-    min-height: calc(var(--u) * 42);
+    min-height: 430px;
   }
 
   .choose {

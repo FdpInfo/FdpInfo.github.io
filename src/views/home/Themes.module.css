@@ -1,5 +1,7 @@
 .themes {
   position: relative;
+  display: grid;
+  align-items: center;
   min-height: min(1000px, 74vw);
   padding-block: var(--gap);
   overflow: hidden;
@@ -102,6 +104,7 @@
 
 @media (max-width: 860px) {
   .themes {
+    display: block;
     min-height: 0;
     padding-bottom: 0;
   }
@@ -113,7 +116,7 @@
   .window {
     position: relative;
     top: auto;
-    left: 34px;
+    left: calc(var(--edge) + 26px);
     width: 820px;
     margin-block: -24px -170px;
     translate: none;

@@ -39,6 +39,8 @@
 
 .wall .live {
   color: var(--ink);
+  text-decoration: underline 0.09em var(--c1);
+  text-underline-offset: 0.2em;
 }
 
 .wall a:hover,
@@ -52,8 +54,9 @@
 
 .wall .live[aria-pressed="true"] {
   padding-inline: 0.24em;
+  text-decoration: none;
   color: var(--on);
-  background: linear-gradient(var(--c1), var(--c1-low));
+  background: linear-gradient(var(--c1-top), var(--c1-low));
 }
 
 .about {
@@ -123,6 +126,10 @@
 
   .wall .live[aria-pressed="true"] {
     line-height: 1.24;
+  }
+
+  .wall :is(a, button):focus-visible {
+    outline-offset: -2px;
   }
 
   .about {

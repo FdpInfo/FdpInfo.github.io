@@ -8,6 +8,7 @@ import {
   type RefObject,
 } from "react";
 import { useOn } from "@/gui/store";
+import { onSight } from "@/lib/sight";
 import { ELEMENTS, ready } from "./elements";
 import { clamp, type Screen } from "./geometry";
 import type { Drawing, Piece } from "./types";
@@ -59,12 +60,11 @@ export function useSeen(stage: Stage, share: number): boolean {
   useEffect(() => {
     const node = stage.current;
     if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setSeen(entry.isIntersecting && entry.intersectionRatio >= share),
+    return onSight(
+      node,
+      ({ isIntersecting, intersectionRatio }) => setSeen(isIntersecting && intersectionRatio >= share),
       { threshold: share }
     );
-    observer.observe(node);
-    return () => observer.disconnect();
   }, [stage, share]);
   return seen;
 }

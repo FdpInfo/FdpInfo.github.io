@@ -37,7 +37,6 @@ function getTeaser(): Teaser {
         title: title!,
         count: items.length,
         first: (items.find(({ type }) => type === "added") ?? items[0]).text,
-        type: items[0].type,
       })),
   };
 }

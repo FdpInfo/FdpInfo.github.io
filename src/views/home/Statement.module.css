@@ -3,7 +3,7 @@
 }
 
 .statement p {
-  font: 900 clamp(2.75rem, 8vw, 8.5rem) / 0.9 var(--display);
+  font: 900 clamp(min(11vw, 2.75rem), 8vw, 8.5rem) / 0.9 var(--display);
   text-transform: uppercase;
   text-wrap: balance;
 }

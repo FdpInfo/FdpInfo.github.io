@@ -4,11 +4,11 @@ const home: Messages["home"] = {
   hero: {
     lead: "O hacked client grátis e de código aberto para Minecraft 1.8.9.",
     download: "Baixar",
-    gui: "Este menu funciona. Ligue um módulo, mexa nas opções e veja a página mudar.",
+    gui: "Este menu funciona. Ligue um módulo e veja a página mudar.",
   },
   servers: "Servidores de Minecraft",
   numbers:
-    "{downloads} downloads, {stars} estrelas e {commits} commits de {people} pessoas. Tudo em código aberto.",
+    "{downloads}\u00a0downloads, {stars}\u00a0estrelas e {commits}\u00a0commits de {people}\u00a0pessoas. Tudo em código aberto.",
   install: {
     title: "Dois caminhos",
     lead: "Mesmo cliente, mesmos módulos. Escolha o que combina com o seu jeito de jogar.",
@@ -17,7 +17,7 @@ const home: Messages["home"] = {
       text: "Um .jar na pasta mods.",
       steps: [
         "Instale o Java 8 e o Forge 1.8.9, abra o jogo uma vez e feche.",
-        "Extraia o ZIP que você baixou e coloque o .jar na pasta mods, dentro de %appdata%\\.minecraft.",
+        "Coloque o .jar na pasta mods, dentro de %appdata%\\.minecraft. Se veio um .zip, extraia antes.",
         "Abra o Forge de novo e aperte Shift direito.",
       ],
       button: "Baixar build Forge",
@@ -84,6 +84,7 @@ const home: Messages["home"] = {
   changes: {
     title: "Novidades da {version}",
     lead: "{count} mudanças até agora e {total} desde a B4.",
+    count: "{count} mudanças",
     all: "Ler o changelog",
     get: "Baixar esta build",
   },

@@ -4,11 +4,11 @@ const home: Messages["home"] = {
   hero: {
     lead: "El cliente de hacks gratis y de código abierto para Minecraft 1.8.9.",
     download: "Descargar",
-    gui: "Este menú funciona de verdad. Activa un módulo, toca sus opciones y mira la página.",
+    gui: "Este menú funciona. Activa un módulo y mira la página.",
   },
   servers: "Servidores de Minecraft",
   numbers:
-    "{downloads} descargas, {stars} estrellas y {commits} commits de {people} personas. Todo a la vista.",
+    "{downloads}\u00a0descargas, {stars}\u00a0estrellas y {commits}\u00a0commits de {people}\u00a0personas. Todo a la vista.",
   install: {
     title: "Dos caminos",
     lead: "El mismo cliente, los mismos módulos. Elige el camino que vaya con tu forma de jugar.",
@@ -17,7 +17,7 @@ const home: Messages["home"] = {
       text: "Un solo .jar en la carpeta mods.",
       steps: [
         "Instala Java 8 y Forge 1.8.9, abre el juego una vez y ciérralo.",
-        "Descomprime el archivo descargado y pon el .jar en la carpeta mods, dentro de %appdata%\\.minecraft.",
+        "Pon el .jar en la carpeta mods, dentro de %appdata%\\.minecraft. Si se descargó un .zip, descomprímelo antes.",
         "Abre Forge otra vez y pulsa Shift derecho.",
       ],
       button: "Descargar para Forge",
@@ -27,7 +27,7 @@ const home: Messages["home"] = {
       text: "Se carga en Lunar Client con el juego abierto. Solo para Windows.",
       steps: [
         "Abre Lunar Client 1.8.9 y espera a que aparezca el menú principal.",
-        "En ZAVZ, pulsa JAR, elige el .jar de FDP Client Inject y guarda la selección.",
+        "En ZAVZ, pulsa JAR, elige el .jar de FDP Client Inject y pulsa Save selection.",
         "Pulsa Inject y luego Inject into running Lunar, selecciona el juego, pulsa Inject y abre el menú con Ctrl derecho.",
       ],
       button: "Descargar Inject",
@@ -84,6 +84,7 @@ const home: Messages["home"] = {
   changes: {
     title: "Lo nuevo de la {version}",
     lead: "{count} cambios hasta ahora y {total} desde la B4.",
+    count: "{count} cambios",
     all: "Ver el changelog",
     get: "Descargar esta build",
   },
@@ -120,7 +121,7 @@ const home: Messages["home"] = {
       {
         question: "¿Me pueden banear por usarlo?",
         answer:
-          "Sí. La mayoría de los servidores públicos prohíben los hacks y pueden banear tu cuenta. Úsalo donde esté permitido o con una cuenta que no te importe perder.",
+          "Sí. La mayoría de los servidores de Minecraft prohíben los hacks y pueden banear tu cuenta. Úsalo donde esté permitido o con una cuenta que no te importe perder.",
       },
       {
         question: "Mi antivirus se queja de ZAVZ. ¿Es normal?",

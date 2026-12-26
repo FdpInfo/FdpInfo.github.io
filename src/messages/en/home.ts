@@ -2,11 +2,11 @@ const home = {
   hero: {
     lead: "The free, open-source hacked client for Minecraft 1.8.9.",
     download: "Download",
-    gui: "This menu works. Turn a module on, change its options and watch the page.",
+    gui: "This menu works. Turn a module on and watch the page.",
   },
   servers: "Minecraft servers",
   numbers:
-    "{downloads} downloads, {stars} stars and {commits} commits by {people} people. All of it in the open.",
+    "{downloads}\u00a0downloads, {stars}\u00a0stars and {commits}\u00a0commits by {people}\u00a0people. All of it in the open.",
   install: {
     title: "Two ways in",
     lead: "Same client, same modules. Pick the one that fits how you play.",
@@ -15,7 +15,7 @@ const home = {
       text: "One .jar in the mods folder.",
       steps: [
         "Install Java 8 and Forge 1.8.9, open the game once and close it.",
-        "Unzip the download and put the .jar in the mods folder, inside %appdata%\\.minecraft.",
+        "Put the .jar in the mods folder, inside %appdata%\\.minecraft. If you got a .zip, unzip it first.",
         "Open Forge again and press Right Shift.",
       ],
       button: "Get the Forge build",
@@ -82,6 +82,7 @@ const home = {
   changes: {
     title: "New in {version}",
     lead: "{count} changes so far, and {total} since B4.",
+    count: "{count} changes",
     all: "Read the changelog",
     get: "Get this build",
   },

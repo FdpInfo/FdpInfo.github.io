@@ -56,8 +56,8 @@
   text-transform: uppercase;
 }
 
-.body h2 {
-  max-width: 8.4em;
+.body h2:not(:lang(zh)) {
+  max-width: 6.6em;
 }
 
 .name img {

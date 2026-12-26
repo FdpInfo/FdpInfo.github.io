@@ -18,6 +18,7 @@ import {
 } from "@/components/icons";
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
+import { letterOf } from "@/lib/keys";
 import styles from "./Bar.module.css";
 import { clock, control, FILM_EVENTS } from "./film";
 
@@ -120,7 +121,7 @@ export function Bar({ video, frame }: Props) {
               End: () => film.seek(clip.duration),
             }),
       };
-      const act = acts[name.length === 1 ? name.toLowerCase() : name];
+      const act = acts[name] ?? acts[letterOf(event)];
       if (!act) return;
       event.preventDefault();
       if (!repeat || name.startsWith("Arrow")) act();

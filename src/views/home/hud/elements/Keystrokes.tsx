@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { isTyping } from "@/lib/typing";
+import { isTyping } from "@/lib/keys";
 import type { Draw, Font, Options } from "../types";
 import { PIXEL, faceOf, wide, type Face } from "./fonts";
 import { K, follows, paint, paintInk } from "./ink";

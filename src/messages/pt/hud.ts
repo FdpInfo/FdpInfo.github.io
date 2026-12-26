@@ -2,8 +2,8 @@ import type { Messages } from "@/messages";
 
 const hud: Messages["hud"] = {
   title: "HUD Designer",
-  lead: "O editor de HUD do client, funcionando aqui mesmo. Arraste um elemento para mover ou clique nele para mudar tamanho, cores e opções.",
-  leadTouch: "O editor de HUD do client, funcionando aqui mesmo. Arraste um elemento para mover ou toque nele para mudar tamanho, cores e opções.",
+  lead: "O editor de HUD do cliente, funcionando aqui mesmo. Arraste um elemento para mover ou clique nele para mudar tamanho, cores e opções.",
+  leadTouch: "O editor de HUD do cliente, funcionando aqui mesmo. Arraste um elemento para mover ou toque nele para mudar tamanho, cores e opções.",
   bar: {
     layouts: "Layouts prontos",
     standard: "Padrão",

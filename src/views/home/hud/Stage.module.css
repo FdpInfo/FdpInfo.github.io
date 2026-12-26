@@ -252,5 +252,6 @@
   .stage {
     position: sticky;
     top: 64px;
+    margin-bottom: 48px;
   }
 }

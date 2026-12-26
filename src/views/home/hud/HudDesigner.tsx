@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Sky } from "@/components/Sky";
 import { asset } from "@/lib/asset";
 import { useT } from "@/lib/i18n/client";
+import { onSight } from "@/lib/sight";
 import styles from "./HudDesigner.module.css";
 
 export function HudDesigner() {
@@ -15,20 +16,20 @@ export function HudDesigner() {
   useEffect(() => {
     const node = box.current;
     if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+    const forget = onSight(
+      node,
+      ({ isIntersecting }) => {
+        if (!isIntersecting) return;
         import("./Editor")
           .then((file) => {
-            observer.disconnect();
+            forget();
             setEditor(() => file.default);
           })
           .catch(() => {});
       },
       { rootMargin: "800px 0px" }
     );
-    observer.observe(node);
-    return () => observer.disconnect();
+    return forget;
   }, []);
 
   return (

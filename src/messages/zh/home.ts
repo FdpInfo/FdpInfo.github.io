@@ -4,11 +4,11 @@ const home: Messages["home"] = {
   hero: {
     lead: "免费开源的 Minecraft 1.8.9 作弊客户端。",
     download: "下载",
-    gui: "这个菜单真的能用。开启一个模块，改改它的选项，看看页面有什么变化。",
+    gui: "这个菜单真的能用。开启一个模块，看看页面有什么变化。",
   },
   servers: "Minecraft 服务器",
   numbers:
-    "{downloads} 次下载，{stars} 个 Star，{people} 人贡献了 {commits} 次提交。全部公开。",
+    "{downloads}\u00a0次下载，{stars}\u00a0个\u00a0Star，{people}\u00a0人贡献了 {commits}\u00a0次提交。全部公开。",
   install: {
     title: "两种安装方式",
     lead: "客户端一样，模块也一样，按你的习惯选一种就行。",
@@ -17,7 +17,7 @@ const home: Messages["home"] = {
       text: "只需在 mods 文件夹里放一个 .jar。",
       steps: [
         "安装 Java 8 和 Forge 1.8.9，启动一次游戏后关闭。",
-        "解压下载的文件，把 .jar 放入 %appdata%\\.minecraft 中的 mods 文件夹。",
+        "把 .jar 放入 %appdata%\\.minecraft 中的 mods 文件夹。如果下载的是 .zip，请先解压。",
         "再次启动 Forge，按右 Shift 键。",
       ],
       button: "获取 Forge 版",
@@ -84,6 +84,7 @@ const home: Messages["home"] = {
   changes: {
     title: "{version} 新内容",
     lead: "目前已有 {count} 项改动，自 B4 以来共 {total} 项。",
+    count: "{count} 项改动",
     all: "查看更新日志",
     get: "下载这个版本",
   },

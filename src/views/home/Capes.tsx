@@ -18,7 +18,9 @@ import { isPlayerName, skinOf, type Skin } from "@/lib/skin";
 import styles from "./Capes.module.css";
 import { DEFAULT_SKIN, Player } from "./Player";
 
-const LABELS: Record<string, string> = { owner: "Zywl" };
+const FIRST = "owner";
+const LABELS: Record<string, string> = { [FIRST]: "Zywl" };
+const RACK = [FIRST, ...CAPES.filter((name) => name !== FIRST)];
 const BACK = 212;
 
 type Search = { name: string; state: "idle" | "loading" | "missing" | "worn" };
@@ -88,7 +90,7 @@ function useTurn() {
 
 export function Capes() {
   const { capes } = useT("home");
-  const [cape, setCape] = useState("owner");
+  const [cape, setCape] = useState(FIRST);
   const [skin, setSkin] = useState<Skin>(DEFAULT_SKIN);
   const [search, setSearch] = useState<Search>({ name: "", state: "idle" });
   const { turn, model, release, face, handlers } = useTurn();
@@ -150,7 +152,7 @@ export function Capes() {
         <h2 className="title">{fill(capes.title, { count: CAPES.length })}</h2>
         <p className="lead">{capes.lead}</p>
         <div className={styles.rack} role="radiogroup" aria-label={capes.label} onKeyDown={moveChoice}>
-          {CAPES.map((name) => (
+          {RACK.map((name) => (
             <button
               key={name}
               type="button"

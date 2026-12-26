@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { anchor } from "@/lib/anchors";
-import type { ChangeType } from "@/lib/changelog";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import { fill, number } from "@/lib/i18n/format";
 import styles from "./Changes.module.css";
@@ -11,7 +10,7 @@ export type Teaser = {
   version: string;
   count: number;
   total: number;
-  groups: { title: string; count: number; first: string; type: ChangeType }[];
+  groups: { title: string; count: number; first: string }[];
 };
 
 export function Changes({ teaser }: { teaser: Teaser }) {
@@ -38,15 +37,14 @@ export function Changes({ teaser }: { teaser: Teaser }) {
             </Link>
           </div>
         </div>
-        <ul className={styles.list} role="list" lang="en">
+        <ul className={styles.list} role="list">
           {teaser.groups.map(({ title, count, first }) => (
             <li key={title}>
-              <h3>
-                <Link href={href(`/changelogs/#${anchor(teaser.version, title)}`)}>
-                  {title} <span>{count}</span>
-                </Link>
+              <h3 lang="en">
+                <Link href={href(`/changelogs/#${anchor(teaser.version, title)}`)}>{title}</Link>
               </h3>
-              <p>{first}</p>
+              <span>{fill(changes.count, { count: number(count, locale) })}</span>
+              <p lang="en">{first}</p>
             </li>
           ))}
         </ul>

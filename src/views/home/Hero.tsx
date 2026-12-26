@@ -26,19 +26,19 @@ export function Hero({ about: first, stars }: { about: Descriptions; stars: numb
   return (
     <section id="top" className={styles.hero} data-top="home">
       <Stage />
-      <ArrayList className={styles.hud} />
       <div className={`wrap ${styles.intro}`}>
         <h1 data-plain="">
           <span>FDP</span>
           <Logo large className={styles.logo} /> <span>Client</span>
         </h1>
         <p className={styles.lead}>{hero.lead}</p>
-        <div className="actions">
+        <div className={`actions ${styles.actions}`}>
           <Link className="btn" href={href("/download/")}>
             <DownloadIcon size={24} />
             {hero.download}
           </Link>
           <StarLink product="fdp" stars={stars} />
+          <ArrayList className={styles.hud} />
         </div>
       </div>
       <div className={`wrap ${styles.menu}`}>

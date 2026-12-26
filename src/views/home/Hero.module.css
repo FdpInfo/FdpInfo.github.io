@@ -52,7 +52,7 @@
   text-wrap: balance;
 }
 
-.intro :global(.actions) {
+.intro .actions {
   margin-top: 20px;
 }
 
@@ -103,6 +103,8 @@
 }
 
 .gui {
+  --panel: clamp(164px, (100% - 72px) / 7, 176px);
+
   justify-content: space-between;
 }
 
@@ -128,24 +130,38 @@
     --title: clamp(7rem, 37vw, 11rem);
   }
 
-  .hud {
-    top: calc(var(--title) * 1.56 + 178px);
+  .intro .hud {
+    top: auto;
+    right: calc(var(--edge) * -1);
+    bottom: calc(100% - 54px);
+    font-size: 0.8125rem;
+    line-height: 18px;
+  }
+
+  .hud > :nth-child(n + 9) {
+    display: none;
   }
 
   .intro {
     padding-top: 92px;
   }
 
-  .intro :global(.actions) {
+  .intro .actions {
+    position: relative;
     flex-direction: column;
     align-items: flex-start;
+    margin-top: 36px;
   }
 
   .line {
     flex-direction: column-reverse;
-    gap: 4px;
-    align-items: flex-start;
+    gap: 0;
+    align-items: stretch;
     height: auto;
+  }
+
+  .line > * {
+    width: auto;
   }
 
   .about {
@@ -158,6 +174,6 @@
   }
 
   .menu {
-    padding-bottom: 64px;
+    padding-bottom: 28px;
   }
 }

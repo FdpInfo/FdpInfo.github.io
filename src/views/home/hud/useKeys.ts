@@ -1,4 +1,5 @@
 import type { KeyboardEvent, RefObject } from "react";
+import { letterOf } from "@/lib/keys";
 import type { Desk, Tools } from "./useDesk";
 
 const ARROWS: Record<string, [number, number]> = {
@@ -10,10 +11,6 @@ const ARROWS: Record<string, [number, number]> = {
 const FAR = 10;
 
 type Press = KeyboardEvent<HTMLElement>;
-
-function letterOf({ key, code }: Press): string {
-  return (/^[a-z]$/i.test(key) ? key : code.replace("Key", "")).toLowerCase();
-}
 
 function actionOf(event: Press, { state }: Desk, tools: Tools): (() => void) | null {
   const target = event.target as HTMLElement;

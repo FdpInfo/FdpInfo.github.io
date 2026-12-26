@@ -116,6 +116,7 @@
     position: sticky;
     top: 64px;
     z-index: 1;
+    margin-bottom: 48px;
   }
 }
 
