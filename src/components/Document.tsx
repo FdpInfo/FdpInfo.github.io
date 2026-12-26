@@ -24,6 +24,7 @@ export async function Document({
       lang={htmlLang(locale)}
       className={FONTS}
       data-mods={DEFAULT_ON.join(" ")}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
