@@ -81,7 +81,12 @@ function Card({ project, flow, act }: Props & { project: Project }) {
   const [icon, badge] = BADGES[jar];
   const path = jar === "none" ? "" : FOLDER + (jar === "forge" ? FORGE_FILE : file);
   const bad = jar === "none" || jar === "forge";
-  const note = { none: missing, checking: "", ready: `${size}, updated ${flow.when}`, forge: PICKER.forgeCard }[jar];
+  const note = {
+    none: missing,
+    checking: "",
+    ready: `${size}, updated ${flow.when}`,
+    forge: PICKER.forgeCard[project],
+  }[jar];
   return (
     <div className={styles.card} data-picked={next(picked)}>
       <button

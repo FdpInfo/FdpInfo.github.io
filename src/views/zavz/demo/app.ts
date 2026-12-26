@@ -25,7 +25,10 @@ export const PICKER = {
   note: "Restart Minecraft before switching projects.",
   cancel: "Cancel",
   save: "Save selection",
-  forgeCard: "Choose the current FDPClient Inject bundle for Lunar Client.",
+  forgeCard: {
+    fdp: "Choose the current FDPClient Inject bundle for Lunar Client.",
+    julia: "This file is not a Julia JAR. Choose the correct file.",
+  },
   forgeDialog: "This is the Forge mod JAR. For Lunar, choose the FDPClient Inject download.",
 };
 
