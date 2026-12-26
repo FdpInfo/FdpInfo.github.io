@@ -43,11 +43,23 @@ To make one more option change the page, add its name to `acts.ts` and read it w
 
 A module can also show a live preview above its options: add it to `PREVIEWS` in `Options.tsx`. Animations does it with [`src/gui/sword`](../src/gui/sword), a small WebGL view of the sword in the hand. `poses.ts` repeats the math of the client's `Animations.kt` step by step, `mesh.ts` builds the sword from a 16×16 drawing and `hand.ts` paints it.
 
+## The skies of Julia
+The page of Julia draws 14 of the mod's skies live, with WebGL. The code is in [`src/views/julia/skies`](../src/views/julia/skies):
+
+| File | What it does |
+|---|---|
+| `shaders.json` | The mod's own shaders, adapted to WebGL |
+| `catalog.ts` | The skies and their settings, with the same names, limits and default values as in the mod |
+| `engine/` | Draws the sky and the small world in front of it |
+| `preset.ts` | Writes the code that Julia's menu imports |
+
+The engine only loads when the section is near, and rests while nobody sees it. Without WebGL, the section shows pictures of the skies.
+
 ## Lists, colors and tooltips
 The site draws its own controls, so they look like the ClickGUI on every system:
 
 | Instead of | Use |
-| --- | --- |
+|---|---|
 | `<select>` | [`Select`](../src/components/fields/Select.tsx) |
 | `<input type="color">` | [`ColorField`](../src/components/fields/ColorField.tsx) |
 | `title="Text"` | `data-tip="Text"`, shown by [`Tips.tsx`](../src/components/Tips.tsx) |

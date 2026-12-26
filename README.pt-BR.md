@@ -51,7 +51,7 @@ Aperte o <kbd>Shift direito</kbd>, a mesma tecla do jogo, e os 359 abrem em qual
 | [Download](https://fdpinfo.github.io/pt/download/) | As builds mais recentes do Forge e do Inject, com tamanho, data, commit e SHA-256, o passo a passo e como conferir o arquivo |
 | [Módulos](https://fdpinfo.github.io/pt/modules/) | O que cada um dos 359 módulos faz e todas as opções dele, com busca e categorias |
 | [Changelog](https://fdpinfo.github.io/pt/changelogs/) | Todas as versões desde a B4, com busca, filtros e os problemas conhecidos |
-| [Julia](https://fdpinfo.github.io/pt/julia/) | Um mod visual para o mesmo Minecraft 1.8.9: céus, armas 3D, rastros e um HUD |
+| [Julia](https://fdpinfo.github.io/pt/julia/) | Um mod visual para o mesmo Minecraft 1.8.9: céus, armas 3D, rastros e um HUD. 14 dos céus rodam ao vivo na página: olhe em volta, mude os ajustes e copie o código para o jogo |
 | [ZAVZ](https://fdpinfo.github.io/pt/zavz/) | O injetor que carrega o FDP Client ou o Julia em um Minecraft aberto: downloads com SHA-256, passo a passo e solução de problemas |
 | [Comunidade](https://fdpinfo.github.io/pt/community/) | Discord, GitHub, quem faz o client e como relatar um bug |
 

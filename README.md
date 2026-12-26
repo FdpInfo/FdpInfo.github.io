@@ -49,7 +49,7 @@ Press <kbd>Right Shift</kbd>, the same key as in the game, and all 359 open on a
 | [Download](https://fdpinfo.github.io/download/) | The latest Forge and Inject builds, with size, date, commit and SHA-256, the installation steps and how to check the file |
 | [Modules](https://fdpinfo.github.io/modules/) | What each of the 359 modules does and all of its options, with search and categories |
 | [Changelog](https://fdpinfo.github.io/changelogs/) | Every version since B4, with search, filters and the known issues |
-| [Julia](https://fdpinfo.github.io/julia/) | A visual mod for the same Minecraft 1.8.9: skies, 3D weapons, trails and a HUD |
+| [Julia](https://fdpinfo.github.io/julia/) | A visual mod for the same Minecraft 1.8.9: skies, 3D weapons, trails and a HUD. 14 of its skies run live on the page: look around, change the settings and copy the code into the game |
 | [ZAVZ](https://fdpinfo.github.io/zavz/) | The injector that loads FDP Client or Julia into an open Minecraft: downloads with SHA-256, step by step and troubleshooting |
 | [Community](https://fdpinfo.github.io/community/) | Discord, GitHub, who makes the client and how to report a bug |
 
