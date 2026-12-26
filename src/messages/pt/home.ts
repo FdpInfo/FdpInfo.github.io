@@ -1,0 +1,118 @@
+import type { Messages } from "@/messages";
+
+const home: Messages["home"] = {
+  hero: {
+    lead: "O hacked client grátis e de código aberto para Minecraft 1.8.9.",
+    download: "Baixar",
+    source: "Código-fonte",
+    gui: "Este menu funciona. Ligue um módulo e veja a página mudar.",
+  },
+  numbers:
+    "{downloads} downloads, {stars} estrelas e {commits} commits de {people} pessoas. Tudo em código aberto.",
+  install: {
+    title: "Dois caminhos",
+    lead: "Mesmo cliente, mesmos módulos. Escolha o que combina com o seu jeito de jogar.",
+    forge: {
+      title: "Forge",
+      text: "Um .jar na pasta mods.",
+      steps: [
+        "Instale o Java 8 e o Forge 1.8.9, abra o jogo uma vez e feche.",
+        "Extraia o ZIP que você baixou e coloque o .jar na pasta mods, dentro de %appdata%\\.minecraft.",
+        "Abra o Forge de novo e aperte Shift direito.",
+      ],
+      button: "Baixar build Forge",
+    },
+    inject: {
+      title: "Inject",
+      text: "Carrega no Lunar Client ou no Forge com o jogo aberto. Só no Windows.",
+      steps: [
+        "Abra o Lunar Client 1.8.9 ou o Forge 1.8.9 e espere chegar ao menu principal.",
+        "No ZAVZ, clique em JAR, escolha o .jar do FDP Client Inject e clique em Save selection.",
+        "Clique em Start e depois em Detect, selecione o jogo, clique em Inject e aperte Ctrl direito.",
+      ],
+      button: "Baixar build Inject",
+      zavz: "Baixar ZAVZ",
+    },
+    guide: "Guia completo e checksums",
+  },
+  themes: {
+    title: "{count} temas",
+    lead: "Todos os pares de cores desta roleta vêm do FDP Client. Escolha um e o site inteiro muda de cor.",
+    label: "Temas do FDP Client",
+    current: "Você está usando",
+    random: "Girar a roleta",
+    reset: "Voltar ao Zywl",
+  },
+  modules: {
+    title: "{count} módulos",
+    lead: "Passe o mouse sobre um nome para ver o que ele faz. Os destacados também funcionam aqui mesmo: é só clicar.",
+    leadTouch: "Toque em um nome para ver o que ele faz. Os destacados também funcionam aqui mesmo.",
+    all: "Ver a lista completa",
+  },
+  capes: {
+    title: "{count} capas",
+    lead: "Todas vêm no Cape Manager. Arraste o jogador para girar.",
+    label: "Escolha uma capa",
+    turn: "Girar o jogador com a capa {name}",
+  },
+  video: {
+    title: "Um minuto de SkyWars",
+    lead: "Gravado no jogo, com o FDP Client.",
+    play: "Reproduzir o vídeo",
+    label: "Gameplay de SkyWars gravada com o FDP Client",
+  },
+  changes: {
+    title: "Novidades da {version}",
+    lead: "{count} mudanças até agora e {total} desde a B4.",
+    all: "Ler o changelog",
+  },
+  julia: {
+    title: "Só veio pelo visual?",
+    lead: "O Julia é um mod visual para o mesmo Minecraft 1.8.9: céus animados, armas 3D, rastros e um HUD do seu jeito.",
+    button: "Conhecer o Julia",
+    label: "Julia mudando o céu e a arma no Minecraft 1.8.9",
+  },
+  questions: {
+    title: "Dúvidas",
+    items: [
+      {
+        question: "O que é o FDP Client?",
+        answer:
+          "Um hacked client grátis e de código aberto para Minecraft 1.8.9. Ele nasceu do LiquidBounce, quando aquele projeto abandonou a 1.8.9, e hoje segue por conta própria, com a licença GPL-3.0.",
+      },
+      {
+        question: "Em quais versões ele funciona?",
+        answer:
+          "Minecraft 1.8.9. Use a build Forge com o Forge 1.8.9, ou a build Inject com o ZAVZ no Lunar Client 1.8.9 e no Forge 1.8.9.",
+      },
+      {
+        question: "É grátis mesmo?",
+        answer:
+          "Sim. Não existe versão paga, e o código-fonte completo está no GitHub.",
+      },
+      {
+        question: "Posso tomar ban por usar?",
+        answer:
+          "Sim. A maioria dos servidores de Minecraft proíbe hacked clients e pode banir a sua conta. Use onde for permitido, ou em uma conta que você possa perder.",
+      },
+      {
+        question: "Meu antivírus reclama do ZAVZ. É normal?",
+        answer:
+          "Injetores costumam ser marcados como vírus porque malwares usam técnicas parecidas. O código-fonte do ZAVZ e do FDP Client é público, e toda build daqui vem com o SHA-256 para você conferir o arquivo que baixou.",
+      },
+      {
+        question: "Como abro o menu no jogo?",
+        answer:
+          "Shift direito no Forge, Ctrl direito na build Inject. Dá para trocar a tecla dentro do cliente.",
+      },
+      {
+        question: "Quais idiomas o cliente tem?",
+        answer:
+          "A interface tem inglês, português do Brasil e de Portugal, russo, búlgaro e chinês simplificado e tradicional.",
+      },
+    ],
+    more: "Outra dúvida? Pergunte no Discord",
+  },
+};
+
+export default home;

@@ -1,0 +1,30 @@
+import type { Messages } from "@/messages";
+
+const changelogs: Messages["changelogs"] = {
+  title: "Изменения",
+  lead: "Изменений: {changes}, версий: {versions}. Новые сверху.",
+  search: "Поиск по изменениям",
+  filter: "Показать",
+  types: {
+    all: "Всё",
+    added: "Добавлено",
+    fixed: "Исправлено",
+    changed: "Изменено",
+    removed: "Удалено",
+  },
+  versions: "Версии",
+  count: "Изменений: {count}",
+  found: "Найдено: {count}",
+  none: "По запросу «{query}» ничего не найдено.",
+  clear: "Очистить поиск",
+  more: "Показать все изменения: {count}",
+  issues: {
+    title: "Известные ошибки",
+    text: "Отслеживаем с версии {version}. Нашли что-то ещё? Напишите на GitHub.",
+    report: "Сообщить об ошибке",
+  },
+  releases: "Релизы на GitHub",
+  original: "Записи публикуются на английском, как их пишет команда.",
+};
+
+export default changelogs;

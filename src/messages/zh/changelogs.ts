@@ -1,0 +1,30 @@
+import type { Messages } from "@/messages";
+
+const changelogs: Messages["changelogs"] = {
+  title: "更新日志",
+  lead: "{versions} 个版本，共 {changes} 项改动，最新的在最前面。",
+  search: "搜索更新日志",
+  filter: "筛选",
+  types: {
+    all: "全部",
+    added: "新增",
+    fixed: "修复",
+    changed: "变更",
+    removed: "移除",
+  },
+  versions: "版本",
+  count: "{count} 项改动",
+  found: "找到 {count} 项",
+  none: "没有与“{query}”匹配的内容。",
+  clear: "清除搜索",
+  more: "显示全部 {count} 项改动",
+  issues: {
+    title: "已知问题",
+    text: "从 {version} 开始记录。发现了其他问题？请到 GitHub 上报告。",
+    report: "报告 Bug",
+  },
+  releases: "GitHub 发行版",
+  original: "条目均为英文，是团队撰写的原文。",
+};
+
+export default changelogs;

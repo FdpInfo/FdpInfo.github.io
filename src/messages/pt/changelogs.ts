@@ -1,0 +1,30 @@
+import type { Messages } from "@/messages";
+
+const changelogs: Messages["changelogs"] = {
+  title: "Changelog",
+  lead: "{changes} mudanças em {versions} versões, da mais nova para a mais antiga.",
+  search: "Buscar no changelog",
+  filter: "Mostrar",
+  types: {
+    all: "Tudo",
+    added: "Adicionado",
+    fixed: "Corrigido",
+    changed: "Alterado",
+    removed: "Removido",
+  },
+  versions: "Versões",
+  count: "Mudanças: {count}",
+  found: "Resultados: {count}",
+  none: "Nenhum resultado para “{query}”.",
+  clear: "Limpar busca",
+  more: "Mostrar todas as {count} mudanças",
+  issues: {
+    title: "Bugs conhecidos",
+    text: "Registrados desde a {version}. Achou outro? Reporte no GitHub.",
+    report: "Reportar um bug",
+  },
+  releases: "Releases no GitHub",
+  original: "As notas são publicadas em inglês, do jeito que a equipe escreve.",
+};
+
+export default changelogs;
