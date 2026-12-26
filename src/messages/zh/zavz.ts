@@ -20,7 +20,7 @@ const zavz: Messages["zavz"] = {
     },
     {
       title: "也可以等游戏启动",
-      text: "打开监视功能，想玩的时候再启动 Lunar Client，游戏一运行就会加载 FDP Client。",
+      text: "点击 Watch next Lunar startup，想玩的时候再启动 Lunar Client，游戏一运行就会加载 FDP Client。",
     },
     {
       title: "设置一次就好",

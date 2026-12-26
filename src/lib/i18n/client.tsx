@@ -11,6 +11,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { anchorInView } from "@/lib/anchors";
 import { BASE_PATH } from "@/lib/asset";
 import { knownPath } from "@/lib/paths";
 import type { Messages } from "@/messages";
@@ -113,7 +114,7 @@ export function I18nProvider({
       if (target === path || known !== page.replace(/\/?$/, "/")) {
         dropLanguageParameter();
         void swap(next);
-      } else window.location.assign(BASE_PATH + target + window.location.hash);
+      } else window.location.assign(BASE_PATH + target + anchorInView());
     },
     [swap]
   );

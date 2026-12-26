@@ -87,14 +87,15 @@ export function FileCheck({ children }: { children?: ReactNode }) {
   const { step } = state;
   const found = step === "known" ? state.file : null;
   const product = found ? PRODUCTS[found.product] : null;
-  const version = found?.version && (found.product !== "fdp" || /^b\d/i.test(found.version)) ? found.version : null;
+  const label = found?.product === "fdp" ? found.version?.replace(/^b(?=\d)/, "B") : found?.version;
+  const version = label && (found?.product !== "fdp" || /^B\d/.test(label)) ? label : null;
   const part = step === "reading" ? state.part : found ? 1 : 0;
   const values = {
     name: "name" in state ? state.name : "",
     count: step === "unknown" ? state.count : 0,
     size: megabytes(BIGGEST, locale),
     product: product?.name ?? "",
-    version: found?.version ?? "",
+    version: label ?? "",
     date: found ? date(found.publishedAt, locale) : "",
   };
   const about = found ? (found.version ? text.release : text.build) : text[step as Exclude<typeof step, "known">];

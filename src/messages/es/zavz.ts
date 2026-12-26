@@ -22,7 +22,7 @@ const zavz: Messages["zavz"] = {
     {
       title: "O lo espera",
       text:
-        "Activa la vigilancia, abre Lunar Client cuando quieras y FDP Client se cargará en cuanto empiece el juego.",
+        "Pulsa Watch next Lunar startup, abre Lunar Client cuando quieras y FDP Client se cargará en cuanto empiece el juego.",
     },
     {
       title: "Ajústalo una vez",

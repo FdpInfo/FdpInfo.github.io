@@ -60,7 +60,7 @@ export async function releasedFiles(product: ProductKey): Promise<DirectFiles> {
       size: null,
       url: `${PRODUCTS[product].repo}/releases/download/${encodeURIComponent(release)}/${name}`,
     }));
-  return { files, release };
+  return { files, release: product === "fdp" ? release?.replace(/^b(?=\d)/, "B") : release };
 }
 
 export function directFiles(product: ProductKey): Promise<DirectFiles> {
