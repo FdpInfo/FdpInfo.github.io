@@ -98,6 +98,32 @@ export const PauseIcon = (props: Props) => (
   </Solid>
 );
 
+export const SoundIcon = (props: Props) => (
+  <Line {...props}>
+    <path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor" />
+    <path d="M15.500 9.200a4 4 0 0 1 0 5.600M18.300 6.600a7.700 7.700 0 0 1 0 10.800" />
+  </Line>
+);
+
+export const MutedIcon = (props: Props) => (
+  <Line {...props}>
+    <path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor" />
+    <path d="M16 9.500l5 5M21 9.500l-5 5" />
+  </Line>
+);
+
+export const ExpandIcon = (props: Props) => (
+  <Line {...props}>
+    <path d="M4 9.500V4h5.500M14.500 4H20v5.500M20 14.500V20h-5.500M9.500 20H4v-5.500" />
+  </Line>
+);
+
+export const ShrinkIcon = (props: Props) => (
+  <Line {...props}>
+    <path d="M9.500 4v5.500H4M20 9.500h-5.500V4M14.500 20v-5.500H20M4 14.500h5.500V20" />
+  </Line>
+);
+
 export const StarIcon = (props: Props) => (
   <Solid {...props}>
     <path d="M12 2.200l3 6.500 7.100.8-5.300 4.800 1.500 7L12 17.700l-6.300 3.600 1.500-7L1.900 9.500 9 8.700z" />

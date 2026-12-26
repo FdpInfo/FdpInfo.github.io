@@ -19,8 +19,25 @@
   background: #100d10;
 }
 
-.frame video[controls] {
+.frame[data-started] video {
   object-fit: contain;
+  outline: 0;
+}
+
+.frame[data-idle] video {
+  cursor: none;
+}
+
+.frame:fullscreen {
+  display: grid;
+  align-content: center;
+  max-width: none;
+  background: #000;
+}
+
+.frame:fullscreen video {
+  height: 100vh;
+  background: #000;
 }
 
 .cover {
@@ -83,7 +100,7 @@
     height: 118vw;
   }
 
-  .frame video[controls] {
+  .frame[data-started] video {
     height: 56.250vw;
   }
 

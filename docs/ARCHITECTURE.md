@@ -77,6 +77,7 @@ The site draws its own controls, so they look like the ClickGUI on every system:
 | `<input type="color">` | [`ColorField`](../src/components/fields/ColorField.tsx) |
 | `title="Text"` | `data-tip="Text"`, shown by [`Tips.tsx`](../src/components/Tips.tsx) |
 | A plain `<details>` | `<details className="fold">` |
+| `<video controls>` | [`Bar`](../src/views/home/player/Bar.tsx), the player of the SkyWars video |
 
 Lists and color pickers open above everything, follow their button when the page moves and work with the keyboard.
 
