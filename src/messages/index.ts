@@ -1,4 +1,5 @@
 import type changelogs from "./en/changelogs";
+import type check from "./en/check";
 import type common from "./en/common";
 import type community from "./en/community";
 import type donate from "./en/donate";
@@ -16,6 +17,7 @@ import type zavz from "./en/zavz";
 
 export type Messages = {
   changelogs: typeof changelogs;
+  check: typeof check;
   common: typeof common;
   community: typeof community;
   donate: typeof donate;

@@ -5,12 +5,12 @@ import { zavzJsonLd } from "@/lib/seo";
 import { Zavz } from "./Zavz";
 
 export async function ZavzView({ locale }: { locale: Locale }) {
-  const [{ zavz }, { meta }] = await Promise.all([
-    loadMessages(locale, ["zavz"]),
+  const [{ zavz, check }, { meta }] = await Promise.all([
+    loadMessages(locale, ["zavz", "check"]),
     loadMessages(locale, ["meta"]),
   ]);
   return (
-    <PageMessages messages={{ zavz }}>
+    <PageMessages messages={{ zavz, check }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

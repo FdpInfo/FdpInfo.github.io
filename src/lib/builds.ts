@@ -59,7 +59,7 @@ const SHA256 = /^[a-f0-9]{64}$/;
 const COMMIT = /^[a-f0-9]{7,40}$/i;
 const FILE_NAME = /^[\w.+-]{1,200}$/;
 const DATE = /^\d{4}-\d\d-\d\dT[\d:.]+Z$/;
-const TIMEOUT_MS = 12000;
+export const TIMEOUT_MS = 12000;
 
 const pending = new Map<string, Promise<unknown>>();
 
@@ -158,7 +158,7 @@ export function parseBuilds<Kind extends string>(
   return found ? builds : null;
 }
 
-function deadline(ms: number): AbortSignal | undefined {
+export function deadline(ms: number): AbortSignal | undefined {
   if (typeof AbortController === "undefined") return undefined;
   if (typeof AbortSignal.timeout === "function") return AbortSignal.timeout(ms);
   const controller = new AbortController();

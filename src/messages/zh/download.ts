@@ -43,8 +43,8 @@ const download: Messages["download"] = {
     guide: "Lunar Client 完整指南（英文）",
   },
   check: {
-    title: "核对你的文件",
-    text: "这里的每个构建都标有 SHA-256。用下面对应你系统的命令检查下载的文件，结果必须与它一致。",
+    title: "更习惯用终端？",
+    text: "对下载的文件运行下面的命令，结果必须与构建旁边显示的 SHA-256 一致。",
     windows: "Windows",
     unix: "macOS 和 Linux",
     copy: "复制命令",

@@ -6,12 +6,12 @@ import { getStats } from "@/lib/stats";
 import { Download } from "./Download";
 
 export async function DownloadView({ locale }: { locale: Locale }) {
-  const [{ download }, stats] = await Promise.all([
-    loadMessages(locale, ["download"]),
+  const [{ download, check }, stats] = await Promise.all([
+    loadMessages(locale, ["download", "check"]),
     getStats(),
   ]);
   return (
-    <PageMessages messages={{ download }}>
+    <PageMessages messages={{ download, check }}>
       <Download downloads={stats.downloads} modules={MODULES.length} themes={THEMES.length} />
     </PageMessages>
   );

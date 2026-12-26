@@ -71,6 +71,24 @@ const ART = {
     "..g.............",
     "................",
   ],
+  file: [
+    "................",
+    "..nnnnnnnnn.....",
+    "..nooooooonn....",
+    "..nooooooonpn...",
+    "..nooooooonnnn..",
+    "..noooooooooon..",
+    "..noqqqqqqooon..",
+    "..noooooooooon..",
+    "..noqqqqqqqqon..",
+    "..noooooooooon..",
+    "..noqqqqqqqoon..",
+    "..noooooooooon..",
+    "..noqqqqoooopn..",
+    "..nppppppppppn..",
+    "..nnnnnnnnnnnn..",
+    "................",
+  ],
 } as const;
 
 const INK: Record<string, string> = {
@@ -87,6 +105,10 @@ const INK: Record<string, string> = {
   k: "#1d6f77",
   l: "#4ae3d8",
   m: "#b9fff8",
+  n: "#33303a",
+  o: "#f6f3f7",
+  p: "#c5becb",
+  q: "#8b8494",
 };
 
 const PATHS = Object.fromEntries(

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
 import { CopyButton } from "@/components/CopyButton";
+import { FileCheck } from "@/components/FileCheck";
 import { DownloadIcon } from "@/components/icons";
 import { Panel } from "@/components/Panel";
 import { RedirectToast } from "@/components/RedirectToast";
@@ -135,12 +136,10 @@ export function Download({ downloads, modules, themes }: Props) {
         </div>
       </section>
 
-      <section id="check" className="section raised">
-        <div className={`wrap ${styles.check}`}>
-          <div>
-            <h2 className="title title--mid">{text.check.title}</h2>
-            <p className="lead">{text.check.text}</p>
-          </div>
+      <FileCheck>
+        <details className={styles.terminal}>
+          <summary>{text.check.title}</summary>
+          <p>{text.check.text}</p>
           <dl>
             {(["windows", "unix"] as const).map((system) => (
               <div key={system}>
@@ -154,8 +153,8 @@ export function Download({ downloads, modules, themes }: Props) {
               </div>
             ))}
           </dl>
-        </div>
-      </section>
+        </details>
+      </FileCheck>
 
       <section id="about" className="section">
         <div className={`wrap ${styles.about}`}>

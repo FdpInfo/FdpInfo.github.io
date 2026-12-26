@@ -41,8 +41,8 @@ const download = {
     guide: "Full Lunar Client guide",
   },
   check: {
-    title: "Check your file",
-    text: "Every build here shows its SHA-256. Run one of these commands on the file you downloaded: the result has to be the same.",
+    title: "Rather use the terminal?",
+    text: "Run this on the file you downloaded. The result has to be the SHA-256 shown next to that build.",
     windows: "Windows",
     unix: "macOS and Linux",
     copy: "Copy the command",

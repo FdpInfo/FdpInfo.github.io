@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
+import { FileCheck } from "@/components/FileCheck";
 import { DownloadIcon } from "@/components/icons";
 import { LoopVideo } from "@/components/LoopVideo";
 import { StarLink } from "@/components/StarLink";
@@ -169,6 +170,8 @@ export function Julia() {
           </div>
         </div>
       </section>
+
+      <FileCheck />
 
       <section id="install" className="section">
         <div className="wrap">

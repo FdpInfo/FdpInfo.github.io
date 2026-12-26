@@ -43,8 +43,8 @@ const download: Messages["download"] = {
     guide: "Guía completa para Lunar Client, en inglés",
   },
   check: {
-    title: "Revisa tu archivo",
-    text: "Cada build de esta página muestra su SHA-256. Ejecuta uno de estos comandos con el archivo que descargaste: el resultado tiene que ser el mismo.",
+    title: "¿Prefieres la terminal?",
+    text: "Ejecuta esto con el archivo que descargaste. El resultado tiene que ser el SHA-256 que aparece junto a la build.",
     windows: "Windows",
     unix: "macOS y Linux",
     copy: "Copiar el comando",

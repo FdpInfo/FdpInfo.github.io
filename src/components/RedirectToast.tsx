@@ -51,14 +51,16 @@ export function RedirectToast({
   useEffect(() => {
     if (state !== "waiting" && state !== "counting") return;
     const chosen = (event: MouseEvent) => {
-      if ((event.target as Element).closest("a[href], button")) setState("stopped");
+      if ((event.target as Element).closest("a[href], button, label, summary")) setState("stopped");
     };
     const stop = () => setState("stopped");
     document.addEventListener("click", chosen, true);
     window.addEventListener("keydown", stop);
+    window.addEventListener("dragover", stop);
     return () => {
       document.removeEventListener("click", chosen, true);
       window.removeEventListener("keydown", stop);
+      window.removeEventListener("dragover", stop);
     };
   }, [state]);
 
