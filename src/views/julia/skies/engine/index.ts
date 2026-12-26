@@ -469,7 +469,7 @@ export function openSky(canvas: HTMLCanvasElement, pack: Pack, setup: Setup) {
     },
     star() {
       const { yaw, pitch } = head.view;
-      stars.add(yaw + (Math.random() - 0.5) * 50, Math.max(12, pitch) + 14 + Math.random() * 14);
+      stars.add(yaw + (Math.random() - 0.5) * 50, Math.max(30, pitch) + Math.random() * 16);
       wake();
     },
     play(on: boolean, turning: boolean) {
