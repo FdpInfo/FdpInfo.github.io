@@ -119,30 +119,6 @@
   gap: clamp(24px, 5vw, 88px);
 }
 
-.help details {
-  border-top: 1px solid var(--line);
-}
-
-.help summary {
-  padding-block: 16px;
-  font-size: 1.1875rem;
-  font-weight: 700;
-}
-
-.help summary:hover {
-  color: var(--ink);
-}
-
-.help summary::marker {
-  color: var(--ink);
-}
-
-.help details p {
-  max-width: 42em;
-  padding: 0 0 18px 20px;
-  color: var(--muted);
-}
-
 .legal {
   margin-top: 22px;
   color: var(--muted);

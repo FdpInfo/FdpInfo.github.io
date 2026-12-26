@@ -178,7 +178,7 @@ export function Zavz() {
           <h2 className="title title--mid">{text.help.title}</h2>
           <div>
             {text.help.items.map(({ question, answer }) => (
-              <details key={question}>
+              <details key={question} className="fold">
                 <summary>{question}</summary>
                 <p>
                   <Rich text={answer} />

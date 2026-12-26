@@ -18,9 +18,9 @@ export function Questions() {
             </a>
           </p>
         </div>
-        <div className={styles.list}>
+        <div>
           {questions.items.map(({ question, answer }, index) => (
-            <details key={question} name="questions" open={index === 0}>
+            <details key={question} className="fold" name="questions" open={index === 0}>
               <summary>{question}</summary>
               <p>
                 <Rich text={answer} />

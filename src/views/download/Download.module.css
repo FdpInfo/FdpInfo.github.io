@@ -73,19 +73,6 @@
   margin-top: 26px;
 }
 
-.terminal summary {
-  padding-block: 10px;
-  font-weight: 700;
-}
-
-.terminal summary:hover {
-  color: var(--ink);
-}
-
-.terminal > p {
-  color: var(--muted);
-}
-
 .terminal dl {
   display: grid;
   gap: 18px;

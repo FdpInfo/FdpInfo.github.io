@@ -145,7 +145,7 @@ export function Download({ downloads, modules, themes, newest }: Props) {
       </section>
 
       <FileCheck>
-        <details className={styles.terminal}>
+        <details className={`fold ${styles.terminal}`}>
           <summary>{text.check.title}</summary>
           <p>{text.check.text}</p>
           <dl>

@@ -172,11 +172,6 @@
   align-items: baseline;
   padding-block: 18px;
   color: var(--muted);
-  list-style: none;
-}
-
-.versions summary::-webkit-details-marker {
-  display: none;
 }
 
 .versions summary h2 {
