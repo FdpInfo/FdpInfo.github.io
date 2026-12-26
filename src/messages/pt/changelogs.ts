@@ -16,6 +16,7 @@ const changelogs: Messages["changelogs"] = {
   },
   versions: "Versões",
   count: "Mudanças: {count}",
+  demo: "{name} em uso",
   found: "Resultados: {count}",
   none: "Nenhum resultado para “{query}”.",
   issues: {

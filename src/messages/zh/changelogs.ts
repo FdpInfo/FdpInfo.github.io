@@ -16,6 +16,7 @@ const changelogs: Messages["changelogs"] = {
   },
   versions: "版本",
   count: "{count} 项改动",
+  demo: "{name} 演示",
   found: "找到 {count} 项",
   none: "没有与“{query}”匹配的内容。",
   issues: {

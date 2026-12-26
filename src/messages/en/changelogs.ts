@@ -13,7 +13,8 @@ const changelogs = {
     removed: "Removed",
   },
   versions: "Versions",
-  count: "{count} changes",
+  count: "Changes: {count}",
+  demo: "{name} in use",
   found: "{count} found",
   none: "Nothing matches “{query}”.",
   issues: {
