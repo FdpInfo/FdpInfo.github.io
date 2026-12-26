@@ -1,5 +1,13 @@
 import { asset } from "./asset";
-import { FDP_BUILDS, JULIA_BUILDS, TIMEOUT_MS, deadline, loadBuilds, type Build } from "./builds";
+import {
+  FDP_BUILDS,
+  JULIA_BUILDS,
+  TIMEOUT_MS,
+  ZAVZ_BUILDS,
+  deadline,
+  loadBuilds,
+  type Build,
+} from "./builds";
 import { PRODUCTS, type ProductKey } from "./products";
 import { newestReleased, type Released } from "./released";
 
@@ -31,20 +39,22 @@ export async function findFile(hash: string): Promise<Search> {
   const release = known?.find(same);
   if (release) return { file: { ...release, url: pageOf(release) }, count: 0, complete: true };
 
-  const [newest, client, julia] = await Promise.all([
+  const [newest, client, julia, zavz] = await Promise.all([
     newestReleased(),
     loadBuilds(FDP_BUILDS).then((builds) => built("fdp", builds), () => null),
     loadBuilds(JULIA_BUILDS).then((builds) => built("julia", builds), () => null),
+    loadBuilds(ZAVZ_BUILDS).then((builds) => built("zavz", builds), () => null),
   ]);
   const files = [
     ...newest.files.map((file) => ({ ...file, url: pageOf(file) })),
     ...(client ?? []),
     ...(julia ?? []),
+    ...(zavz ?? []),
   ];
   return {
     file: files.find(same) ?? null,
     count: new Set([...(known ?? []), ...files].map(({ sha256 }) => sha256)).size,
-    complete: Boolean(known && newest.complete && client && julia),
+    complete: Boolean(known && newest.complete && client && julia && zavz),
   };
 }
 

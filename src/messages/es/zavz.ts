@@ -43,6 +43,13 @@ const zavz: Messages["zavz"] = {
     button: "Descargar versión portátil",
     copy: "Copiar el SHA-256 de la versión portátil",
   },
+  beta: {
+    title: "Última beta",
+    text: "Se crea automáticamente con el código más nuevo: sale antes que la próxima versión y puede tener errores. El .zip trae el instalador y el .exe portátil.",
+    button: "Descargar última beta",
+    changes: "Qué cambió desde la {version}",
+    copy: "Copiar el SHA-256 de la beta",
+  },
   install: {
     title: "Cómo se usa",
     fdp: "Con FDP Client",

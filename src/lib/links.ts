@@ -20,7 +20,8 @@ export const ZAVZ_ISSUE_NEW = `${ZAVZ_REPO}/issues/new`;
 export const ZAVZ_IDEA = `${ZAVZ_ISSUE_NEW}?labels=enhancement&title=%5BIdea%5D%20`;
 export const ZAVZ_BUG = `${ZAVZ_ISSUE_NEW}?labels=bug&title=%5BBug%5D%20`;
 export const ZAVZ_CONTRIBUTING = `${ZAVZ_REPO}/blob/main/docs/CONTRIBUTING.md`;
-export const ZAVZ_API = `${LUCAS}/api/mods/zavz-inject`;
+export const ZAVZ_LATEST = "https://api.github.com/repos/opZywl/Zavz/releases/latest";
+export const ZAVZ_BUILDS_API = `${LUCAS}/api/mods/zavz-inject/latest-build`;
 export const ZAVZ_ICON = "/media/zavz/icon.webp";
 
 export const JULIA_REPO = "https://github.com/opZywl/JuliaVisuals";

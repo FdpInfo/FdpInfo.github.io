@@ -1,4 +1,4 @@
-import { CLIENT_BUILDS, JULIA_BUILDS_API } from "./links";
+import { CLIENT_BUILDS, JULIA_BUILDS_API, ZAVZ_BUILDS_API } from "./links";
 
 export type BuildChannel =
   | "actions"
@@ -48,6 +48,12 @@ export const JULIA_BUILDS: BuildSource<"build" | "release"> = {
     build: ["actions", "release", "releases-page"],
     release: ["release", "releases-page"],
   },
+};
+
+export const ZAVZ_BUILDS: BuildSource<"beta"> = {
+  endpoint: ZAVZ_BUILDS_API,
+  repoPath: "/opZywl/Zavz",
+  channels: { beta: ["actions", "releases-page"] },
 };
 
 const SCOPES: readonly HashScope[] = [

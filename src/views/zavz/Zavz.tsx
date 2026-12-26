@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
 import { FileCheck } from "@/components/FileCheck";
-import { DownloadIcon } from "@/components/icons";
+import { AutoLeave, atDownload } from "@/components/leave/AutoLeave";
+import { DownloadLink } from "@/components/leave/DownloadLink";
 import { LoopVideo } from "@/components/LoopVideo";
 import { Rich } from "@/components/Rich";
 import { StarLink } from "@/components/StarLink";
@@ -11,6 +12,7 @@ import { Support } from "@/components/Support";
 import { useOn } from "@/gui/store";
 import { anchor } from "@/lib/anchors";
 import { asset } from "@/lib/asset";
+import { ZAVZ_BUILDS } from "@/lib/builds";
 import { useHref, useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
 import {
@@ -20,6 +22,7 @@ import {
   ZAVZ_RELEASES,
   ZAVZ_REPO,
 } from "@/lib/links";
+import { useBuilds } from "@/lib/useBuilds";
 import { useZavz } from "@/lib/zavz";
 import { Demo } from "./demo/Demo";
 import styles from "./Zavz.module.css";
@@ -31,6 +34,8 @@ export function Zavz() {
   const href = useHref();
   const { build: common } = useT("common");
   const { version, installer, portable } = useZavz();
+  const { beta } = useBuilds(ZAVZ_BUILDS);
+  const noBeta = beta.status === "ready" && beta.build.channel !== "actions";
   const news = href(`/zavz/changelogs/#${anchor(version)}`);
   const animations = useOn("Animations");
   const moving = !useOn("Freeze") && animations;
@@ -54,10 +59,7 @@ export function Zavz() {
             </h1>
             <p className="lead">{text.lead}</p>
             <div className="actions">
-              <a className="btn" href={installer.download ?? ZAVZ_RELEASES} rel="nofollow">
-                <DownloadIcon size={24} />
-                {text.download}
-              </a>
+              <DownloadLink product="zavz">{text.download}</DownloadLink>
               <a className="btn btn--plain" href="#install">
                 {text.install.title}
               </a>
@@ -65,6 +67,14 @@ export function Zavz() {
             </div>
             <p className={styles.works}>
               {text.works} · <Link href={news}>{version}</Link>
+              {noBeta ? null : (
+                <>
+                  {" · "}
+                  <DownloadLink product="zavz" look="text">
+                    {text.beta.button}
+                  </DownloadLink>
+                </>
+              )}
             </p>
           </div>
           <LoopVideo
@@ -114,14 +124,9 @@ export function Zavz() {
                   <h3 className="title--small">{text[kind].title}</h3>
                   <p>{text[kind].text}</p>
                   <div className="actions">
-                    <a
-                      className={kind === "installer" ? "btn" : "btn btn--plain"}
-                      href={build.download ?? ZAVZ_RELEASES}
-                      rel="nofollow"
-                    >
-                      <DownloadIcon size={24} />
+                    <DownloadLink product="zavz" look={kind === "portable" ? "plain" : "main"}>
                       {text[kind].button}
-                    </a>
+                    </DownloadLink>
                     <Link className="link" href={news}>
                       {fill(common.news, { version })}
                     </Link>
@@ -134,6 +139,26 @@ export function Zavz() {
                 </article>
               );
             })}
+            {noBeta ? null : (
+              <article className={styles.beta}>
+                <div>
+                  <h3 className="title--small">{text.beta.title}</h3>
+                  <p className={styles.about}>{text.beta.text}</p>
+                  <div className="actions">
+                    <DownloadLink product="zavz">{text.beta.button}</DownloadLink>
+                    <a className="link" href={`${ZAVZ_REPO}/compare/${version}...main`}>
+                      {fill(text.beta.changes, { version })}
+                    </a>
+                  </div>
+                </div>
+                <BuildInfo
+                  state={beta}
+                  copy={text.beta.copy}
+                  releases={ZAVZ_RELEASES}
+                  official={ZAVZ_OFFICIAL}
+                />
+              </article>
+            )}
           </div>
         </div>
       </section>
@@ -164,6 +189,8 @@ export function Zavz() {
           </div>
         </div>
       </section>
+
+      <AutoLeave product="zavz" on={atDownload} />
     </>
   );
 }

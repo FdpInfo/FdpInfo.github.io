@@ -41,6 +41,13 @@ const zavz = {
     button: "Download portable",
     copy: "Copy the SHA-256 of the portable version",
   },
+  beta: {
+    title: "Latest beta",
+    text: "Made automatically from the newest code, so it comes before the next version and can have bugs. The .zip has the installer and the portable .exe.",
+    button: "Download latest beta",
+    changes: "What changed since {version}",
+    copy: "Copy the SHA-256 of the beta",
+  },
   install: {
     title: "How to use it",
     fdp: "With FDP Client",

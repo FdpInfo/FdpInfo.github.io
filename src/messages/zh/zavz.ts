@@ -40,6 +40,13 @@ const zavz: Messages["zavz"] = {
     button: "下载便携版",
     copy: "复制便携版的 SHA-256",
   },
+  beta: {
+    title: "最新测试版",
+    text: "由最新代码自动生成，早于下一个正式版本，可能有 bug。.zip 内含安装版和便携版 .exe。",
+    button: "下载最新测试版",
+    changes: "自 {version} 以来的变化",
+    copy: "复制测试版的 SHA-256",
+  },
   install: {
     title: "使用方法",
     fdp: "搭配 FDP Client",

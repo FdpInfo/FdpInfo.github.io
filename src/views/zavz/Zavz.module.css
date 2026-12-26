@@ -81,10 +81,26 @@
   border-top-color: var(--line);
 }
 
-.builds article > p {
+.builds article > p,
+.about {
   min-height: 3.2em;
   margin-top: 10px;
   color: var(--muted);
+}
+
+.builds .beta {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 calc(24px + clamp(20px, 2.6vw, 38px) * 2);
+  align-items: center;
+  border-top-color: var(--c1);
+}
+
+.builds .beta > :last-child {
+  min-height: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .builds article :global(.actions) {
@@ -143,8 +159,14 @@
 @media (max-width: 860px) {
   .hero,
   .builds,
+  .builds .beta,
   .help {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .builds .beta > :last-child {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
   }
 
   .demo {
@@ -156,7 +178,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .builds article > p {
+  .builds article > p,
+  .about {
     min-height: 0;
   }
 }
