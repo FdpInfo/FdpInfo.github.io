@@ -1,13 +1,52 @@
 # Architecture
+The website is a Next.js 15 project with the App Router, React 19 and TypeScript, exported as static files. There is no server: GitHub Pages only delivers the `out/` folder.
 
-FdpInfo uses Next.js App Router, React, and TypeScript. Next.js exports the site as static files in `out/` for GitHub Pages.
+## Folders
+| Path | What it holds |
+|---|---|
+| [`src/app`](../src/app) | Routes, metadata, sitemap and robots. `(en)` has the pages at the root, and `[lang]` the same pages in `/pt/`, `/es/`, `/ru/` and `/zh/` |
+| [`src/views`](../src/views) | The content of each page, used by both trees |
+| [`src/gui`](../src/gui) | ClickGUI, HUD, notifications, themes, SnakeGame and what each module does on the page |
+| [`src/components`](../src/components) | Header, footer, search, dialogs, videos and other shared pieces |
+| [`src/messages`](../src/messages) | Texts, one folder per language and one file per page |
+| [`src/data`](../src/data) | Modules, themes, capes and descriptions, written by `npm run sync:client` |
+| [`src/lib`](../src/lib) | Builds, changelog, GitHub numbers, languages, links, search and metadata |
+| [`public/media`](../public/media) | Videos, images and icons of the site |
 
-| Path | Responsibility |
-| --- | --- |
-| [`src/app`](../src/app) | Routes, page metadata, and page-specific UI. |
-| [`src/components`](../src/components) | Shared layout, sections, navigation, and interactions. |
-| [`src/lib`](../src/lib) | Locales, URLs, build metadata, and other shared utilities. |
-| [`public`](../public) | Static assets included in the exported site. |
-| [`scripts/check-assets.mjs`](../scripts/check-assets.mjs) | Checks local references in the exported HTML and stylesheets. |
+`public/database`, `public/pictures` and `public/cloud` are not part of the site. FDP Client reads them while the game is open, so their addresses can't change. The loose `.html` files in `public` keep old links working.
 
-The site reads download metadata and SHA-256 checksums from the build service in the browser. Project repositories track releases and implementation. [Download page](https://fdpinfo.github.io/download/) · [FDPClient](https://github.com/SkidderMC/FDPClient) · [Julia](https://github.com/opZywl/JuliaVisuals) · [ZAVZ](https://github.com/opZywl/Zavz).
+## Modules on the page
+[`store.ts`](../src/gui/store.ts) keeps the modules that are on, the theme and the open dialog. Turning a module on does two things:
+
+1. Its name goes into `data-mods`, on the `<html>` element. Most effects are only CSS, in the `fx` layer of [`globals.css`](../src/app/globals.css).
+2. If the module needs code, its function in [`runners.ts`](../src/gui/runners.ts) runs, and returns how to undo it.
+
+The ClickGUI with every module, the search and SnakeGame are separate files, downloaded shortly after the page opens.
+
+A small script in the `<head>` applies the saved modules and theme before the first paint, so the page never flashes in the wrong colors.
+
+To add a module to the page, put its name in [`live.ts`](../src/gui/live.ts), write what it does under `here` in [`common.ts`](../src/messages/en/common.ts) in the five languages, and add its CSS or its function.
+
+## Themes
+The 67 pairs of colors come from the client. From each pair, [`theme.ts`](../src/lib/theme.ts) derives the button shade, the text that goes on it and the accent for text on dark and light backgrounds, always with enough contrast to read.
+
+## Client data
+```bash
+npm run sync:client -- ../FDPClient
+```
+
+The script reads the Kotlin source and the language files of a [FDPClient](https://github.com/SkidderMC/FDPClient) checkout and rewrites `src/data`. Texts that the client gets wrong, or doesn't translate, live in [`corrections.json`](../src/data/descriptions/corrections.json) and always win.
+
+## Languages
+- English has no prefix. On an English address, the page checks the saved language or the browser's and swaps the texts before showing them. The address of a translated page always wins.
+- `?lang=pt` still works for old links.
+- Every page has its own canonical address and points to its translations.
+
+## Outside data
+| Data | From | When |
+|---|---|---|
+| Stars, forks, commits, people and downloads | GitHub API | On each deploy, with the last known numbers as a fallback |
+| Forge, Inject and Julia builds, with SHA-256 | lucas-lima.xyz | In the browser, when the page opens |
+| Changelog and known issues | [`public/database`](../public/database), the same files that the client reads | On each deploy |
+
+[Workspace](WORKSPACE.md) · [Build and deployment](../BUILD.md) · [Contributing](CONTRIBUTING.md)

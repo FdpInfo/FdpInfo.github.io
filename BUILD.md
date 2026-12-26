@@ -1,23 +1,22 @@
 # Build and deployment
-
-Use Node.js 22 from [`.nvmrc`](.nvmrc) and install the locked dependencies.
-
 ```bash
 npm ci
+npm run check:messages
 npm run build
 npm run check:assets
 ```
 
-The build compiles TypeScript and exports the website to `out/`. Serve that directory with a static HTTP server to preview the published output locally. [Workspace setup](docs/WORKSPACE.md).
+The build checks the types and exports the website to `out/`. To see the result as it will be published, serve that folder with any static server, for example `npx serve out`.
 
 ## GitHub Actions
-
 | Event | Result |
-| --- | --- |
-| Pull request to `main` | Builds the site and checks the exported asset paths. |
-| Push to `main` | Runs the same checks, uploads the Pages artifact, and deploys it. |
-| Manual run | Builds the selected branch. Feature branches produce the downloadable `fdpinfo-preview` artifact, and `main` also deploys. |
+|---|---|
+| Pull request to `main` | Checks the translations, builds the site and looks for broken files |
+| Push to `main` | Does the same and publishes to GitHub Pages |
+| Manual run | Builds the chosen branch. Outside `main`, the site becomes a file to download, `fdpinfo-preview` |
 
-The repository's Pages source is **GitHub Actions**. The workflow derives `NEXT_PUBLIC_BASE_PATH` from the repository name and `public/CNAME`. User and organization Pages sites and custom domains use the root path. Other project sites use the repository name as a prefix.
+The build asks GitHub for the numbers of FDPClient with the token of the workflow itself. There is no secret to set up.
 
-[Workflow definition](.github/workflows/deploy.yml) · [Workflow runs](https://github.com/FdpInfo/FdpInfo.github.io/actions/workflows/deploy.yml) · [Published site](https://fdpinfo.github.io/).
+GitHub Pages has to use **GitHub Actions** as its source, in the repository settings. This repository is published at the root of [fdpinfo.github.io](https://fdpinfo.github.io/). In a fork with another name, the workflow fills in `NEXT_PUBLIC_BASE_PATH` with the name of the repository, and every address follows it.
+
+[Workflow](.github/workflows/deploy.yml) · [Runs](https://github.com/FdpInfo/FdpInfo.github.io/actions/workflows/deploy.yml) · [Workspace](docs/WORKSPACE.md)

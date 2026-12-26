@@ -1,5 +1,11 @@
-# The staff team
+# Team and contacts
+**Lucas Lima (Zywl)** designs, develops and maintains this website. [Website](https://lucas-lima.xyz) · [GitHub](https://github.com/opZywl)
 
-**Lucas Lima (Zywl)** designs and maintains the FdpInfo website. [GitHub](https://github.com/opZywl) · [Website](https://lucas-lima.xyz).
+| Project | Who takes care of it | Where to talk |
+|---|---|---|
+| This website | [opZywl](https://github.com/opZywl) | [Discord](https://discord.gg/3XRFGeqEYD) |
+| [FDPClient](https://github.com/SkidderMC/FDPClient) | [The team and everyone who contributed](https://fdpinfo.github.io/community/) | [Issues](https://github.com/SkidderMC/FDPClient/issues) |
+| [ZAVZ](https://github.com/opZywl/Zavz) | [opZywl](https://github.com/opZywl) | [Issues](https://github.com/opZywl/Zavz/issues) |
+| [Julia](https://github.com/opZywl/JuliaVisuals) | [opZywl](https://github.com/opZywl) | [Issues](https://github.com/opZywl/JuliaVisuals/issues) |
 
-FDPClient and ZAVZ have their own maintainers and issue trackers. The FDP Client community provides a shared point of contact. [FDPClient repository](https://github.com/SkidderMC/FDPClient) · [ZAVZ repository](https://github.com/opZywl/Zavz) · [Community](https://fdpinfo.github.io/community/).
+Need help to install or use the client? The [Discord community](https://discord.gg/3XRFGeqEYD) is the fastest way.
