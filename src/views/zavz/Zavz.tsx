@@ -17,6 +17,7 @@ import {
   ZAVZ_REPO,
 } from "@/lib/links";
 import { useZavz } from "@/lib/zavz";
+import { Demo } from "./demo/Demo";
 import styles from "./Zavz.module.css";
 
 const SCREENS = ["projects", "clients", "watch", "settings"];
@@ -66,10 +67,12 @@ export function Zavz() {
             poster="/media/zavz/demo.webp"
             width={1200}
             height={804}
-            label={text.demo}
+            label={text.video}
           />
         </div>
       </section>
+
+      <Demo />
 
       <section id="features" className="section">
         <div className="wrap">
@@ -130,36 +133,6 @@ export function Zavz() {
       </section>
 
       <FileCheck />
-
-      <section id="install" className="section">
-        <div className="wrap">
-          <h2 className="title">{text.install.title}</h2>
-          <div className={styles.ways}>
-            <div>
-              <h3 className="title--small">{text.install.fdp}</h3>
-              <ol className="steps">
-                {text.install.fdpSteps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-              <p className={styles.links}>
-                <Link href={`${href("/download/")}#inject`}>{text.install.getFdp}</Link>
-              </p>
-            </div>
-            <div>
-              <h3 className="title--small">{text.install.julia}</h3>
-              <ol className="steps">
-                {text.install.juliaSteps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-              <p className={styles.links}>
-                <Link href={`${href("/julia/")}#download`}>{text.install.getJulia}</Link>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <Support product="zavz" />
 

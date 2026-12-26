@@ -92,18 +92,6 @@
   margin-block: 20px 26px;
 }
 
-.ways {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(32px, 5vw, 88px);
-  margin-top: clamp(32px, 4vw, 56px);
-}
-
-.ways ol {
-  margin-top: 18px;
-  border-bottom: 1px solid var(--line);
-}
-
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -155,7 +143,6 @@
 @media (max-width: 860px) {
   .hero,
   .builds,
-  .ways,
   .help {
     grid-template-columns: minmax(0, 1fr);
   }
