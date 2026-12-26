@@ -12,7 +12,7 @@ const download: Messages["download"] = {
   inject: {
     title: "Inject",
     text: "Para Lunar Client 1.8.9 con el juego ya abierto. Solo para Windows, y necesita ZAVZ.",
-    button: "Descargar para ZAVZ",
+    button: "Descargar Inject",
     soon: "Próximamente",
     zavz: "Descargar ZAVZ",
     copy: "Copiar el SHA-256 de la build de Inject",

@@ -152,6 +152,12 @@
   overflow-wrap: anywhere;
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+
 .tip a {
   display: inline-block;
   padding-block: 6px;
@@ -178,5 +184,17 @@
 
   .tip {
     min-height: 190px;
+  }
+}
+
+@media (max-width: 350px) {
+  .bench {
+    grid-template-columns: auto minmax(34px, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .slot,
+  .result {
+    width: 86px;
   }
 }

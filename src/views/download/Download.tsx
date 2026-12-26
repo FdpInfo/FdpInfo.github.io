@@ -8,6 +8,7 @@ import { DownloadIcon } from "@/components/icons";
 import { Panel } from "@/components/Panel";
 import { RedirectToast } from "@/components/RedirectToast";
 import { Scene } from "@/components/Scene";
+import { anchor } from "@/lib/anchors";
 import { FDP_BUILDS } from "@/lib/builds";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import { fill, number } from "@/lib/i18n/format";
@@ -20,7 +21,7 @@ import {
   JAVA_8,
   ZAVZ_ICON,
 } from "@/lib/links";
-import { useBuilds, type BuildState } from "@/lib/useBuilds";
+import { releaseOf, useBuilds, type BuildState } from "@/lib/useBuilds";
 import styles from "./Download.module.css";
 
 const GUIDES = ["#forge", "#inject", "#install", "#install-forge", "#install-inject"];
@@ -30,16 +31,24 @@ function nameOf(state: BuildState): string | null {
   return state.status === "ready" ? state.build.name : null;
 }
 
-type Props = { downloads: number; modules: number; themes: number };
+type Props = { downloads: number; modules: number; themes: number; newest: string };
 
-export function Download({ downloads, modules, themes }: Props) {
+export function Download({ downloads, modules, themes, newest }: Props) {
   const text = useT("download");
+  const { build: common } = useT("common");
   const { locale } = useLocale();
   const href = useHref();
   const { forge, inject } = useBuilds(FDP_BUILDS);
   const soon = inject.status === "ready" && inject.build.channel === "unavailable";
   const injectHref =
     inject.status === "ready" ? inject.build.download : CLIENT_OFFICIAL;
+
+  const news = (state: BuildState) => {
+    const version = releaseOf(state)?.toUpperCase() ?? newest;
+    return (
+      <Link href={href(`/changelogs/#${anchor(version)}`)}>{fill(common.news, { version })}</Link>
+    );
+  };
 
   const forgeFile = nameOf(forge) ?? FILE;
   const commands = {
@@ -64,9 +73,10 @@ export function Download({ downloads, modules, themes }: Props) {
                 <DownloadIcon size={24} />
                 {text.forge.button}
               </a>
-              <a className={styles.how} href="#install-forge">
-                {text.steps}
-              </a>
+              <p className={styles.how}>
+                <a href="#install-forge">{text.steps}</a>
+                {news(forge)}
+              </p>
               <BuildInfo
                 state={forge}
                 copy={text.forge.copy}
@@ -86,9 +96,11 @@ export function Download({ downloads, modules, themes }: Props) {
                   {text.inject.button}
                 </a>
               )}
-              <a className={styles.how} href="#install-inject">
-                {text.steps}
-              </a>
+              <p className={styles.how}>
+                <Link href={href("/zavz/#download")}>{text.inject.zavz}</Link>
+                <a href="#install-inject">{text.steps}</a>
+                {news(inject)}
+              </p>
               <BuildInfo
                 state={inject}
                 copy={text.inject.copy}
@@ -128,7 +140,7 @@ export function Download({ downloads, modules, themes }: Props) {
                 ))}
               </ol>
               <p className={styles.links}>
-                <Link href={href("/zavz/")}>{text.install.zavz}</Link>
+                <Link href={href("/zavz/#download")}>{text.install.zavz}</Link>
                 <a href={CLIENT_LUNAR_GUIDE}>{text.install.guide}</a>
               </p>
             </div>

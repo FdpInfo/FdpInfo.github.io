@@ -40,7 +40,6 @@ const zavz: Messages["zavz"] = {
     button: "下载便携版",
     copy: "复制便携版的 SHA-256",
   },
-  release: "GitHub 上的版本说明",
   install: {
     title: "使用方法",
     fdp: "搭配 FDP Client",
@@ -93,7 +92,7 @@ const zavz: Messages["zavz"] = {
       {
         question: "杀毒软件拦截了 ZAVZ",
         answer:
-          "恶意软件会使用类似的技术，所以注入器经常被误报。ZAVZ 的源代码是公开的，本页也列出了每个文件的 SHA-256，你可以核对自己下载的是不是原版。",
+          "恶意软件会使用类似的技术，所以注入器经常被误报。ZAVZ 的[源代码](zavz)是公开的，本页也列出了每个文件的 SHA-256，你可以[核对自己下载的是不是原版](/zavz/#check)。",
       },
       {
         question: "列表里没有游戏",
@@ -107,7 +106,7 @@ const zavz: Messages["zavz"] = {
       {
         question: "我用的是 macOS 或 Linux",
         answer:
-          "ZAVZ 需要 Windows。其他系统请使用 FDP Client 的 Forge 版，或把 Julia 的 .jar 放入 mods 文件夹。",
+          "ZAVZ 需要 Windows。其他系统请使用 [FDP Client 的 Forge 版](/download/#forge)，或[把 Julia 的 .jar 放入 mods 文件夹](/julia/#install)。",
       },
       {
         question: "会被封号吗？",
@@ -115,7 +114,7 @@ const zavz: Messages["zavz"] = {
       },
     ],
     bug: "报告 Bug",
-    community: "向 FDP 社区求助",
+    community: "去 Discord 提问",
     source: "源代码",
     official: "官方页面",
   },

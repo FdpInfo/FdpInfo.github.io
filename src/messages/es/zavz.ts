@@ -43,7 +43,6 @@ const zavz: Messages["zavz"] = {
     button: "Descargar versión portátil",
     copy: "Copiar el SHA-256 de la versión portátil",
   },
-  release: "Notas de la versión en GitHub",
   install: {
     title: "Cómo se usa",
     fdp: "Con FDP Client",
@@ -96,7 +95,7 @@ const zavz: Messages["zavz"] = {
       {
         question: "Mi antivirus bloquea ZAVZ",
         answer:
-          "Los inyectores suelen marcarse porque el malware usa técnicas parecidas. El código fuente es público y el SHA-256 de cada archivo está en esta página, así que puedes comprobar que el tuyo es el original.",
+          "Los inyectores suelen marcarse porque el malware usa técnicas parecidas. El [código fuente](zavz) es público y el SHA-256 de cada archivo está en esta página, así que puedes [comprobar que el tuyo es el original](/zavz/#check).",
       },
       {
         question: "El juego no aparece en la lista",
@@ -111,7 +110,7 @@ const zavz: Messages["zavz"] = {
       {
         question: "Uso macOS o Linux",
         answer:
-          "ZAVZ necesita Windows. En otros sistemas, usa la build de Forge de FDP Client o pon el .jar de Julia en la carpeta mods.",
+          "ZAVZ necesita Windows. En otros sistemas, usa la [build de Forge de FDP Client](/download/#forge) o [pon el .jar de Julia](/julia/#install) en la carpeta mods.",
       },
       {
         question: "¿Pueden banearme?",
@@ -120,7 +119,7 @@ const zavz: Messages["zavz"] = {
       },
     ],
     bug: "Reportar un bug",
-    community: "Pedir ayuda a la comunidad de FDP",
+    community: "Preguntar en Discord",
     source: "Código fuente",
     official: "Página oficial",
   },

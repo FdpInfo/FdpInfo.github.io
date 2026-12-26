@@ -34,7 +34,7 @@ const privacy: Messages["privacy"] = {
         "Direito de restringir o tratamento: Você tem o direito de solicitar que limitemos o tratamento dos seus dados pessoais em determinadas circunstâncias.",
         "Direito à portabilidade dos dados: Você tem o direito de solicitar uma cópia dos seus dados pessoais em um formato estruturado e legível por máquina.",
         "Direito de oposição: Você tem o direito de se opor ao tratamento dos seus dados pessoais em determinadas circunstâncias.",
-        "Se você desejar exercer qualquer um desses direitos ou tiver alguma dúvida sobre como tratamos os seus dados pessoais, entre em contato conosco pela nossa comunidade no Discord. Responderemos à sua solicitação dentro de um prazo razoável e em conformidade com as leis de proteção de dados aplicáveis.",
+        "Se você desejar exercer qualquer um desses direitos ou tiver alguma dúvida sobre como tratamos os seus dados pessoais, entre em contato conosco pela nossa [comunidade no Discord](discord). Responderemos à sua solicitação dentro de um prazo razoável e em conformidade com as leis de proteção de dados aplicáveis.",
       ],
     },
     {
@@ -52,7 +52,7 @@ const privacy: Messages["privacy"] = {
     {
       heading: "Fale Conosco",
       body: [
-        "Se você tiver alguma dúvida ou preocupação sobre esta Política de Privacidade ou sobre as nossas práticas de dados, entre em contato conosco pela nossa comunidade no Discord. Estamos comprometidos em atender a quaisquer dúvidas ou preocupações que você possa ter em relação aos seus direitos de privacidade e proteção de dados.",
+        "Se você tiver alguma dúvida ou preocupação sobre esta Política de Privacidade ou sobre as nossas práticas de dados, entre em contato conosco pela nossa [comunidade no Discord](discord). Estamos comprometidos em atender a quaisquer dúvidas ou preocupações que você possa ter em relação aos seus direitos de privacidade e proteção de dados.",
         "Ao usar o site ou o mod do FDP, você reconhece que leu e compreendeu esta Política de Privacidade e consente com a coleta, o uso e a divulgação das suas informações conforme aqui descrito.",
       ],
     },

@@ -23,6 +23,7 @@ function flatten(value, path) {
 }
 
 const fields = (text) => (text.match(/\{\w+\}/g) ?? []).sort().join(" ");
+const links = (text) => [...text.matchAll(/\[[^\]]+\]\(([^)\s]+)\)/g)].map(([, target]) => target).sort().join(" ");
 const problems = [];
 
 for (const file of readdirSync(join(MESSAGES, "en"))) {
@@ -40,6 +41,7 @@ for (const file of readdirSync(join(MESSAGES, "en"))) {
       if (other === undefined) problems.push(`${locale}: ${path} is missing`);
       else if ((text && !other.trim()) || other !== other.trim()) problems.push(`${locale}: ${path} is empty or has extra spaces`);
       else if (fields(other) !== fields(text)) problems.push(`${locale}: ${path} should have ${fields(text) || "no fields"}`);
+      else if (links(other) !== links(text)) problems.push(`${locale}: ${path} should link to ${links(text) || "nothing"}`);
       else if (other === text && text.length > LONG && !ORIGINAL.test(path)) problems.push(`${locale}: ${path} is still in English`);
     }
     for (const path of translated.keys()) {

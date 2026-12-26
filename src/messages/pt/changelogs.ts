@@ -25,6 +25,8 @@ const changelogs: Messages["changelogs"] = {
     report: "Reportar um bug",
   },
   releases: "Releases no GitHub",
+  download: "Baixar esta versão",
+  github: "Ver no GitHub",
   original: "As notas são publicadas em inglês, do jeito que a equipe escreve.",
 };
 

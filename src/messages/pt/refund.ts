@@ -32,7 +32,7 @@ const refund: Messages["refund"] = {
     {
       heading: "5. Como solicitar um reembolso",
       body: [
-        "Para solicitar um reembolso, abra um ticket em nossa comunidade no Discord. Por favor, inclua o e-mail usado na doação, a data e o valor aproximados, o método de pagamento e o ID da transação ou do pedido, se disponível. Fornecer informações precisas nos ajuda a verificar e processar sua solicitação rapidamente.",
+        "Para solicitar um reembolso, abra um ticket em nossa [comunidade no Discord](discord). Por favor, inclua o e-mail usado na doação, a data e o valor aproximados, o método de pagamento e o ID da transação ou do pedido, se disponível. Fornecer informações precisas nos ajuda a verificar e processar sua solicitação rapidamente.",
       ],
     },
     {
@@ -62,7 +62,7 @@ const refund: Messages["refund"] = {
     {
       heading: "10. Contato",
       body: [
-        "Se você tiver alguma dúvida sobre esta Política de Reembolso, entre em contato conosco por meio da nossa comunidade no Discord. Ao fazer uma doação, você reconhece que leu e compreendeu esta Política de Reembolso.",
+        "Se você tiver alguma dúvida sobre esta Política de Reembolso, entre em contato conosco por meio da nossa [comunidade no Discord](discord). Ao fazer uma doação, você reconhece que leu e compreendeu esta Política de Reembolso.",
       ],
     },
   ],

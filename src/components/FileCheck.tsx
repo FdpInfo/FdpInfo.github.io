@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { calm } from "@/gui/store";
+import { anchor } from "@/lib/anchors";
 import { asset } from "@/lib/asset";
-import { useLocale, useT } from "@/lib/i18n/client";
+import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import { date, fill, megabytes } from "@/lib/i18n/format";
 import { findFile, hashFile, type KnownFile } from "@/lib/known";
 import { PRODUCTS } from "@/lib/products";
@@ -25,6 +27,8 @@ const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 export function FileCheck({ children }: { children?: ReactNode }) {
   const text = useT("check");
+  const { build: common } = useT("common");
+  const href = useHref();
   const { locale } = useLocale();
   const [state, setState] = useState<State>({ step: "idle" });
   const [over, setOver] = useState(false);
@@ -83,6 +87,7 @@ export function FileCheck({ children }: { children?: ReactNode }) {
   const { step } = state;
   const found = step === "known" ? state.file : null;
   const product = found ? PRODUCTS[found.product] : null;
+  const version = found?.version && (found.product !== "fdp" || /^b\d/i.test(found.version)) ? found.version : null;
   const part = step === "reading" ? state.part : found ? 1 : 0;
   const values = {
     name: "name" in state ? state.name : "",
@@ -136,7 +141,14 @@ export function FileCheck({ children }: { children?: ReactNode }) {
                 {state.hash}
               </p>
             ) : null}
-            {found ? <a href={found.url}>{text.open}</a> : null}
+            {found && product ? (
+              <p className={styles.links}>
+                {version ? (
+                  <Link href={href(`${product.changelog}#${anchor(version)}`)}>{fill(common.news, { version })}</Link>
+                ) : null}
+                <a href={found.url}>{text.open}</a>
+              </p>
+            ) : null}
           </div>
         </div>
       </div>

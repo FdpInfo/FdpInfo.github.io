@@ -23,6 +23,8 @@ const changelogs = {
     report: "Report a bug",
   },
   releases: "Releases on GitHub",
+  download: "Download this version",
+  github: "See it on GitHub",
   original: "Entries are published in English, the way the team writes them.",
 };
 

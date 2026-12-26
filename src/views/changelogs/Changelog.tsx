@@ -5,6 +5,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Scene } from "@/components/Scene";
 import { SearchField } from "@/components/SearchField";
 import { Support } from "@/components/Support";
+import { anchor } from "@/lib/anchors";
 import { asset } from "@/lib/asset";
 import type { ChangeType, Version } from "@/lib/changelog";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
@@ -46,13 +47,31 @@ function select(versions: Version[], filter: Filter, query: string): Version[] {
     .filter(({ count }) => count);
 }
 
+export type Sources = Record<string, { href: string; own: boolean }>;
+
 type Props = {
   product: ProductKey;
   versions: Version[];
+  sources: Sources;
   issues?: { version: string; items: string[] };
 };
 
-export function Changelog({ product, versions, issues }: Props) {
+function Source({ source }: { source?: Sources[string] }) {
+  const text = useT("changelogs");
+  const href = useHref();
+  if (!source) return null;
+  return (
+    <p className={styles.source}>
+      {source.own ? (
+        <Link href={href(source.href)}>{text.download}</Link>
+      ) : (
+        <a href={source.href}>{text.github}</a>
+      )}
+    </p>
+  );
+}
+
+export function Changelog({ product, versions, sources, issues }: Props) {
   const { name: owner, bug, releases } = PRODUCTS[product];
   const own = product !== "fdp";
   const href = useHref();
@@ -74,7 +93,10 @@ export function Changelog({ product, versions, issues }: Props) {
   useEffect(() => {
     const open = () => {
       const target = document.getElementById(window.location.hash.slice(1));
-      if (target instanceof HTMLDetailsElement) target.open = true;
+      const version = target?.closest("details");
+      if (!target || !version || version.open) return;
+      version.open = true;
+      target.scrollIntoView();
     };
     open();
     window.addEventListener("hashchange", open);
@@ -127,7 +149,7 @@ export function Changelog({ product, versions, issues }: Props) {
       <div className={`wrap ${styles.layout}`}>
         <nav className={styles.rail} aria-label={text.versions}>
           {shown.map(({ name }) => (
-            <a key={name} href={`#${name.toLowerCase()}`}>
+            <a key={name} href={`#${anchor(name)}`}>
               {name}
             </a>
           ))}
@@ -141,7 +163,7 @@ export function Changelog({ product, versions, issues }: Props) {
           {shown.map(({ name, note, count, groups }) => (
             <details
               key={`${name}-${filtered}`}
-              id={name.toLowerCase()}
+              id={anchor(name)}
               open={filtered || versions.findIndex((version) => version.name === name) < OPEN}
             >
               <summary>
@@ -149,8 +171,14 @@ export function Changelog({ product, versions, issues }: Props) {
                 <span translate="no">{note}</span>
                 <span>{fill(text.count, { count: number(count, locale) })}</span>
               </summary>
+              <Source source={sources[anchor(name)]} />
               {groups.map(({ title, items }, index) => (
-                <div key={index} className={styles.group} lang="en">
+                <div
+                  key={index}
+                  id={title ? anchor(name, title) : undefined}
+                  className={styles.group}
+                  lang="en"
+                >
                   {title ? <h3>{title}</h3> : null}
                   <ul role="list">
                     {items.map((item, position) => (

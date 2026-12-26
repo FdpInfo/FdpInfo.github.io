@@ -11,6 +11,7 @@ import styles from "./Install.module.css";
 
 export function Install() {
   const { install } = useT("home");
+  const { targets } = useT("common");
   const href = useHref();
   const image = useRef<HTMLImageElement>(null);
   return (
@@ -49,7 +50,7 @@ export function Install() {
               <Link className="btn" href={href("/download/#inject")}>
                 {install.inject.button}
               </Link>
-              <Link className="btn btn--plain" href={href("/zavz/")}>
+              <Link className="btn btn--plain" href={href("/zavz/#download")}>
                 {install.inject.zavz}
               </Link>
             </div>
@@ -58,6 +59,9 @@ export function Install() {
         <p className={styles.guide}>
           <Link className="link" href={href("/download/#install")}>
             {install.guide}
+          </Link>
+          <Link className="link" href={href("/download/#check")}>
+            {targets.check}
           </Link>
         </p>
       </div>

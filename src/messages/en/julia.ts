@@ -101,11 +101,12 @@ const julia = {
       {
         question: "ZAVZ shows an error",
         answer:
-          "Copy the exact message and note your Lunar Client, ZAVZ and Julia versions. Send them with your bug report.",
+          "Copy the exact message and note your Lunar Client, ZAVZ and Julia versions. Send them with a [bug report for ZAVZ](zavzBug).",
       },
     ],
     bug: "Report a bug",
-    community: "Get help from the FDP community",
+    community: "Ask on Discord",
+    source: "Source code",
     official: "Official page",
   },
   legal:

@@ -25,6 +25,8 @@ const changelogs: Messages["changelogs"] = {
     report: "Сообщить об ошибке",
   },
   releases: "Релизы на GitHub",
+  download: "Скачать эту версию",
+  github: "Открыть на GitHub",
   original: "Записи публикуются на английском, как их пишет команда.",
 };
 

@@ -193,6 +193,12 @@
   margin-left: auto;
 }
 
+.source {
+  margin-top: -8px;
+  padding-bottom: 14px;
+  font-weight: 600;
+}
+
 .group {
   padding-bottom: 26px;
 }
@@ -254,7 +260,7 @@
   color: var(--ink);
 }
 
-.versions :is(details, section) {
+.versions :is(details, section, .group) {
   scroll-margin-top: 140px;
 }
 
@@ -278,7 +284,7 @@
     display: none;
   }
 
-  .versions :is(details, section) {
+  .versions :is(details, section, .group) {
     scroll-margin-top: 200px;
   }
 }

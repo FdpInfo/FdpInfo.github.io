@@ -41,7 +41,6 @@ const zavz = {
     button: "Download portable",
     copy: "Copy the SHA-256 of the portable version",
   },
-  release: "Release notes on GitHub",
   install: {
     title: "How to use it",
     fdp: "With FDP Client",
@@ -94,7 +93,7 @@ const zavz = {
       {
         question: "My antivirus blocks ZAVZ",
         answer:
-          "Injectors are often flagged because malware uses similar techniques. The source code is public, and the SHA-256 of each file is on this page, so you can check that yours is the original.",
+          "Injectors are often flagged because malware uses similar techniques. The [source code](zavz) is public, and the SHA-256 of each file is on this page, so you can [check that yours is the original](/zavz/#check).",
       },
       {
         question: "The game is not in the list",
@@ -109,7 +108,7 @@ const zavz = {
       {
         question: "I use macOS or Linux",
         answer:
-          "ZAVZ needs Windows. On other systems, use the Forge build of FDP Client or put the Julia .jar in the mods folder.",
+          "ZAVZ needs Windows. On other systems, use the [Forge build of FDP Client](/download/#forge) or [put the Julia .jar](/julia/#install) in the mods folder.",
       },
       {
         question: "Can I be banned?",
@@ -118,7 +117,7 @@ const zavz = {
       },
     ],
     bug: "Report a bug",
-    community: "Get help from the FDP community",
+    community: "Ask on Discord",
     source: "Source code",
     official: "Official page",
   },

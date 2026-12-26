@@ -77,7 +77,12 @@ export function Catalogue({ about: first, commit }: { about: Descriptions; commi
           <SearchField label={text.search} clear={text.clear} value={search} onChange={setSearch} />
           <nav aria-label={text.categories}>
             {groups.map(({ category, modules }) => (
-              <a key={category} href={`#${category}`} data-empty={!modules.length || undefined}>
+              <a
+                key={category}
+                href={modules.length ? `#${category}` : undefined}
+                aria-disabled={!modules.length || undefined}
+                data-empty={!modules.length || undefined}
+              >
                 <CategoryIcon category={category} />
                 {categories[category]}
                 <span>{modules.length}</span>

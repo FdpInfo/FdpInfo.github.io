@@ -32,7 +32,7 @@ const privacy = {
         "Right to restrict processing: You have the right to request that we limit the processing of your personal data under certain circumstances.",
         "Right to data portability: You have the right to request a copy of your personal data in a structured, machine-readable format.",
         "Right to object: You have the right to object to the processing of your personal data under certain circumstances.",
-        "If you would like to exercise any of these rights or have any questions about how we process your personal data, please contact us through our Discord community. We will respond to your request within a reasonable timeframe and in accordance with applicable data protection laws.",
+        "If you would like to exercise any of these rights or have any questions about how we process your personal data, please contact us through our [Discord community](discord). We will respond to your request within a reasonable timeframe and in accordance with applicable data protection laws.",
       ],
     },
     {
@@ -50,7 +50,7 @@ const privacy = {
     {
       heading: "Contact Us",
       body: [
-        "If you have any questions or concerns about this Privacy Policy or our data practices, please contact us through our Discord community. We are committed to addressing any inquiries or concerns you may have regarding your privacy and data protection rights.",
+        "If you have any questions or concerns about this Privacy Policy or our data practices, please contact us through our [Discord community](discord). We are committed to addressing any inquiries or concerns you may have regarding your privacy and data protection rights.",
         "By using the FDP website or mod, you acknowledge that you have read and understood this Privacy Policy and consent to the collection, use, and disclosure of your information as described herein.",
       ],
     },

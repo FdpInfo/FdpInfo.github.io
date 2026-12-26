@@ -33,7 +33,7 @@ const home: Messages["home"] = {
       button: "Baixar build Inject",
       zavz: "Baixar ZAVZ",
     },
-    guide: "Guia completo e checksums",
+    guide: "Guia completo",
   },
   themes: {
     title: "{count} temas",
@@ -74,6 +74,7 @@ const home: Messages["home"] = {
     title: "Novidades da {version}",
     lead: "{count} mudanças até agora e {total} desde a B4.",
     all: "Ler o changelog",
+    get: "Baixar esta build",
   },
   julia: {
     title: "Só veio pelo visual?",
@@ -98,12 +99,12 @@ const home: Messages["home"] = {
       {
         question: "Em quais versões ele funciona?",
         answer:
-          "Minecraft 1.8.9. Use a build Forge com o Forge 1.8.9, ou a build Inject com o ZAVZ no Lunar Client 1.8.9.",
+          "Minecraft 1.8.9. Use a [build Forge](/download/#forge) com o Forge 1.8.9, ou a [build Inject](/download/#inject) com o [ZAVZ](/zavz/) no Lunar Client 1.8.9.",
       },
       {
         question: "É grátis mesmo?",
         answer:
-          "Sim. Não existe versão paga, e o código-fonte completo está no GitHub.",
+          "Sim. Não existe versão paga, e o código-fonte completo está [no GitHub](fdp).",
       },
       {
         question: "Posso tomar ban por usar?",
@@ -113,7 +114,7 @@ const home: Messages["home"] = {
       {
         question: "Meu antivírus reclama do ZAVZ. É normal?",
         answer:
-          "Injetores costumam ser marcados como vírus porque malwares usam técnicas parecidas. O código-fonte do ZAVZ e do FDP Client é público, e toda build daqui vem com o SHA-256 para você conferir o arquivo que baixou.",
+          "Injetores costumam ser marcados como vírus porque malwares usam técnicas parecidas. O código-fonte do ZAVZ e do FDP Client é público, e toda build daqui vem com o SHA-256 para você [conferir o arquivo que baixou](/download/#check).",
       },
       {
         question: "Como abro o menu no jogo?",

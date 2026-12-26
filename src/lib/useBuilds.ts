@@ -6,6 +6,15 @@ import {
   type BuildSource,
 } from "@/lib/builds";
 
+const TAG = /\/releases\/tag\/([^/?#]+)$/;
+const IN_NAME = /-(b\d+|v\d[\d.]*\d)(?=[.-])/i;
+
+export function releaseOf(state: BuildState): string | null {
+  if (state.status !== "ready" || state.build.channel !== "release") return null;
+  const { sourceUrl, name } = state.build;
+  return sourceUrl?.match(TAG)?.[1] ?? name?.match(IN_NAME)?.[1] ?? null;
+}
+
 export type BuildState =
   | { status: "loading" }
   | { status: "error" }

@@ -1,3 +1,4 @@
+import { getChangelog } from "@/lib/changelog";
 import { MODULES, THEMES } from "@/lib/client-data";
 import { PageMessages } from "@/lib/i18n/client";
 import type { Locale } from "@/lib/i18n/config";
@@ -12,7 +13,12 @@ export async function DownloadView({ locale }: { locale: Locale }) {
   ]);
   return (
     <PageMessages messages={{ download, check }}>
-      <Download downloads={stats.downloads} modules={MODULES.length} themes={THEMES.length} />
+      <Download
+        downloads={stats.downloads}
+        modules={MODULES.length}
+        themes={THEMES.length}
+        newest={getChangelog()[0].name}
+      />
     </PageMessages>
   );
 }

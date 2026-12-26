@@ -27,9 +27,17 @@
 }
 
 .how {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
   align-self: center;
-  padding: 14px 10px;
+  justify-content: center;
+  padding-block: 8px;
   font-weight: 600;
+}
+
+.how a {
+  padding-block: 6px;
 }
 
 .count {

@@ -31,7 +31,7 @@ const home = {
       button: "Get the Inject build",
       zavz: "Download ZAVZ",
     },
-    guide: "Full guide and checksums",
+    guide: "Full guide",
   },
   themes: {
     title: "{count} themes",
@@ -72,6 +72,7 @@ const home = {
     title: "New in {version}",
     lead: "{count} changes so far, and {total} since B4.",
     all: "Read the changelog",
+    get: "Get this build",
   },
   julia: {
     title: "Only here for the looks?",
@@ -96,12 +97,12 @@ const home = {
       {
         question: "Which versions does it run on?",
         answer:
-          "Minecraft 1.8.9. Use the Forge build with Forge 1.8.9, or the Inject build with ZAVZ on Lunar Client 1.8.9.",
+          "Minecraft 1.8.9. Use the [Forge build](/download/#forge) with Forge 1.8.9, or the [Inject build](/download/#inject) with [ZAVZ](/zavz/) on Lunar Client 1.8.9.",
       },
       {
         question: "Is it really free?",
         answer:
-          "Yes. There is no paid version, and the full source code is on GitHub.",
+          "Yes. There is no paid version, and the full source code is [on GitHub](fdp).",
       },
       {
         question: "Can I be banned for using it?",
@@ -111,7 +112,7 @@ const home = {
       {
         question: "My antivirus complains about ZAVZ. Is that normal?",
         answer:
-          "Injectors are often flagged because malware uses similar techniques. The source code of ZAVZ and FDP Client is public, and every build here comes with its SHA-256 so you can check the file you downloaded.",
+          "Injectors are often flagged because malware uses similar techniques. The source code of ZAVZ and FDP Client is public, and every build here comes with its SHA-256 so you can [check the file you downloaded](/download/#check).",
       },
       {
         question: "How do I open the menu in the game?",

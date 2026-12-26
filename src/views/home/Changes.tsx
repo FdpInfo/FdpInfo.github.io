@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { anchor } from "@/lib/anchors";
 import type { ChangeType } from "@/lib/changelog";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import { fill, number } from "@/lib/i18n/format";
@@ -29,8 +30,11 @@ export function Changes({ teaser }: { teaser: Teaser }) {
             })}
           </p>
           <div className="actions">
-            <Link className="btn" href={href("/changelogs/")}>
+            <Link className="btn" href={href(`/changelogs/#${anchor(teaser.version)}`)}>
               {changes.all}
+            </Link>
+            <Link className="btn btn--plain" href={href("/download/")}>
+              {changes.get}
             </Link>
           </div>
         </div>
@@ -38,7 +42,9 @@ export function Changes({ teaser }: { teaser: Teaser }) {
           {teaser.groups.map(({ title, count, first }) => (
             <li key={title}>
               <h3>
-                {title} <span>{count}</span>
+                <Link href={href(`/changelogs/#${anchor(teaser.version, title)}`)}>
+                  {title} <span>{count}</span>
+                </Link>
               </h3>
               <p>{first}</p>
             </li>

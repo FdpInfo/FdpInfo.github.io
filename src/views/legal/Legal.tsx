@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Rich } from "@/components/Rich";
 import { useHref, useT } from "@/lib/i18n/client";
 import type { LegalDocument } from "@/messages";
 import styles from "./Legal.module.css";
@@ -29,7 +30,9 @@ export function Legal({ name }: { name: LegalName }) {
           <section key={heading}>
             <h2>{heading}</h2>
             {body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>
+                <Rich text={paragraph} />
+              </p>
             ))}
           </section>
         ))}

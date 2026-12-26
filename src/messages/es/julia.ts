@@ -103,11 +103,12 @@ const julia: Messages["julia"] = {
       {
         question: "ZAVZ muestra un error",
         answer:
-          "Copia el mensaje exacto y anota las versiones de Lunar Client, ZAVZ y Julia. Envíalo todo al reportar el bug.",
+          "Copia el mensaje exacto y anota las versiones de Lunar Client, ZAVZ y Julia. Envíalo todo en un [reporte de bug de ZAVZ](zavzBug).",
       },
     ],
     bug: "Reportar un bug",
-    community: "Pedir ayuda en la comunidad de FDP",
+    community: "Preguntar en Discord",
+    source: "Código fuente",
     official: "Página oficial",
   },
   legal:

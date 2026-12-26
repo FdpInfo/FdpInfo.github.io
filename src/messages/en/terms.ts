@@ -72,7 +72,7 @@ const terms = {
     {
       heading: "12. Governing Law & Contact",
       body: [
-        "These Terms are governed by the applicable laws of your place of residence to the extent required by mandatory consumer-protection rules, and otherwise without regard to conflict-of-law principles. If you have any questions about these Terms, please contact us through our community on Discord. By using the FDP website or software, you acknowledge that you have read and understood these Terms & Conditions and agree to be bound by them.",
+        "These Terms are governed by the applicable laws of your place of residence to the extent required by mandatory consumer-protection rules, and otherwise without regard to conflict-of-law principles. If you have any questions about these Terms, please contact us through our [community on Discord](discord). By using the FDP website or software, you acknowledge that you have read and understood these Terms & Conditions and agree to be bound by them.",
       ],
     },
   ],

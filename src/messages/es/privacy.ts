@@ -34,7 +34,7 @@ const privacy: Messages["privacy"] = {
         "Derecho a restringir el tratamiento: Tienes derecho a solicitar que limitemos el tratamiento de tus datos personales en determinadas circunstancias.",
         "Derecho a la portabilidad de los datos: Tienes derecho a solicitar una copia de tus datos personales en un formato estructurado y legible por máquina.",
         "Derecho de oposición: Tienes derecho a oponerte al tratamiento de tus datos personales en determinadas circunstancias.",
-        "Si deseas ejercer alguno de estos derechos o tienes preguntas sobre cómo tratamos tus datos personales, contáctanos a través de nuestra comunidad de Discord. Responderemos a tu solicitud dentro de un plazo razonable y de conformidad con las leyes de protección de datos aplicables.",
+        "Si deseas ejercer alguno de estos derechos o tienes preguntas sobre cómo tratamos tus datos personales, contáctanos a través de nuestra [comunidad de Discord](discord). Responderemos a tu solicitud dentro de un plazo razonable y de conformidad con las leyes de protección de datos aplicables.",
       ],
     },
     {
@@ -52,7 +52,7 @@ const privacy: Messages["privacy"] = {
     {
       heading: "Contáctanos",
       body: [
-        "Si tienes alguna pregunta o inquietud sobre esta Política de Privacidad o nuestras prácticas de datos, contáctanos a través de nuestra comunidad de Discord. Nos comprometemos a atender cualquier consulta o inquietud que puedas tener respecto a tus derechos de privacidad y protección de datos.",
+        "Si tienes alguna pregunta o inquietud sobre esta Política de Privacidad o nuestras prácticas de datos, contáctanos a través de nuestra [comunidad de Discord](discord). Nos comprometemos a atender cualquier consulta o inquietud que puedas tener respecto a tus derechos de privacidad y protección de datos.",
         "Al usar el sitio web o el mod de FDP, reconoces que has leído y comprendido esta Política de Privacidad y consientes la recopilación, el uso y la divulgación de tu información tal como se describe en el presente documento.",
       ],
     },

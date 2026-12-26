@@ -30,7 +30,7 @@ const refund = {
     {
       heading: "5. How to Request a Refund",
       body: [
-        "To request a refund, open a ticket in our Discord community. Please include the email used for the donation, the approximate date and amount, the payment method, and the transaction or order ID if available. Providing accurate information helps us verify and process your request quickly.",
+        "To request a refund, open a ticket in our [Discord community](discord). Please include the email used for the donation, the approximate date and amount, the payment method, and the transaction or order ID if available. Providing accurate information helps us verify and process your request quickly.",
       ],
     },
     {
@@ -60,7 +60,7 @@ const refund = {
     {
       heading: "10. Contact",
       body: [
-        "If you have any questions about this Refund Policy, please contact us through our Discord community. By making a donation, you acknowledge that you have read and understood this Refund Policy.",
+        "If you have any questions about this Refund Policy, please contact us through our [Discord community](discord). By making a donation, you acknowledge that you have read and understood this Refund Policy.",
       ],
     },
   ],

@@ -33,7 +33,7 @@ const home: Messages["home"] = {
       button: "获取 Inject 版",
       zavz: "下载 ZAVZ",
     },
-    guide: "完整指南和校验值",
+    guide: "完整指南",
   },
   themes: {
     title: "{count} 款主题",
@@ -74,6 +74,7 @@ const home: Messages["home"] = {
     title: "{version} 新内容",
     lead: "目前已有 {count} 项改动，自 B4 以来共 {total} 项。",
     all: "查看更新日志",
+    get: "下载这个版本",
   },
   julia: {
     title: "只图好看？",
@@ -98,11 +99,11 @@ const home: Messages["home"] = {
       {
         question: "支持哪些版本？",
         answer:
-          "Minecraft 1.8.9。Forge 1.8.9 用 Forge 版；Lunar Client 1.8.9 配合 ZAVZ 使用 Inject 版。",
+          "Minecraft 1.8.9。Forge 1.8.9 用 [Forge 版](/download/#forge)；Lunar Client 1.8.9 配合 [ZAVZ](/zavz/) 使用 [Inject 版](/download/#inject)。",
       },
       {
         question: "真的免费吗？",
-        answer: "是的。没有付费版，完整的源代码就在 GitHub 上。",
+        answer: "是的。没有付费版，完整的源代码就[在 GitHub 上](fdp)。",
       },
       {
         question: "用了会被封号吗？",
@@ -112,7 +113,7 @@ const home: Messages["home"] = {
       {
         question: "杀毒软件对 ZAVZ 报毒，正常吗？",
         answer:
-          "注入器经常会被报毒，因为恶意软件也使用类似的技术。ZAVZ 和 FDP Client 的源代码都是公开的，这里的每个构建都附有 SHA-256，你可以用它核对下载的文件。",
+          "注入器经常会被报毒，因为恶意软件也使用类似的技术。ZAVZ 和 FDP Client 的源代码都是公开的，这里的每个构建都附有 SHA-256，你可以用它[核对下载的文件](/download/#check)。",
       },
       {
         question: "在游戏里怎么打开菜单？",

@@ -25,6 +25,8 @@ const changelogs: Messages["changelogs"] = {
     report: "报告 Bug",
   },
   releases: "GitHub 发行版",
+  download: "下载这个版本",
+  github: "在 GitHub 上查看",
   original: "条目均为英文，是团队撰写的原文。",
 };
 

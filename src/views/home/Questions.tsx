@@ -1,5 +1,6 @@
 "use client";
 
+import { Rich } from "@/components/Rich";
 import { useT } from "@/lib/i18n/client";
 import { DISCORD } from "@/lib/links";
 import styles from "./Questions.module.css";
@@ -21,7 +22,9 @@ export function Questions() {
           {questions.items.map(({ question, answer }, index) => (
             <details key={question} name="questions" open={index === 0}>
               <summary>{question}</summary>
-              <p>{answer}</p>
+              <p>
+                <Rich text={answer} />
+              </p>
             </details>
           ))}
         </div>

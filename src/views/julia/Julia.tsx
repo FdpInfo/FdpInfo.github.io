@@ -5,24 +5,28 @@ import { BuildInfo } from "@/components/BuildInfo";
 import { FileCheck } from "@/components/FileCheck";
 import { DownloadIcon } from "@/components/icons";
 import { LoopVideo } from "@/components/LoopVideo";
+import { Rich } from "@/components/Rich";
 import { StarLink } from "@/components/StarLink";
 import { Support } from "@/components/Support";
 import { useOn } from "@/gui/store";
+import { anchor } from "@/lib/anchors";
 import { asset } from "@/lib/asset";
 import { JULIA_BUILDS } from "@/lib/builds";
 import { useHref, useT } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
 import {
+  DISCORD,
   FORGE_189,
   JAVA_8,
   JULIA_ACTIONS,
   JULIA_BUILDS_API,
   JULIA_GUIDE,
-  JULIA_ISSUE_NEW,
+  JULIA_BUG,
   JULIA_OFFICIAL,
   JULIA_RELEASES,
   JULIA_REPO,
 } from "@/lib/links";
-import { useBuilds, type BuildState } from "@/lib/useBuilds";
+import { releaseOf, useBuilds, type BuildState } from "@/lib/useBuilds";
 import styles from "./Julia.module.css";
 
 const MEDIA = [
@@ -49,11 +53,13 @@ function sameFile(a: BuildState, b: BuildState): boolean {
 
 export function Julia() {
   const text = useT("julia");
+  const { build: common } = useT("common");
   const animations = useOn("Animations");
   const moving = !useOn("Freeze") && animations;
   const href = useHref();
   const { build, release } = useBuilds(JULIA_BUILDS);
   const releaseHref = linkOf(release, JULIA_RELEASES);
+  const version = releaseOf(release);
   const buildHref = linkOf(build, `${JULIA_BUILDS_API}?kind=build`);
 
   return (
@@ -144,6 +150,11 @@ export function Julia() {
                   <DownloadIcon size={24} />
                   {text.download}
                 </a>
+                {version ? (
+                  <Link className="link" href={href(`/julia/changelogs/#${anchor(version)}`)}>
+                    {fill(common.news, { version })}
+                  </Link>
+                ) : null}
                 <a className="link" href={JULIA_RELEASES}>
                   {text.release.github}
                 </a>
@@ -198,7 +209,7 @@ export function Julia() {
                 ))}
               </ol>
               <p className={styles.links}>
-                <Link href={href("/zavz/")}>{text.install.zavzLink}</Link>
+                <Link href={href("/zavz/#download")}>{text.install.zavzLink}</Link>
                 <a href={JULIA_GUIDE}>{text.install.guide}</a>
               </p>
             </div>
@@ -216,13 +227,15 @@ export function Julia() {
             {text.help.items.map(({ question, answer }) => (
               <details key={question}>
                 <summary>{question}</summary>
-                <p>{answer}</p>
+                <p>
+                  <Rich text={answer} />
+                </p>
               </details>
             ))}
             <p className={styles.links}>
-              <a href={JULIA_ISSUE_NEW}>{text.help.bug}</a>
-              <Link href={href("/community/")}>{text.help.community}</Link>
-              <a href={JULIA_REPO}>{text.release.github}</a>
+              <a href={JULIA_BUG}>{text.help.bug}</a>
+              <a href={DISCORD}>{text.help.community}</a>
+              <a href={JULIA_REPO}>{text.help.source}</a>
               <a href={JULIA_OFFICIAL}>{text.help.official}</a>
             </p>
             <p className={styles.legal}>{text.legal}</p>

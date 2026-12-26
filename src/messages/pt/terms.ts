@@ -74,7 +74,7 @@ const terms: Messages["terms"] = {
     {
       heading: "12. Lei Aplicável e Contato",
       body: [
-        "Estes Termos são regidos pelas leis aplicáveis do seu local de residência, na medida exigida pelas normas obrigatórias de proteção ao consumidor, e, de outra forma, sem considerar os princípios de conflito de leis. Se você tiver qualquer dúvida sobre estes Termos, entre em contato conosco por meio da nossa comunidade no Discord. Ao usar o site ou o software do FDP, você reconhece que leu e compreendeu estes Termos e Condições e concorda em ficar vinculado a eles.",
+        "Estes Termos são regidos pelas leis aplicáveis do seu local de residência, na medida exigida pelas normas obrigatórias de proteção ao consumidor, e, de outra forma, sem considerar os princípios de conflito de leis. Se você tiver qualquer dúvida sobre estes Termos, entre em contato conosco por meio da nossa [comunidade no Discord](discord). Ao usar o site ou o software do FDP, você reconhece que leu e compreendeu estes Termos e Condições e concorda em ficar vinculado a eles.",
       ],
     },
   ],

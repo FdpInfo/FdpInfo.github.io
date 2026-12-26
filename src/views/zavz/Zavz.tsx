@@ -5,13 +5,17 @@ import { BuildInfo } from "@/components/BuildInfo";
 import { FileCheck } from "@/components/FileCheck";
 import { DownloadIcon } from "@/components/icons";
 import { LoopVideo } from "@/components/LoopVideo";
+import { Rich } from "@/components/Rich";
 import { StarLink } from "@/components/StarLink";
 import { Support } from "@/components/Support";
 import { useOn } from "@/gui/store";
+import { anchor } from "@/lib/anchors";
 import { asset } from "@/lib/asset";
 import { useHref, useT } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n/format";
 import {
-  ZAVZ_ISSUE_NEW,
+  DISCORD,
+  ZAVZ_BUG,
   ZAVZ_OFFICIAL,
   ZAVZ_RELEASES,
   ZAVZ_REPO,
@@ -25,7 +29,9 @@ const SCREENS = ["projects", "clients", "watch", "settings"];
 export function Zavz() {
   const text = useT("zavz");
   const href = useHref();
+  const { build: common } = useT("common");
   const { version, installer, portable } = useZavz();
+  const news = href(`/zavz/changelogs/#${anchor(version)}`);
   const animations = useOn("Animations");
   const moving = !useOn("Freeze") && animations;
 
@@ -58,7 +64,7 @@ export function Zavz() {
               <StarLink product="zavz" />
             </div>
             <p className={styles.works}>
-              {text.works} · <span translate="no">{version}</span>
+              {text.works} · <Link href={news}>{version}</Link>
             </p>
           </div>
           <LoopVideo
@@ -116,9 +122,9 @@ export function Zavz() {
                       <DownloadIcon size={24} />
                       {text[kind].button}
                     </a>
-                    <a className="link" href={build.sourceUrl ?? ZAVZ_RELEASES}>
-                      {text.release}
-                    </a>
+                    <Link className="link" href={news}>
+                      {fill(common.news, { version })}
+                    </Link>
                   </div>
                   <BuildInfo
                     state={{ status: "ready", build }}
@@ -143,12 +149,14 @@ export function Zavz() {
             {text.help.items.map(({ question, answer }) => (
               <details key={question}>
                 <summary>{question}</summary>
-                <p>{answer}</p>
+                <p>
+                  <Rich text={answer} />
+                </p>
               </details>
             ))}
             <p className={styles.links}>
-              <a href={ZAVZ_ISSUE_NEW}>{text.help.bug}</a>
-              <Link href={href("/community/")}>{text.help.community}</Link>
+              <a href={ZAVZ_BUG}>{text.help.bug}</a>
+              <a href={DISCORD}>{text.help.community}</a>
               <a href={ZAVZ_REPO}>{text.help.source}</a>
               <a href={ZAVZ_OFFICIAL}>{text.help.official}</a>
             </p>

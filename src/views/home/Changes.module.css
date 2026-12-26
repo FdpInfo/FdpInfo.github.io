@@ -23,11 +23,20 @@
 }
 
 .list h3 {
+  font-size: 1.875rem;
+  line-height: 1;
+}
+
+.list h3 a {
   display: flex;
   gap: 12px;
   align-items: baseline;
-  font-size: 1.875rem;
-  line-height: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.list h3 a:hover {
+  color: var(--ink);
 }
 
 .list h3 span {
