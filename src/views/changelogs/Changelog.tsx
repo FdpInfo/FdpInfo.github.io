@@ -5,11 +5,13 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Scene } from "@/components/Scene";
 import { SearchField } from "@/components/SearchField";
 import { Support } from "@/components/Support";
+import { moduleId } from "@/gui/live";
 import { anchor } from "@/lib/anchors";
 import { asset } from "@/lib/asset";
 import type { ChangeType, Version } from "@/lib/changelog";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import { fill, number } from "@/lib/i18n/format";
+import { mentions } from "@/lib/mentions";
 import { PRODUCT_LIST, PRODUCTS, type ProductKey } from "@/lib/products";
 import styles from "./Changelog.module.css";
 
@@ -68,6 +70,24 @@ function Source({ source }: { source?: Sources[string] }) {
         <a href={source.href}>{text.github}</a>
       )}
     </p>
+  );
+}
+
+function Entry({ text }: { text: string }) {
+  const href = useHref();
+  return mentions(text).map((part, index) =>
+    part.module ? (
+      <Link
+        key={index}
+        className={styles.module}
+        href={href(`/modules/#${moduleId(part.module)}`)}
+        prefetch={false}
+      >
+        {part.text}
+      </Link>
+    ) : (
+      part.text
+    )
   );
 }
 
@@ -186,7 +206,7 @@ export function Changelog({ product, versions, sources, issues }: Props) {
                         <i aria-hidden="true">{SIGNS[item.type]}</i>
                         <span>
                           <span className="sr">{text.types[item.type]}: </span>
-                          {item.text}
+                          {own ? item.text : <Entry text={item.text} />}
                         </span>
                       </li>
                     ))}

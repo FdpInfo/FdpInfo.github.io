@@ -251,6 +251,18 @@
   column-gap: 48px;
 }
 
+.module {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline 1px var(--c1);
+  text-underline-offset: 0.22em;
+}
+
+.module:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
 .issues li {
   margin-bottom: 7px;
   break-inside: avoid;
