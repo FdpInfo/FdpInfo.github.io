@@ -9,47 +9,6 @@
   background: color-mix(in srgb, var(--c1), #0d0c0e 78%);
 }
 
-.stage {
-  --focus: 62% 50%;
-
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.stage :is(video, canvas) {
-  transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.stage video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--focus);
-}
-
-.stage::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background:
-    linear-gradient(90deg, rgb(13 9 12 / 0.62), transparent 58%),
-    linear-gradient(rgb(13 9 12 / 0.55), transparent 150px),
-    linear-gradient(transparent 52%, rgb(13 9 12 / 0.72));
-}
-
-:global(html[data-mods~="Zoom"]) .stage :is(video, canvas) {
-  scale: 2.1;
-}
-
-:global(html[data-mods~="QuickTurn"]) .stage {
-  transform: scaleX(-1);
-}
-
-:global(html[data-mods~="NoPitchLimit"]) .stage :is(video, canvas) {
-  rotate: 180deg;
-}
-
 .hud {
   position: absolute;
   top: 82px;
@@ -105,9 +64,9 @@
 .line {
   display: flex;
   gap: 24px;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  min-height: 44px;
+  height: 44px;
   margin-bottom: 8px;
 }
 
@@ -116,10 +75,10 @@
   min-width: 13.5em;
 }
 
-:global(html[data-mods~="Ambience"]) .line > * {
+.line > * {
   width: fit-content;
   padding-inline: 10px;
-  background: rgb(12 11 13 / 0.62);
+  background: rgb(12 11 13 / 0.66);
 }
 
 :global(html[data-mods~="Ambience"]) .about em {
@@ -129,18 +88,18 @@
 
 .about {
   display: -webkit-box;
-  max-width: 62em;
-  height: 1.5em;
+  flex-shrink: 0;
+  max-width: calc(100% - 13.5em - 24px);
   overflow: hidden;
   line-height: 1.5;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
 }
 
 .about em {
   color: var(--ink-on-dark);
   font-style: normal;
-  filter: brightness(1.18);
+  filter: brightness(1.12);
 }
 
 .gui {
@@ -169,16 +128,6 @@
     --title: clamp(7rem, 37vw, 11rem);
   }
 
-  .stage {
-    --focus: 56% 50%;
-  }
-
-  .stage::after {
-    background:
-      linear-gradient(rgb(13 9 12 / 0.55), transparent 130px),
-      linear-gradient(transparent 30%, rgb(13 9 12 / 0.78) 78%);
-  }
-
   .hud {
     top: calc(var(--title) * 1.56 + 178px);
   }
@@ -196,11 +145,16 @@
     flex-direction: column-reverse;
     gap: 4px;
     align-items: flex-start;
+    height: auto;
   }
 
   .about {
+    max-width: none;
     height: 3em;
-    -webkit-line-clamp: 2;
+  }
+
+  .about [data-about] {
+    display: none;
   }
 
   .menu {

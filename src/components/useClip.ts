@@ -3,14 +3,18 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useOn } from "@/gui/store";
 
-export function useClip(ref: RefObject<HTMLVideoElement | null>, source?: string) {
+export function useClip(
+  ref: RefObject<HTMLVideoElement | null>,
+  source?: string,
+  shown = true
+) {
   const fast = useOn("Speed");
   const frozen = useOn("Freeze");
   const moving = useOn("Animations");
   const [playing, setPlaying] = useState(false);
   const visible = useRef(false);
   const wanted = useRef(true);
-  const stopped = frozen || !moving;
+  const stopped = frozen || !moving || !shown;
   const halt = useRef(stopped);
   halt.current = stopped;
 

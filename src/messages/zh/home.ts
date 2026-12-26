@@ -4,7 +4,7 @@ const home: Messages["home"] = {
   hero: {
     lead: "免费开源的 Minecraft 1.8.9 作弊客户端。",
     download: "下载",
-    gui: "这个菜单真的能用。开启一个模块，看看页面有什么变化。",
+    gui: "这个菜单真的能用。开启一个模块，改改它的选项，看看页面有什么变化。",
   },
   servers: "Minecraft 服务器",
   numbers:

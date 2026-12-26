@@ -2,7 +2,7 @@ const home = {
   hero: {
     lead: "The free, open-source hacked client for Minecraft 1.8.9.",
     download: "Download",
-    gui: "This menu works. Turn a module on and watch the page.",
+    gui: "This menu works. Turn a module on, change its options and watch the page.",
   },
   servers: "Minecraft servers",
   numbers:
