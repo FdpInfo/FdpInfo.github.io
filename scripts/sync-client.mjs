@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readOptions } from "./client/options.mjs";
 
 const client = process.argv[2];
 if (!client || !existsSync(join(client, "src/main/java/net/ccbluex/liquidbounce"))) {
@@ -9,7 +10,9 @@ if (!client || !existsSync(join(client, "src/main/java/net/ccbluex/liquidbounce"
   process.exit(1);
 }
 
-const DATA = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "data");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DATA = join(ROOT, "src", "data");
+const OPTIONS = join(ROOT, "public", "options");
 const SOURCE = join(client, "src/main/java/net/ccbluex/liquidbounce");
 const LANG = join(client, "src/main/resources/assets/minecraft/fdpclient/lang");
 const LOCALES = { en: "en_US", pt: "pt_BR", ru: "ru_RU", zh: "zh_CN", es: null };
@@ -128,6 +131,23 @@ for (const [locale, file] of Object.entries(LOCALES)) {
   writeFileSync(path, json(result));
   console.log(`${locale}: ${Object.keys(result).length}/${modules.length}${missing.length ? ` missing ${missing.length}` : ""}`);
 }
+
+const { modules: options, notes } = readOptions(SOURCE);
+const count = (items) => items.reduce((sum, item) => sum + (item.options ? count(item.options) : 1), 0);
+mkdirSync(OPTIONS, { recursive: true });
+for (const module of modules) module.options = count(options[module.name] ?? []);
+const total = modules.reduce((sum, module) => sum + module.options, 0);
+for (const category of new Set(modules.map((module) => module.category))) {
+  const rows = modules
+    .filter((module) => module.category === category)
+    .map(({ name }) => {
+      if (!options[name]) throw new Error(`No options were read for ${name}`);
+      return `${JSON.stringify(name)}:${JSON.stringify(options[name])}`;
+    });
+  writeFileSync(join(OPTIONS, `${category}.json`), `{\n${rows.join(",\n")}\n}\n`);
+}
+console.log(`${total} options, ${notes.length} parts of the source that could not be read`);
+for (const { kind, where, text } of notes) console.log(`  ${kind}: ${where} ${text}`);
 
 const commit = execFileSync("git", ["-C", client, "rev-parse", "--short=7", "HEAD"], { encoding: "utf8" }).trim();
 writeFileSync(join(DATA, "client.json"), json({ commit, modules, themes, capes }));
