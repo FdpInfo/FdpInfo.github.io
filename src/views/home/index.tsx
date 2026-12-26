@@ -7,10 +7,10 @@ import { clientJsonLd } from "@/lib/seo";
 import { getStats } from "@/lib/stats";
 import { Capes } from "./Capes";
 import { Changes, type Teaser } from "./Changes";
+import { Duo } from "./Duo";
 import { Hero } from "./Hero";
 import { HERO_MODULES } from "./heroPanels";
 import { Install } from "./Install";
-import { Julia } from "./Julia";
 import { Modules } from "./Modules";
 import { Questions } from "./Questions";
 import { Showcase } from "./Showcase";
@@ -59,13 +59,13 @@ export async function HomeView({ locale }: { locale: Locale }) {
       />
       <Hero about={about} />
       <Statement stats={stats} />
+      <Duo />
       <Install />
       <Themes />
       <Modules />
       <Capes />
       <Showcase />
       <Changes teaser={getTeaser()} />
-      <Julia />
       <Questions />
     </PageMessages>
   );

@@ -1,0 +1,27 @@
+.tag {
+  display: inline-block;
+  padding: 0.12em 0.36em 0.16em;
+  color: var(--on);
+  font: 900 1rem/1 var(--display);
+  text-transform: uppercase;
+  background: var(--c1);
+  border-radius: 3px;
+  animation: hop calc(5s * var(--pace)) ease-in-out infinite;
+}
+
+@keyframes hop {
+  0%,
+  84%,
+  100% {
+    transform: none;
+  }
+  88% {
+    transform: translateY(-3px) rotate(-5deg) scale(1.1);
+  }
+  92% {
+    transform: rotate(4deg);
+  }
+  96% {
+    transform: translateY(-1px);
+  }
+}

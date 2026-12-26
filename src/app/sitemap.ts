@@ -9,6 +9,7 @@ const PRIORITY: Record<PageName, number> = {
   download: 0.9,
   modules: 0.8,
   julia: 0.8,
+  zavz: 0.8,
   changelogs: 0.7,
   community: 0.6,
   donate: 0.3,

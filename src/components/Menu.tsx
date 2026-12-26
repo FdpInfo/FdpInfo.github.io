@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { closeDialog, openDialog } from "@/gui/store";
+import { ThemeSwitch } from "@/gui/ThemeSwitch";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import { CLIENT_REPO, DISCORD } from "@/lib/links";
-import { NAV } from "./Header";
+import { NAV, NavLabel } from "./Header";
 import { CloseIcon, DiscordIcon, GitHubIcon } from "./icons";
 import { LanguageLinks } from "./LanguageMenu";
 import styles from "./Menu.module.css";
@@ -25,20 +26,21 @@ export function Menu() {
         <CloseIcon size={26} />
       </button>
       <nav aria-label={nav.label} className={styles.pages}>
-        {NAV.map(([key, target]) => (
+        {NAV.map((item) => (
           <Link
-            key={key}
-            href={href(target)}
-            aria-current={path === target ? "page" : undefined}
+            key={item.key}
+            href={href(item.path)}
+            aria-current={path === item.path ? "page" : undefined}
             onClick={() => closeDialog()}
           >
-            {nav[key]}
+            <NavLabel item={item} />
           </Link>
         ))}
       </nav>
       <button type="button" className="btn" onClick={() => openDialog("gui")}>
         ClickGUI
       </button>
+      <ThemeSwitch name className={styles.colors} />
       <ul className={styles.languages} role="list" aria-label={nav.language}>
         <LanguageLinks onPick={() => closeDialog()} />
       </ul>

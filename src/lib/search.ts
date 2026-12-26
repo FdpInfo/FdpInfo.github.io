@@ -4,7 +4,6 @@ import {
   CLIENT_RELEASES,
   CLIENT_REPO,
   DISCORD,
-  ZAVZ_OFFICIAL,
 } from "./links";
 
 type Key = keyof Messages["common"]["targets"];
@@ -17,6 +16,7 @@ export const PAGES: Target[] = [
   { key: "modules", href: "/modules/", words: "list all hacks cheats features combat movement visual lista" },
   { key: "changelogs", href: "/changelogs/", words: "updates versions notes releases history known issues bugs novidades novedades" },
   { key: "julia", href: "/julia/", words: "visual mod skies weapons trails hud visuals" },
+  { key: "zavz", href: "/zavz/", words: "injector inject injetor inyector lunar badlion jar windows exe load dll инжектор 注入" },
   { key: "community", href: "/community/", words: "discord github help team staff support" },
   { key: "donate", href: "/donate/", words: "support money doar donar" },
   { key: "privacy", href: "/privacy/", words: "gdpr data cookies legal" },
@@ -38,7 +38,6 @@ export const LINKS: Target[] = [
   { key: "source", href: CLIENT_REPO, words: "github repo open source code" },
   { key: "releases", href: CLIENT_RELEASES, words: "github downloads tags versions" },
   { key: "bug", href: CLIENT_ISSUE_NEW, words: "github issue problem error" },
-  { key: "zavz", href: ZAVZ_OFFICIAL, words: "injector inject lunar jar windows" },
 ];
 
 export function normalize(text: string): string {

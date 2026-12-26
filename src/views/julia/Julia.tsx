@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BuildInfo } from "@/components/BuildInfo";
 import { DownloadIcon } from "@/components/icons";
 import { LoopVideo } from "@/components/LoopVideo";
+import { useOn } from "@/gui/store";
 import { asset } from "@/lib/asset";
 import { JULIA_BUILDS } from "@/lib/builds";
 import { useHref, useT } from "@/lib/i18n/client";
@@ -17,7 +18,6 @@ import {
   JULIA_OFFICIAL,
   JULIA_RELEASES,
   JULIA_REPO,
-  ZAVZ_OFFICIAL,
 } from "@/lib/links";
 import { useBuilds, type BuildState } from "@/lib/useBuilds";
 import styles from "./Julia.module.css";
@@ -46,6 +46,8 @@ function sameFile(a: BuildState, b: BuildState): boolean {
 
 export function Julia() {
   const text = useT("julia");
+  const animations = useOn("Animations");
+  const moving = !useOn("Freeze") && animations;
   const href = useHref();
   const { build, release } = useBuilds(JULIA_BUILDS);
   const releaseHref = linkOf(release, JULIA_RELEASES);
@@ -57,10 +59,12 @@ export function Julia() {
         <div className={`wrap ${styles.hero}`}>
           <div>
             <h1>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcSet={asset("/media/julia/logo.webp")} />
-                <img src={asset("/media/julia/logo.gif")} width={640} height={320} alt="Julia" />
-              </picture>
+              <img
+                src={asset(`/media/julia/logo.${moving ? "gif" : "webp"}`)}
+                width={640}
+                height={320}
+                alt="Julia"
+              />
               <span className="title--mid">{text.title}</span>
             </h1>
             <p className="lead">{text.lead}</p>
@@ -188,7 +192,7 @@ export function Julia() {
                 ))}
               </ol>
               <p className={styles.links}>
-                <a href={ZAVZ_OFFICIAL}>{text.install.zavzLink}</a>
+                <Link href={href("/zavz/")}>{text.install.zavzLink}</Link>
                 <a href={JULIA_GUIDE}>{text.install.guide}</a>
               </p>
             </div>

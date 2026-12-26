@@ -3,19 +3,34 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { openDialog } from "@/gui/store";
+import { ThemeSwitch } from "@/gui/ThemeSwitch";
+import { asset } from "@/lib/asset";
 import { useHref, useLocale, useT } from "@/lib/i18n/client";
 import styles from "./Header.module.css";
 import { MenuIcon, SearchIcon } from "./icons";
 import { LanguageMenu } from "./LanguageMenu";
 import { Logo } from "./Logo";
+import { Tag } from "./Tag";
 
 export const NAV = [
-  ["download", "/download/"],
-  ["modules", "/modules/"],
-  ["changelog", "/changelogs/"],
-  ["julia", "/julia/"],
-  ["community", "/community/"],
+  { key: "download", path: "/download/" },
+  { key: "modules", path: "/modules/" },
+  { key: "changelog", path: "/changelogs/" },
+  { key: "julia", path: "/julia/", icon: "/media/julia/icon.webp" },
+  { key: "zavz", path: "/zavz/", icon: "/media/zavz/icon.webp" },
+  { key: "community", path: "/community/" },
 ] as const;
+
+export function NavLabel({ item }: { item: (typeof NAV)[number] }) {
+  const { nav } = useT("common");
+  if (!("icon" in item)) return nav[item.key];
+  return (
+    <>
+      <img src={asset(item.icon)} width={26} height={26} alt="" />
+      {nav[item.key]} <Tag>{nav.new}</Tag>
+    </>
+  );
+}
 
 export function Header() {
   const { nav } = useT("common");
@@ -37,22 +52,23 @@ export function Header() {
     <>
       <span ref={mark} className={styles.mark} aria-hidden="true" />
       <header className={styles.header} data-scrolled={scrolled || undefined}>
-        <Link href={href("/")} className={styles.brand} aria-label={nav.home}>
-          <Logo />
+        <Link href={href("/")} className={styles.brand} aria-label={nav.home} data-plain="">
+          <Logo className={styles.logo} />
           <span aria-hidden="true">FDP Client</span>
         </Link>
         <nav className={styles.nav} aria-label={nav.label}>
-          {NAV.map(([key, target]) => (
+          {NAV.map((item) => (
             <Link
-              key={key}
-              href={href(target)}
-              aria-current={path === target ? "page" : undefined}
+              key={item.key}
+              href={href(item.path)}
+              aria-current={path === item.path ? "page" : undefined}
             >
-              {nav[key]}
+              <NavLabel item={item} />
             </Link>
           ))}
         </nav>
         <div className={styles.tools}>
+          <ThemeSwitch className={styles.colors} />
           <button
             type="button"
             className={styles.tool}
@@ -65,7 +81,7 @@ export function Header() {
           <button
             type="button"
             className={`${styles.tool} ${styles.gui}`}
-            aria-label={nav.gui}
+            aria-label={`${nav.gui} (${nav.rightShift})`}
             onClick={() => openDialog("gui")}
           >
             <span className="key">{nav.rightShift}</span>

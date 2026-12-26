@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import type { Messages } from "@/messages";
 import { asset } from "./asset";
 import { LOCALES, htmlLang, localePath, type Locale } from "./i18n/config";
 import { loadMessages } from "./i18n/load";
-import { SITE } from "./links";
+import { SITE, ZAVZ_REPO } from "./links";
+import { PATHS, type PageName } from "./paths";
 
-export type PageName = keyof Messages["meta"];
+export { PATHS };
+export type { PageName };
 
-export const PATHS: Record<PageName, string> = {
-  home: "/",
-  download: "/download/",
-  modules: "/modules/",
-  changelogs: "/changelogs/",
-  community: "/community/",
-  julia: "/julia/",
-  donate: "/donate/",
-  privacy: "/privacy/",
-  tos: "/tos/",
-  terms: "/terms/",
-  refund: "/refund/",
+const IMAGES: Partial<Record<PageName, string>> = {
+  julia: "/media/julia/og.jpg",
+  zavz: "/media/zavz/og.jpg",
 };
 
 const OPEN_GRAPH_LOCALE: Record<Locale, string> = {
@@ -50,7 +42,7 @@ export async function pageMetadata(
   const { title, description } = meta[page];
   const url = pageUrl(PATHS[page], locale);
   const image = {
-    url: asset(page === "julia" ? "/media/julia/og.jpg" : "/media/og.jpg"),
+    url: asset(IMAGES[page] ?? "/media/og.jpg"),
     width: 1200,
     height: 630,
     alt: title,
@@ -118,6 +110,27 @@ export function juliaJsonLd(description: string) {
     softwareRequirements: "Minecraft 1.8.9 with Forge or Lunar Client",
     image: `${SITE}${asset("/media/julia/og.jpg")}`,
     description,
+    author: {
+      "@type": "Person",
+      name: "Lucas Lima (Zywl)",
+      url: "https://lucas-lima.xyz",
+    },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  };
+}
+
+export function zavzJsonLd(description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "ZAVZ",
+    url: `${SITE}/zavz/`,
+    downloadUrl: `${ZAVZ_REPO}/releases/latest`,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Windows",
+    image: `${SITE}${asset("/media/zavz/og.jpg")}`,
+    description,
+    license: "https://www.gnu.org/licenses/gpl-3.0.html",
     author: {
       "@type": "Person",
       name: "Lucas Lima (Zywl)",

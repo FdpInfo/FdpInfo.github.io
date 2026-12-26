@@ -1,0 +1,175 @@
+.top {
+  padding-block: calc(64px + clamp(32px, 5vw, 72px)) clamp(48px, 6vw, 96px);
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+.hero h1 > span {
+  display: block;
+}
+
+.hero h1 .name {
+  display: flex;
+  gap: 0.12em;
+  align-items: center;
+  margin-bottom: 0.1em;
+  font-size: clamp(5.5rem, 11vw, 11rem);
+  line-height: 0.82;
+}
+
+.name img {
+  width: 1em;
+  height: 0.8em;
+  object-fit: contain;
+}
+
+.works {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.demo {
+  width: calc(100% + var(--edge));
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 4vw, 64px) clamp(24px, 3vw, 44px);
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features img {
+  width: 100%;
+  height: auto;
+  background: #0b0b0f;
+}
+
+.features h3 {
+  margin-top: 16px;
+}
+
+.features li p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.builds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: clamp(28px, 4vw, 52px);
+}
+
+.builds article {
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 38px);
+  background: var(--bg);
+  border-top: 4px solid var(--c1);
+}
+
+.builds article + article {
+  border-top-color: var(--line);
+}
+
+.builds article > p {
+  min-height: 3.2em;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.builds article :global(.actions) {
+  gap: 12px 22px;
+  margin-block: 20px 26px;
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 88px);
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.ways ol {
+  margin-top: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.links a {
+  padding-block: 6px;
+}
+
+.help {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 88px);
+}
+
+.help details {
+  border-top: 1px solid var(--line);
+}
+
+.help summary {
+  padding-block: 16px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.help summary:hover {
+  color: var(--ink);
+}
+
+.help summary::marker {
+  color: var(--ink);
+}
+
+.help details p {
+  max-width: 42em;
+  padding: 0 0 18px 20px;
+  color: var(--muted);
+}
+
+.legal {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .builds,
+  .ways,
+  .help {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo {
+    width: calc(100% + var(--edge) * 2);
+    margin-inline: calc(var(--edge) * -1);
+  }
+
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .builds article > p {
+    min-height: 0;
+  }
+}

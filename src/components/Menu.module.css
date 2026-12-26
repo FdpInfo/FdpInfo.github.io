@@ -37,6 +37,9 @@
 }
 
 .pages a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
   padding-block: 5px;
   color: inherit;
   font: 900 3.25rem/0.98 var(--display);
@@ -83,4 +86,15 @@
   min-height: 44px;
   color: var(--text);
   font-weight: 600;
+}
+
+.pages img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.colors {
+  justify-content: flex-start;
+  width: max-content;
 }

@@ -8,14 +8,17 @@ export const CLIENT_ISSUES = `${CLIENT_REPO}/issues`;
 export const CLIENT_ISSUE_NEW = `${CLIENT_REPO}/issues/new`;
 export const CLIENT_CONTRIBUTORS = `${CLIENT_REPO}/graphs/contributors`;
 export const CLIENT_CONTRIBUTING = `${CLIENT_REPO}/blob/main/docs/NOTECONTRIBUTIONS.md`;
-export const CLIENT_LUNAR_GUIDE = `${CLIENT_REPO}/blob/main/docs/LUNAR.md`;
+export const CLIENT_LUNAR_GUIDE = `${CLIENT_REPO}/blob/main/docs/ZAVZ.md#lunar-client-189`;
 export const CLIENT_LICENSE = `${CLIENT_REPO}/blob/main/LICENSE`;
 export const CLIENT_OFFICIAL = `${LUCAS}/archives/fdpclient`;
 export const CLIENT_BUILDS = `${LUCAS}/api/mods/fdpclient/latest-build`;
 
 export const ZAVZ_REPO = "https://github.com/opZywl/Zavz";
 export const ZAVZ_OFFICIAL = `${LUCAS}/archives/zavz-inject`;
-export const ZAVZ_ICON = "/media/zavz.svg#svgView(viewBox(48,72,164,132))";
+export const ZAVZ_RELEASES = `${ZAVZ_REPO}/releases`;
+export const ZAVZ_ISSUE_NEW = `${ZAVZ_REPO}/issues/new`;
+export const ZAVZ_API = `${LUCAS}/api/mods/zavz-inject`;
+export const ZAVZ_ICON = "/media/zavz/icon.webp";
 
 export const JULIA_REPO = "https://github.com/opZywl/JuliaVisuals";
 export const JULIA_RELEASES = `${JULIA_REPO}/releases/latest`;

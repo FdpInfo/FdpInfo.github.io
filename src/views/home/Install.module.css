@@ -4,6 +4,8 @@
 }
 
 .view {
+  --focus: 50% 78%;
+
   position: relative;
   display: grid;
   align-items: start;
@@ -12,17 +14,21 @@
   overflow: hidden;
   isolation: isolate;
   color: #fff;
-  background: #6d7fae;
+  background: color-mix(in srgb, var(--c1), #0d0c0e 60%);
 }
 
-.view img {
+.view > img,
+.view > [data-sky] {
   position: absolute;
   inset: 0;
   z-index: -2;
+}
+
+.view > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 78%;
+  object-position: var(--focus);
 }
 
 .view::after {
@@ -75,12 +81,10 @@
 
 @media (max-width: 860px) {
   .view {
+    --focus: 30% 50%;
+
     height: 104vw;
     max-height: 560px;
-  }
-
-  .view img {
-    object-position: 30% 50%;
   }
 
   .view::after {

@@ -18,16 +18,16 @@ import {
   FORGE_189,
   JAVA_8,
   ZAVZ_ICON,
-  ZAVZ_OFFICIAL,
 } from "@/lib/links";
-import { useBuilds } from "@/lib/useBuilds";
+import { useBuilds, type BuildState } from "@/lib/useBuilds";
 import styles from "./Download.module.css";
 
 const GUIDES = ["#forge", "#inject", "#install", "#install-forge", "#install-inject"];
-const COMMANDS = {
-  windows: "certutil -hashfile FDPClient.zip SHA256",
-  unix: "shasum -a 256 FDPClient.zip",
-};
+const FILE = "FDPClient.zip";
+
+function nameOf(state: BuildState): string | null {
+  return state.status === "ready" ? state.build.name : null;
+}
 
 type Props = { downloads: number; modules: number; themes: number };
 
@@ -39,6 +39,14 @@ export function Download({ downloads, modules, themes }: Props) {
   const soon = inject.status === "ready" && inject.build.channel === "unavailable";
   const injectHref =
     inject.status === "ready" ? inject.build.download : CLIENT_OFFICIAL;
+
+  const forgeFile = nameOf(forge) ?? FILE;
+  const commands = {
+    windows: [forgeFile, nameOf(inject)]
+      .filter(Boolean)
+      .map((name) => `certutil -hashfile ${name} SHA256`),
+    unix: [`shasum -a 256 ${forgeFile}`],
+  };
 
   return (
     <>
@@ -119,7 +127,7 @@ export function Download({ downloads, modules, themes }: Props) {
                 ))}
               </ol>
               <p className={styles.links}>
-                <a href={ZAVZ_OFFICIAL}>{text.install.zavz}</a>
+                <Link href={href("/zavz/")}>{text.install.zavz}</Link>
                 <a href={CLIENT_LUNAR_GUIDE}>{text.install.guide}</a>
               </p>
             </div>
@@ -137,10 +145,12 @@ export function Download({ downloads, modules, themes }: Props) {
             {(["windows", "unix"] as const).map((system) => (
               <div key={system}>
                 <dt>{text.check[system]}</dt>
-                <dd>
-                  <code translate="no">{COMMANDS[system]}</code>
-                  <CopyButton text={COMMANDS[system]} label={text.check.copy} />
-                </dd>
+                {commands[system].map((command) => (
+                  <dd key={command}>
+                    <code translate="no">{command}</code>
+                    <CopyButton text={command} label={text.check.copy} />
+                  </dd>
+                ))}
               </div>
             ))}
           </dl>

@@ -22,6 +22,8 @@
 }
 
 :global(html:has([data-top])) .header:not([data-scrolled]) {
+  --text: #fff;
+
   color: #fff;
   background: transparent;
   border-color: transparent;
@@ -44,9 +46,16 @@
   height: 100%;
 }
 
+.logo {
+  --size: 60px;
+
+  margin-inline: -8px;
+}
+
 .nav a {
   position: relative;
   display: flex;
+  gap: 7px;
   align-items: center;
   padding-inline: clamp(8px, 1vw, 15px);
   color: inherit;
@@ -73,6 +82,12 @@
   transform: none;
 }
 
+.nav img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
 .tools {
   display: flex;
   gap: 4px;
@@ -90,6 +105,10 @@
 
 .tool:hover {
   background: color-mix(in srgb, currentColor 13%, transparent);
+}
+
+.tools > * {
+  flex: none;
 }
 
 .gui {
@@ -116,9 +135,14 @@
   border-color: rgb(255 255 255 / 0.3);
 }
 
-@media (max-width: 1020px) {
-  .nav,
+@media (max-width: 1330px) {
   .gui {
+    display: none;
+  }
+}
+
+@media (max-width: 1130px) {
+  .nav {
     display: none;
   }
 
@@ -129,6 +153,17 @@
 
 @media (max-width: 420px) {
   .brand {
+    margin-right: 8px;
     font-size: 1.5rem;
+  }
+
+  .tools .colors {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand > span:last-child {
+    display: none;
   }
 }

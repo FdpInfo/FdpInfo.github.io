@@ -1,19 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { useRef } from "react";
 import { Panel } from "@/components/Panel";
+import { Sky } from "@/components/Sky";
 import { asset } from "@/lib/asset";
 import { useHref, useT } from "@/lib/i18n/client";
-import { ZAVZ_ICON, ZAVZ_OFFICIAL } from "@/lib/links";
+import { ZAVZ_ICON } from "@/lib/links";
 import styles from "./Install.module.css";
 
 export function Install() {
   const { install } = useT("home");
   const href = useHref();
+  const image = useRef<HTMLImageElement>(null);
   return (
     <section id="install" className={styles.install}>
       <div className={styles.view}>
-        <img src={asset("/media/scenes/chests.webp")} width={1600} height={684} alt="" loading="lazy" />
+        <img ref={image} src={asset("/media/scenes/chests.webp")} width={1600} height={684} alt="" loading="lazy" />
+        <Sky media={image} />
         <div className="wrap">
           <h2 className="title">{install.title}</h2>
           <p className="lead">{install.lead}</p>
@@ -45,9 +49,9 @@ export function Install() {
               <Link className="btn" href={href("/download/#inject")}>
                 {install.inject.button}
               </Link>
-              <a className="btn btn--plain" href={ZAVZ_OFFICIAL}>
+              <Link className="btn btn--plain" href={href("/zavz/")}>
                 {install.inject.zavz}
-              </a>
+              </Link>
             </div>
           </Panel>
         </div>

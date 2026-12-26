@@ -12,6 +12,7 @@ import type privacy from "./en/privacy";
 import type refund from "./en/refund";
 import type terms from "./en/terms";
 import type tos from "./en/tos";
+import type zavz from "./en/zavz";
 
 export type Messages = {
   changelogs: typeof changelogs;
@@ -28,6 +29,7 @@ export type Messages = {
   refund: typeof refund;
   terms: typeof terms;
   tos: typeof tos;
+  zavz: typeof zavz;
 };
 
 export type LegalDocument = Messages["privacy"];
