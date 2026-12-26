@@ -18,6 +18,7 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Leave } from "./leave/Leave";
 import { Menu } from "./Menu";
+import { Tips } from "./Tips";
 
 type Loaded = Exclude<Dialog, "menu" | "leave" | null>;
 
@@ -126,6 +127,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <Leave />
       <Effects />
       <Notes />
+      <Tips />
     </>
   );
 }

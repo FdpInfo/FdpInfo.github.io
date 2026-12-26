@@ -60,6 +60,7 @@ const common: Messages["common"] = {
   gui: {
     title: "ClickGUI",
     search: "输入模块名筛选",
+    clear: "清除搜索",
     noResults: "没有与“{query}”匹配的模块。",
     more: "还有 {count} 个",
     moreAria: "查看“{category}”分类的全部模块",
@@ -91,6 +92,12 @@ const common: Messages["common"] = {
     hit: "攻击",
     block: "格挡",
     math: "剑的动作与客户端使用相同的计算。",
+    color: {
+      shade: "饱和度和亮度",
+      hue: "色相",
+      opacity: "不透明度",
+      code: "颜色代码",
+    },
   },
   categories: {
     combat: "战斗",

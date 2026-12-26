@@ -1,0 +1,304 @@
+.field {
+  display: block;
+  min-width: 0;
+}
+
+.select {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 9px;
+  color: var(--o-text, #f4f1f3);
+  text-align: left;
+  background: var(--o-field, #131215);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--o-line, #3d3b40);
+}
+
+.select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select svg {
+  flex: none;
+  transition: rotate 0.15s;
+}
+
+.select:hover {
+  box-shadow: inset 0 0 0 1px var(--c1);
+}
+
+.select[aria-expanded="true"] {
+  color: var(--on);
+  background: linear-gradient(var(--c1), var(--c1-low));
+  box-shadow: none;
+}
+
+.select[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+.popup {
+  position: fixed;
+  inset: auto;
+  z-index: 95;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  color: #f4f1f3;
+  font: 500 0.8125rem/1.3 var(--font-gui), system-ui, sans-serif;
+  letter-spacing: 0;
+  background: var(--gui-head);
+  border: 0;
+  box-shadow:
+    0 0 0 1px var(--c1),
+    0 18px 40px rgb(0 0 0 / 0.55);
+  overscroll-behavior: contain;
+  animation: down 0.16s ease-out;
+}
+
+.popup[data-side="up"] {
+  animation-name: up;
+}
+
+.list {
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: 340px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c1) #1a1a1a;
+}
+
+.list > div {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 14px 5px 12px;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--gui-row), var(--gui-row-low));
+  cursor: pointer;
+  user-select: none;
+}
+
+.list > [data-active] {
+  background: linear-gradient(#3e4148, #30333a);
+  box-shadow: inset 3px 0 var(--c1);
+}
+
+.list > [aria-selected="true"] {
+  color: var(--on);
+  background: linear-gradient(var(--c1), var(--c1-low));
+}
+
+.list > [aria-selected="true"][data-active] {
+  box-shadow: inset 3px 0 var(--on);
+}
+
+.color {
+  --board: repeating-conic-gradient(#8d8d8d 0 25%, #4b4b4b 0 50%) 0 0 / 8px 8px;
+
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.swatch {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 26px;
+  color: var(--o-soft, #b9b3b9);
+}
+
+.swatch code,
+.code input {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.swatch i,
+.code i {
+  flex: none;
+  width: 34px;
+  height: 18px;
+  background:
+    linear-gradient(var(--whole), var(--whole)),
+    var(--board);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--o-line, #3d3b40);
+}
+
+.swatch:hover {
+  color: inherit;
+}
+
+.swatch:hover i,
+.swatch[aria-expanded="true"] i {
+  box-shadow:
+    0 0 0 1px var(--gui-head),
+    0 0 0 2px var(--c1);
+}
+
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px 16px;
+  gap: 10px;
+  width: 244px;
+  padding: 10px;
+}
+
+.area {
+  position: relative;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.area i {
+  position: absolute;
+  top: calc(var(--y) * 100%);
+  border: 2px solid #fff;
+  outline: 1px solid rgb(0 0 0 / 0.8);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.area:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.shade {
+  height: 124px;
+  background:
+    linear-gradient(transparent, #000),
+    linear-gradient(90deg, #fff, transparent),
+    var(--pure);
+}
+
+.shade i {
+  left: calc(var(--x) * 100%);
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
+}
+
+.hue {
+  background: linear-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.opacity {
+  background:
+    linear-gradient(var(--solid), transparent),
+    var(--board);
+}
+
+.hue i,
+.opacity i {
+  inset-inline: -2px;
+  height: 7px;
+}
+
+.code {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 4px;
+  align-items: center;
+  height: 32px;
+  padding-inline: 9px 7px;
+  background: #131215;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #3d3b40;
+}
+
+.code:focus-within {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.code span {
+  color: #b9b3b9;
+}
+
+.code input {
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-transform: uppercase;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+
+@media (max-width: 900px) {
+  .select {
+    min-height: 38px;
+    font-size: 1rem;
+  }
+
+  .list {
+    font-size: 1rem;
+  }
+
+  .list > div {
+    min-height: 42px;
+    padding-inline: 14px 18px;
+  }
+
+  .swatch {
+    min-height: 34px;
+  }
+
+  .swatch i {
+    width: 42px;
+    height: 24px;
+  }
+
+  .picker {
+    grid-template-columns: minmax(0, 1fr) 26px 26px;
+    width: 288px;
+  }
+
+  .shade {
+    height: 168px;
+  }
+
+  .shade i {
+    width: 19px;
+    height: 19px;
+  }
+
+  .hue i,
+  .opacity i {
+    height: 11px;
+  }
+
+  .code {
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+
+@keyframes down {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0 0 -40px);
+  }
+}
+
+@keyframes up {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+
+  to {
+    clip-path: inset(-40px 0 0);
+  }
+}

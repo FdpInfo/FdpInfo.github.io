@@ -9,6 +9,8 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { ColorField } from "@/components/fields/ColorField";
+import { Select } from "@/components/fields/Select";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
 import { normalize } from "@/lib/search";
@@ -85,7 +87,7 @@ function Name({ option, bench }: { option: Option; bench: Bench }) {
     <span
       className={styles.name}
       translate="no"
-      title={bench.english && !bench.wide ? option.about : undefined}
+      data-tip={(bench.english && !bench.wide && option.about) || undefined}
       data-found={found || undefined}
     >
       {parts.map((part, index) => (
@@ -94,7 +96,7 @@ function Name({ option, bench }: { option: Option; bench: Bench }) {
           {part}
         </span>
       ))}
-      {acts ? <i className={styles.dot} title={text.acts} /> : null}
+      {acts ? <i className={styles.dot} data-tip={text.acts} /> : null}
     </span>
   );
 }
@@ -284,21 +286,14 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
     case "choice":
       return (
         <div className={styles.option}>
-          <label>
-            <span className={styles.line}>{name}</span>
-            <select
-              aria-label={option.name}
-              value={value as string}
-              aria-describedby={described}
-              onChange={(event) => change(event.target.value)}
-            >
-              {option.choices.map((choice) => (
-                <option key={choice} translate="no">
-                  {choice}
-                </option>
-              ))}
-            </select>
-          </label>
+          <span className={styles.line}>{name}</span>
+          <Select
+            label={option.name}
+            value={value as string}
+            choices={option.choices}
+            described={described}
+            onChange={change}
+          />
           {about}
         </div>
       );
@@ -326,25 +321,21 @@ function Control({ option, bench }: { option: Option; bench: Bench }) {
         </div>
       );
     }
-    case "color": {
-      const color = value as string;
+    case "color":
       return (
         <div className={styles.option}>
-          <label className={styles.line}>
+          <span className={styles.line}>
             {name}
-            <code>{color.slice(0, 7)}</code>
-            <input
-              type="color"
-              aria-label={option.name}
-              value={color.slice(0, 7)}
-              aria-describedby={described}
-              onChange={(event) => change(event.target.value + color.slice(7))}
+            <ColorField
+              label={option.name}
+              value={value as string}
+              described={described}
+              onChange={change}
             />
-          </label>
+          </span>
           {about}
         </div>
       );
-    }
     case "text":
       return (
         <div className={styles.option}>

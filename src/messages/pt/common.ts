@@ -60,6 +60,7 @@ const common: Messages["common"] = {
   gui: {
     title: "ClickGUI",
     search: "Digite para filtrar módulos",
+    clear: "Limpar busca",
     noResults: "Nenhum módulo com “{query}”.",
     more: "e mais {count}",
     moreAria: "Ver todos os módulos da categoria {category}",
@@ -91,6 +92,12 @@ const common: Messages["common"] = {
     hit: "Bater",
     block: "Bloquear",
     math: "A espada se mexe com as mesmas contas do client.",
+    color: {
+      shade: "Saturação e brilho",
+      hue: "Matiz",
+      opacity: "Opacidade",
+      code: "Código da cor",
+    },
   },
   categories: {
     combat: "Combate",

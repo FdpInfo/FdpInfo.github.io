@@ -60,6 +60,7 @@ const common: Messages["common"] = {
   gui: {
     title: "ClickGUI",
     search: "Введите название модуля",
+    clear: "Очистить поиск",
     noResults: "По запросу «{query}» модулей нет.",
     more: "Ещё {count}",
     moreAria: "Все модули категории «{category}»",
@@ -91,6 +92,12 @@ const common: Messages["common"] = {
     hit: "Ударить",
     block: "Блок",
     math: "Меч движется по тем же формулам, что и в клиенте.",
+    color: {
+      shade: "Насыщенность и яркость",
+      hue: "Оттенок",
+      opacity: "Непрозрачность",
+      code: "Код цвета",
+    },
   },
   categories: {
     combat: "Бой",

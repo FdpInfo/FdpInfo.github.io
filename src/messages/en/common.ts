@@ -58,6 +58,7 @@ const common = {
   gui: {
     title: "ClickGUI",
     search: "Type to filter modules",
+    clear: "Clear search",
     noResults: "No module matches “{query}”.",
     more: "+{count} more",
     moreAria: "See every module in {category}",
@@ -89,6 +90,12 @@ const common = {
     hit: "Hit",
     block: "Block",
     math: "The sword moves with the same math as the client.",
+    color: {
+      shade: "Saturation and brightness",
+      hue: "Hue",
+      opacity: "Opacity",
+      code: "Color code",
+    },
   },
   categories: {
     combat: "Combat",

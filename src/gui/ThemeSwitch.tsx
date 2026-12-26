@@ -17,7 +17,7 @@ export function ThemeSwitch({ name, className }: { name?: boolean; className?: s
       type="button"
       className={`${styles.button} ${className ?? ""}`}
       aria-label={name ? `${theme}. ${label}` : label}
-      title={label}
+      data-tip={label}
       onClick={switchAuto}
     >
       <span className={styles.swatch}>

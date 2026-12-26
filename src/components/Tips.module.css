@@ -1,0 +1,22 @@
+.tip {
+  position: fixed;
+  inset: 0 auto auto 0;
+  display: none;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 16px));
+  margin: 0;
+  padding: 6px 10px;
+  color: #f4f1f3;
+  font: 500 0.8125rem/1.4 var(--font-gui), system-ui, sans-serif;
+  letter-spacing: 0;
+  background: var(--gui-head);
+  border: 0;
+  box-shadow:
+    0 0 0 1px var(--c1),
+    0 10px 26px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+
+.tip:popover-open {
+  display: block;
+}

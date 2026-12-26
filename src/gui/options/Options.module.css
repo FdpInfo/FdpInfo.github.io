@@ -64,9 +64,10 @@
   margin-bottom: var(--o-gap);
 }
 
-.option > label:not(.line) {
+.option > label {
   display: grid;
   gap: 2px;
+  cursor: pointer;
 }
 
 .line {
@@ -77,11 +78,6 @@
   width: 100%;
   min-height: var(--o-row);
   text-align: left;
-}
-
-.option > label:not(.line),
-.option > label.line:has([type="color"]) {
-  cursor: pointer;
 }
 
 .name {
@@ -105,18 +101,13 @@
 }
 
 .line output,
-.line em,
-.line code {
+.line em {
   flex: none;
   max-width: 60%;
   color: var(--o-soft);
   font: inherit;
   font-variant-numeric: tabular-nums;
   text-align: right;
-}
-
-.line code {
-  margin-left: auto;
 }
 
 .about {
@@ -240,7 +231,7 @@
   outline-offset: 2px;
 }
 
-.option :is(select, [type="text"]) {
+.option > label > [type="text"] {
   width: 100%;
   height: 30px;
   padding: 0 7px;
@@ -250,30 +241,6 @@
   border: 1px solid var(--o-line);
   border-radius: 2px;
   user-select: text;
-}
-
-.option select {
-  cursor: pointer;
-}
-
-.option [type="color"] {
-  flex: none;
-  width: 34px;
-  height: 20px;
-  padding: 0;
-  background: none;
-  border: 1px solid var(--o-line);
-  border-radius: 2px;
-  cursor: pointer;
-}
-
-.option [type="color"]::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-
-.option [type="color"]::-webkit-color-swatch {
-  border: 0;
-  border-radius: 1px;
 }
 
 .many {
@@ -309,12 +276,7 @@
   padding: 4px 10px;
   overflow-wrap: anywhere;
   font-weight: 700;
-  list-style: none;
   background: rgb(255 255 255 / 0.05);
-}
-
-.group summary::-webkit-details-marker {
-  display: none;
 }
 
 .group summary::before {
@@ -407,16 +369,13 @@
   box-shadow: inset 0 0 0 1px var(--c1);
 }
 
-.option :is(button, select, input):focus-visible,
+.option button:focus-visible,
+.option > label > [type="text"]:focus-visible,
 .group summary:focus-visible,
 .foot button:focus-visible,
 .state button:focus-visible {
   outline: 2px solid var(--o-text);
   outline-offset: 1px;
-}
-
-.option .track input:focus-visible {
-  outline: 0;
 }
 
 .state {
@@ -450,14 +409,9 @@
     min-height: 36px;
   }
 
-  .option :is(select, [type="text"]) {
+  .option > label > [type="text"] {
     height: 38px;
     font-size: 1rem;
-  }
-
-  .option [type="color"] {
-    width: 42px;
-    height: 28px;
   }
 
   .track {

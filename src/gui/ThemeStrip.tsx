@@ -38,7 +38,7 @@ export function ThemeStrip() {
           role="radio"
           aria-checked={name === current}
           aria-label={name}
-          title={name}
+          data-tip={name}
           tabIndex={name === current ? 0 : -1}
           style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
           onClick={() => setTheme(name, true)}
