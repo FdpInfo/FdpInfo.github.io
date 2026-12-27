@@ -49,10 +49,6 @@
   grid-column: span 2;
 }
 
-.features li:nth-child(n + 4) {
-  grid-column: span 3;
-}
-
 .features img {
   width: 100%;
 }
@@ -120,8 +116,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .features li,
-  .features li:nth-child(n + 4) {
+  .features li {
     grid-column: auto;
   }
 }

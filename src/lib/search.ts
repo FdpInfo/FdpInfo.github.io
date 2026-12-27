@@ -38,7 +38,7 @@ export const PLACES: Record<ProductKey, Target[]> = {
   julia: [
     { key: "home", href: "/julia/", words: "visual mod visuals" },
     { key: "download", href: "/julia/#download", words: "get baixar descargar скачать 下载 jar latest build" },
-    { key: "features", href: "/julia/#changes", words: "weapons trails particles hud menu presets motion blur" },
+    { key: "features", href: "/julia/#changes", words: "weapons cosmetics wings glasses halos capes trails arrows pearls block outline music spotify particles hud menu presets motion blur musica flechas contorno музыка 音乐 asas oculos alas gafas крылья очки 翅膀 眼镜" },
     { key: "skies", href: "/julia/#skies", words: "sky dynamic shader background black hole aurora night synthwave ceu cielo небо 天空" },
     { key: "changelogs", href: "/julia/changelogs/", words: NOTES },
     { key: "install", href: "/julia/#install", words: `${STEPS} forge lunar` },

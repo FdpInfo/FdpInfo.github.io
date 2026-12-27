@@ -35,7 +35,11 @@ import { Skies } from "./skies/Skies";
 const MEDIA = [
   { name: "skies", clip: true, width: 480, height: 270 },
   { name: "weapons", clip: true, width: 480, height: 270 },
+  { name: "cosmetics", clip: true, width: 480, height: 270 },
   { name: "movement", clip: true, width: 480, height: 270 },
+  { name: "shots", clip: true, width: 480, height: 270 },
+  { name: "outline", clip: true, width: 480, height: 270 },
+  { name: "music", clip: true, width: 480, height: 270 },
   { name: "hud", clip: false, width: 1280, height: 720 },
   { name: "menu", clip: false, width: 1040, height: 585 },
 ];

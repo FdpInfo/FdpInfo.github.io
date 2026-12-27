@@ -36,8 +36,28 @@ const julia = {
         "36 weapons, smooth or as 3D pixel art, with inspects and dual wield. You can also import your own.",
     },
     {
+      title: "Cosmetics",
+      text:
+        "31 wings, 15 glasses, 14 halos and 13 capes that only you see. New: already in the latest build, coming in the next release.",
+    },
+    {
       title: "Movement",
       text: "24 trails behind you and 24 effects where you land or jump.",
+    },
+    {
+      title: "Arrows and pearls",
+      text:
+        "20 of the trails also follow what you shoot or throw: arrows, pearls, snowballs, eggs, potions and the fishing hook. New: already in the latest build.",
+    },
+    {
+      title: "Block outline",
+      text:
+        "24 looks for the block you aim at, from neon to dripping honey, that also show how close it is to breaking. New: already in the latest build.",
+    },
+    {
+      title: "Music",
+      text:
+        "The island shows what is playing on Spotify, with the cover and bars that follow the sound. No login: it reads the media controls of Windows. New: already in the latest build.",
     },
     {
       title: "HUD",

@@ -38,8 +38,28 @@ const julia: Messages["julia"] = {
         "36 armas, lisas ou em pixel art 3D, com animações de inspeção e a opção de usar uma em cada mão. Também dá para importar as suas.",
     },
     {
+      title: "Cosméticos",
+      text:
+        "31 asas, 15 óculos, 14 auréolas e 13 capas que só você vê. Novidade: já está na build mais recente e chega no próximo release.",
+    },
+    {
       title: "Movimento",
       text: "24 rastros atrás de você e 24 efeitos onde você cai ou pula.",
+    },
+    {
+      title: "Flechas e pérolas",
+      text:
+        "20 dos rastros também seguem o que você atira: flechas, pérolas, bolas de neve, ovos, poções e o anzol. Novidade: já está na build mais recente.",
+    },
+    {
+      title: "Contorno do bloco",
+      text:
+        "24 visuais para o bloco que você mira, do neon ao mel escorrendo, que também mostram quanto falta para quebrar. Novidade: já está na build mais recente.",
+    },
+    {
+      title: "Música",
+      text:
+        "A ilha mostra o que toca no Spotify, com a capa e barras que seguem o som. Sem login: ela lê os controles de mídia do Windows. Novidade: já está na build mais recente.",
     },
     {
       title: "HUD",
