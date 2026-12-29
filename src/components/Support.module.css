@@ -10,22 +10,12 @@
   position: relative;
 }
 
-.mark {
-  position: absolute;
-  top: calc(var(--gap) * -0.7);
-  right: -4vw;
-  width: clamp(200px, 21vw, 320px);
-  height: auto;
-  opacity: 0.13;
-}
-
 .head {
   position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 24px 40px;
   align-items: flex-end;
-  justify-content: space-between;
 }
 
 .head p {

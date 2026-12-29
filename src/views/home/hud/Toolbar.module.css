@@ -109,3 +109,5 @@
     margin-left: auto;
   }
 }
+.editor i { border-radius: 999px; }
+.editor i::before { border-radius: 50%; }

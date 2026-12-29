@@ -59,7 +59,7 @@
   box-sizing: content-box;
   padding: 3px;
   background: #0d0c0e;
-  border-radius: 3px;
+  border-radius: 12px;
 }
 
 .bar {
@@ -119,7 +119,7 @@
   font-weight: 600;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 12px;
 }
 
 .filters button:focus-visible,
@@ -417,4 +417,10 @@
   .versions :is(details, section) {
     scroll-margin-top: 84px;
   }
+}
+
+.bar label,
+.products a,
+.filters button {
+  border-radius: 12px;
 }

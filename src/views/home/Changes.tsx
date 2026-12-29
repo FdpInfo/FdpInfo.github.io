@@ -28,26 +28,30 @@ export function Changes({ teaser }: { teaser: Teaser }) {
               total: number(teaser.total, locale),
             })}
           </p>
-          <div className="actions">
-            <Link className="btn" href={href(`/changelogs/#${anchor(teaser.version)}`)}>
-              {changes.all}
-            </Link>
-            <Link className="btn btn--plain" href={href("/download/")}>
-              {changes.get}
-            </Link>
-          </div>
         </div>
-        <ul className={styles.list} role="list">
-          {teaser.groups.map(({ title, count, first }) => (
-            <li key={title}>
-              <h3 lang="en">
-                <Link href={href(`/changelogs/#${anchor(teaser.version, title)}`)}>{title}</Link>
-              </h3>
-              <span>{fill(changes.count, { count: number(count, locale) })}</span>
-              <p lang="en">{first}</p>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.card}>
+          <ul className={styles.list}>
+            {teaser.groups.map(({ title, count, first }) => (
+              <li key={title}>
+                <div className={styles.groupTitle}>
+                  <Link lang="en" href={href(`/changelogs/#${anchor(teaser.version, title)}`)}>{title}</Link>
+                  <span>{fill(changes.count, { count: number(count, locale) })}</span>
+                </div>
+                <ul>
+                  <li lang="en">{first}</li>
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className={`actions ${styles.actions}`}>
+          <Link className="btn" href={href(`/changelogs/#${anchor(teaser.version)}`)}>
+            {changes.all}
+          </Link>
+          <Link className="btn btn--plain" href={href("/download/")}>
+            {changes.get}
+          </Link>
+        </div>
       </div>
     </section>
   );

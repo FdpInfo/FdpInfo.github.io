@@ -82,7 +82,7 @@
 
 .float .head {
   height: 14px;
-  margin-inline: -4px;
+  margin-inline: 0;
   background: linear-gradient(90deg, transparent, var(--c1));
   border-radius: 3px;
   text-shadow: 0.8px 0.8px rgb(0 0 0 / 0.6);
@@ -269,3 +269,4 @@
     scroll-margin-top: calc(124px + var(--high));
   }
 }
+

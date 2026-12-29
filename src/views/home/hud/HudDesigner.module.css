@@ -4,10 +4,14 @@
 
 .top {
   display: grid;
-  grid-template-columns: auto minmax(0, 30em);
-  gap: 0 clamp(28px, 5vw, 88px);
-  align-items: end;
-  justify-content: space-between;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.top :global(.lead) {
+  max-width: 48em;
+  margin: 0;
 }
 
 .box {
@@ -85,12 +89,6 @@
 @media (hover: none) {
   .tips {
     display: none;
-  }
-}
-
-@media (max-width: 1100px) {
-  .top {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -11,12 +11,12 @@ const PANEL = "#1d1c1f";
 const WHITE = "#ffffff";
 
 export const THEME_KEY = "fdp-look";
-export const DEFAULT_THEME = "Purplin";
+export const DEFAULT_THEME = "Cyber";
 
 export const CYCLE = [
   DEFAULT_THEME,
   "Amin",
-  "Cyber",
+  "Purplin",
   "Quepal",
   "Venom",
   "Lava",

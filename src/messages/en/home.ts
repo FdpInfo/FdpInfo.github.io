@@ -5,6 +5,13 @@ const home = {
     gui: "This menu works. Turn a module on and watch the page.",
   },
   servers: "Minecraft servers",
+  stats: {
+    title: "FDP Client in numbers",
+    downloads: "Downloads",
+    stars: "Stars",
+    commits: "Commits",
+    contributors: "Contributors",
+  },
   numbers:
     "{downloads}\u00a0downloads, {stars}\u00a0stars and {commits}\u00a0commits by {people}\u00a0people. All of it in the open.",
   install: {
@@ -137,7 +144,7 @@ const home = {
           "The interface has English, Portuguese from Brazil and from Portugal, Russian, Bulgarian, and Simplified and Traditional Chinese.",
       },
     ],
-    more: "Something else? Ask on Discord",
+    more: "Have more questions? Ask on",
   },
 };
 

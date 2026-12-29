@@ -1,6 +1,6 @@
 "use client";
 
-import { DiscordIcon, GitHubIcon } from "@/components/icons";
+import { RemixIcon } from "@/components/RemixIcon";
 import { Scene } from "@/components/Scene";
 import { Support } from "@/components/Support";
 import { asset } from "@/lib/asset";
@@ -38,14 +38,14 @@ export function Community({ stats }: { stats: Stats }) {
         <div className="wrap">
           <div className={styles.doors}>
             <a className={styles.discord} href={DISCORD}>
-              <DiscordIcon size={56} />
+              <RemixIcon name="discord" />
               <h2 className="title--mid">{text.discord.title}</h2>
               <p>{text.discord.text}</p>
               <span className="btn btn--plain">{text.discord.button}</span>
-              <DiscordIcon size={300} />
+              <RemixIcon name="discord" />
             </a>
             <div className={styles.github}>
-              <GitHubIcon size={56} />
+              <RemixIcon name="github" />
               <h2 className="title--mid">{text.github.title}</h2>
               <p>{text.github.text}</p>
               <dl>

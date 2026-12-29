@@ -5,6 +5,7 @@ const common: Messages["common"] = {
     label: "Principal",
     home: "FDP Client, página inicial",
     download: "Download",
+    forks: "Forks",
     modules: "Módulos",
     features: "Recursos",
     changelog: "Changelog",

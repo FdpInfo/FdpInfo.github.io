@@ -5,11 +5,16 @@ import { closeDialog, openDialog } from "@/gui/store";
 import { ThemeSwitch } from "@/gui/ThemeSwitch";
 import { useHref, useT } from "@/lib/i18n/client";
 import { DISCORD } from "@/lib/links";
-import { CloseIcon, DiscordIcon, GitHubIcon } from "./icons";
+import { RemixIcon } from "./RemixIcon";
 import { LanguageLinks } from "./LanguageMenu";
 import styles from "./Menu.module.css";
 import { Modal } from "./Modal";
-import { NavLabel, useNav } from "./nav";
+import { useNav } from "./nav";
+
+const icons: Record<string, string> = {
+  download: "download", modules: "apps", features: "apps",
+  changelog: "calendar-event", julia: "gamepad", zavz: "seedling", community: "group",
+};
 
 export function Menu() {
   const { nav } = useT("common");
@@ -23,7 +28,7 @@ export function Menu() {
         aria-label={nav.close}
         onClick={() => closeDialog()}
       >
-        <CloseIcon size={26} />
+        <RemixIcon name="close" />
       </button>
       <nav aria-label={nav.label} className={styles.pages}>
         {items.map((item) => (
@@ -33,7 +38,8 @@ export function Menu() {
             aria-current={item.current ? "page" : undefined}
             onClick={() => closeDialog()}
           >
-            <NavLabel item={item} />
+            <RemixIcon name={icons[item.key] ?? "apps"} active={item.current} />
+            {item.label}
           </Link>
         ))}
       </nav>
@@ -52,10 +58,10 @@ export function Menu() {
       </ul>
       <p className={styles.out}>
         <a href={DISCORD}>
-          <DiscordIcon /> Discord
+          <RemixIcon name="discord" /> Discord
         </a>
         <a href={product.repo}>
-          <GitHubIcon /> GitHub
+          <RemixIcon name="github" /> GitHub
         </a>
       </p>
     </Modal>

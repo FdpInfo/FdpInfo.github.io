@@ -1,31 +1,34 @@
 "use client";
 
+import { RemixIcon } from "@/components/RemixIcon";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { number } from "@/lib/i18n/format";
 import type { Stats } from "@/lib/stats";
 import styles from "./Statement.module.css";
 
+const METRICS = [
+  { key: "downloads", icon: "download-2" },
+  { key: "stars", icon: "star" },
+  { key: "commits", icon: "git-commit" },
+  { key: "contributors", icon: "team" },
+] as const;
+
 export function Statement({ stats }: { stats: Stats }) {
-  const { numbers } = useT("home");
+  const { stats: labels } = useT("home");
   const { locale } = useLocale();
-  const values: Record<string, number> = {
-    downloads: stats.downloads,
-    stars: stats.stars,
-    commits: stats.commits,
-    people: stats.contributors,
-  };
   return (
-    <section className={`wrap ${styles.statement}`}>
-      <p>
-        {numbers.split(/(\{\w+\})/).map((part) => {
-          const value = values[part.slice(1, -1)];
-          return value && part.startsWith("{") ? (
-            <strong key={part}>{number(value, locale)}</strong>
-          ) : (
-            part
-          );
-        })}
-      </p>
+    <section id="project-stats" className={`wrap ${styles.statement}`} aria-label={labels.title}>
+      <ul className={styles.cards}>
+        {METRICS.map(({ key, icon }) => (
+          <li key={key} className={styles.card}>
+            <span className={styles.icon}><RemixIcon name={icon} /></span>
+            <div className={styles.metric}>
+              <span className={styles.label}>{labels[key]}</span>
+              <strong>{number(stats[key], locale)}</strong>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -26,6 +26,7 @@ export function Hero({ about: first, stars }: { about: Descriptions; stars: numb
   return (
     <section id="top" className={styles.hero} data-top="home">
       <Stage />
+      <ArrayList className={styles.hud} />
       <div className={`wrap ${styles.intro}`}>
         <h1 data-plain="">
           <span>FDP</span>
@@ -38,7 +39,6 @@ export function Hero({ about: first, stars }: { about: Descriptions; stars: numb
             {hero.download}
           </Link>
           <StarLink product="fdp" stars={stars} />
-          <ArrayList className={styles.hud} />
         </div>
       </div>
       <div className={`wrap ${styles.menu}`}>

@@ -10,7 +10,7 @@ import { loadDescriptions, type Descriptions } from "@/lib/i18n/descriptions";
 import { fill } from "@/lib/i18n/format";
 import { PRODUCT_LIST, productAt } from "@/lib/products";
 import { PAGES, PLACES, normalize, score, type Target } from "@/lib/search";
-import { CloseIcon, SearchIcon } from "./icons";
+import { RemixIcon } from "./RemixIcon";
 import { Modal } from "./Modal";
 import styles from "./Palette.module.css";
 
@@ -126,7 +126,7 @@ function Search() {
   return (
     <div className={styles.box}>
       <label className={styles.field}>
-        <SearchIcon size={24} />
+        <RemixIcon name="search" active />
         <span className="sr">{palette.label}</span>
         <input
           autoFocus
@@ -147,7 +147,7 @@ function Search() {
         />
       </label>
       <button type="button" className={styles.close} aria-label={nav.close} onClick={() => closeDialog()}>
-        <CloseIcon size={24} />
+        <RemixIcon name="close" />
       </button>
       <div ref={list} id={`${id}-list`} role="listbox" aria-label={palette.results} className={styles.list}>
         {groups.map(({ label, items: rows }) => (

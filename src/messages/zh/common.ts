@@ -5,6 +5,7 @@ const common: Messages["common"] = {
     label: "主导航",
     home: "FDP Client 首页",
     download: "下载",
+    forks: "分支版本",
     modules: "模块",
     features: "功能",
     changelog: "更新日志",

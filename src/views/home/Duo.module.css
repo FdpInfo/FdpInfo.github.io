@@ -1,19 +1,24 @@
 .duo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  background: var(--c1);
-  border-block: 4px solid var(--c1);
+  gap: clamp(16px, 2vw, 28px);
+  width: calc(100% - var(--edge) * 2);
+  max-width: 1360px;
+  margin-inline: auto;
+  margin-bottom: 120px;
 }
 
 .duo article {
-  --ring: #f4f1f3;
+  --ring: var(--ink);
 
   display: flex;
   flex-direction: column;
   min-width: 0;
-  color: #fff;
-  background: #141216;
+  color: var(--text);
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 22px;
 }
 
 .duo .clip {
@@ -42,11 +47,7 @@
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(22px, 2.6vw, 44px) var(--edge) clamp(28px, 3vw, 52px);
-}
-
-.zavz .body {
-  padding-left: clamp(22px, 3vw, 52px);
+  padding: clamp(20px, 2.4vw, 36px);
 }
 
 .name {
@@ -71,7 +72,7 @@
 .body > p:not(.name) {
   max-width: 34em;
   margin-block: 14px 24px;
-  color: #d3cdd2;
+  color: var(--muted);
   font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
   line-height: 1.5;
 }
@@ -84,8 +85,5 @@
   .duo {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .zavz .body {
-    padding-left: var(--edge);
-  }
 }
+
