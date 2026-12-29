@@ -1,9 +1,11 @@
 .servers {
+  --strip-bg: #0d0c0e;
+
   padding-block: 34px 40px;
   position: relative;
   overflow: hidden;
-  background: #0d0c0e;
-  border-block: 1px solid #2d2930;
+  background: var(--strip-bg);
+  border-block: 1px solid var(--line);
 }
 
 .servers::before,
@@ -13,7 +15,7 @@
   z-index: 1;
   width: 11%;
   content: "";
-  background: linear-gradient(90deg, #0d0c0e, transparent);
+  background: linear-gradient(90deg, var(--strip-bg), transparent);
   pointer-events: none;
 }
 
@@ -89,4 +91,9 @@
   .track img {
     height: 62px;
   }
+}
+
+
+:global(html[data-mods~="Fullbright"]) .servers {
+  --strip-bg: #ded8d4;
 }

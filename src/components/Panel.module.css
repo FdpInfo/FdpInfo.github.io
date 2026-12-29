@@ -42,3 +42,20 @@
   flex-direction: column;
   padding: 20px clamp(18px, 2vw, 28px) clamp(20px, 2vw, 28px);
 }
+
+
+:global(html[data-mods~="Fullbright"]) .panel {
+  --text: #17141a;
+  --muted: #524b53;
+  --faint: #6f6770;
+  --line: #cfc8c4;
+  --bg: #f3f0ee;
+  --bg-2: #e8e4e1;
+  --ink: var(--ink-on-light);
+  color-scheme: light;
+  background: var(--bg-2);
+  box-shadow: 0 0 0 1px var(--line), 0 14px 32px rgb(30 20 25 / .12);
+}
+:global(html[data-mods~="Fullbright"]) .head {
+  background: #ded8d4;
+}

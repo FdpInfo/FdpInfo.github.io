@@ -50,7 +50,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(20px, 2.4vw, 36px);
-  margin-top: 0;
+  margin-top: 18px;
 }
 
 .ways p {
@@ -94,7 +94,7 @@
 
   .ways {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 0;
+    margin-top: 12px;
   }
 
   .ways p {

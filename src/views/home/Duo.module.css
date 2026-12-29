@@ -9,12 +9,12 @@
 }
 
 .duo article {
-  --ring: #f4f1f3;
+  --ring: var(--ink);
 
   display: flex;
   flex-direction: column;
   min-width: 0;
-  color: #fff;
+  color: var(--text);
   overflow: hidden;
   background: var(--bg-2);
   border: 1px solid var(--line);
@@ -72,7 +72,7 @@
 .body > p:not(.name) {
   max-width: 34em;
   margin-block: 14px 24px;
-  color: #d3cdd2;
+  color: var(--muted);
   font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
   line-height: 1.5;
 }
