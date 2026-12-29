@@ -19,6 +19,8 @@ import { Servers } from "./Servers";
 import { Showcase } from "./Showcase";
 import { Statement } from "./Statement";
 import { Themes } from "./Themes";
+import styles from "./Home.module.css";
+import { ScrollReveal } from "./ScrollReveal";
 
 const TEASER_GROUPS = 7;
 
@@ -59,6 +61,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
           __html: JSON.stringify(clientJsonLd(meta.home.description)),
         }}
       />
+      <ScrollReveal className={styles.home}>
       <Hero about={about} stars={stats.stars} />
       <Servers />
       <Statement stats={stats} />
@@ -72,6 +75,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
       <Changes teaser={getTeaser()} />
       <Support product="fdp" stars={stats.stars} />
       <Questions />
+      </ScrollReveal>
     </PageMessages>
   );
 }

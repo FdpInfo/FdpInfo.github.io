@@ -8,9 +8,8 @@ import { useHref, useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
 import { OWNER } from "@/lib/links";
 import { PRODUCTS, type ProductKey } from "@/lib/products";
-import { CheckIcon, GitHubIcon } from "./icons";
+import { CheckIcon } from "./icons";
 import { PixelIcon } from "./PixelIcon";
-import { StarLink } from "./StarLink";
 import styles from "./Support.module.css";
 
 const KEY = "fdp-help";
@@ -26,7 +25,7 @@ function read(): string[] {
   }
 }
 
-export function Support({ product, stars }: { product: ProductKey; stars?: number }) {
+export function Support({ product }: { product: ProductKey; stars?: number }) {
   const { support } = useT("common");
   const href = useHref();
   const { name, repo, idea, bug, guide } = PRODUCTS[product];
@@ -50,13 +49,11 @@ export function Support({ product, stars }: { product: ProductKey; stars?: numbe
   return (
     <section id="support" className={`section ${styles.support}`}>
       <div className="wrap">
-        <GitHubIcon className={styles.mark} />
         <div className={styles.head}>
           <div>
             <h2 className="title title--mid">{fill(support.title, { name })}</h2>
             <p>{support.text}</p>
           </div>
-          <StarLink product={product} stars={stars} onClick={() => finish("star")} />
         </div>
         <ul className={styles.quests} role="list">
           {QUESTS.map((quest) => (

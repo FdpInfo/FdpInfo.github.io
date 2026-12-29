@@ -151,3 +151,29 @@
     font-size: 1.75rem;
   }
 }
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.tooltip {
+  position: fixed;
+  z-index: 70;
+  width: min(340px, calc(100vw - 24px));
+  padding: 14px 16px;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 0.4);
+  pointer-events: none;
+  font: 400 0.9rem/1.5 var(--body);
+}
+.tooltip strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.tooltip div { color: var(--muted); }
+.tooltip em { font-style: normal; color: var(--ink); }

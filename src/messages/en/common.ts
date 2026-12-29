@@ -3,6 +3,7 @@ const common = {
     label: "Main",
     home: "FDP Client, home page",
     download: "Download",
+    forks: "Forks",
     modules: "Modules",
     features: "Features",
     changelog: "Changelog",

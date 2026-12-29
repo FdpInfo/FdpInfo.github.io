@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { LOCALES, localePath } from "@/lib/i18n/config";
-import { CheckIcon, GlobeIcon } from "./icons";
+import { RemixIcon } from "./RemixIcon";
 import styles from "./LanguageMenu.module.css";
 
 export function LanguageLinks({ onPick }: { onPick?: () => void }) {
@@ -26,7 +26,7 @@ export function LanguageLinks({ onPick }: { onPick?: () => void }) {
         }}
       >
         {label}
-        {code === locale ? <CheckIcon size={18} /> : null}
+        {code === locale ? <RemixIcon name="check" active /> : null}
       </a>
     </li>
   ));
@@ -69,8 +69,9 @@ export function LanguageMenu() {
         aria-label={`${nav.language}: ${LOCALES.find(({ code }) => code === locale)!.label}`}
         onClick={() => setOpen(!open)}
       >
-        <GlobeIcon />
+        <RemixIcon name="global" active={open} />
         <span aria-hidden="true">{locale}</span>
+        <span className={styles.chevron} aria-hidden="true" />
       </button>
       {open ? (
         <ul className={styles.list} role="list">

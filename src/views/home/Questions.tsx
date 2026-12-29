@@ -1,6 +1,7 @@
 "use client";
 
 import { Rich } from "@/components/Rich";
+import { RemixIcon } from "@/components/RemixIcon";
 import { useT } from "@/lib/i18n/client";
 import { DISCORD } from "@/lib/links";
 import styles from "./Questions.module.css";
@@ -10,11 +11,12 @@ export function Questions() {
   return (
     <section id="questions" className="section">
       <div className={`wrap ${styles.layout}`}>
-        <div>
+        <div className={styles.intro}>
           <h2 className="title">{questions.title}</h2>
           <p className="lead">
-            <a className="link" href={DISCORD}>
-              {questions.more}
+            <span>{questions.more}</span>
+            <a className={styles.discord} href={DISCORD} aria-label="Discord" target="_blank" rel="noopener noreferrer">
+              <RemixIcon name="discord" />
             </a>
           </p>
         </div>

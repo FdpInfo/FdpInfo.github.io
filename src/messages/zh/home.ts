@@ -7,6 +7,13 @@ const home: Messages["home"] = {
     gui: "这个菜单真的能用。开启一个模块，看看页面有什么变化。",
   },
   servers: "Minecraft 服务器",
+  stats: {
+    title: "FDP Client 数据统计",
+    downloads: "下载次数",
+    stars: "星标",
+    commits: "提交次数",
+    contributors: "贡献者",
+  },
   numbers:
     "{downloads}\u00a0次下载，{stars}\u00a0个\u00a0Star，{people}\u00a0人贡献了 {commits}\u00a0次提交。全部公开。",
   install: {
@@ -138,7 +145,7 @@ const home: Messages["home"] = {
           "界面支持英语、葡萄牙语（巴西和葡萄牙）、俄语、保加利亚语、简体中文和繁体中文。",
       },
     ],
-    more: "还有别的问题？去 Discord 问吧",
+    more: "还有别的问题？欢迎提问",
   },
 };
 

@@ -11,10 +11,12 @@
   flex-direction: column;
   min-width: 0;
   color: var(--text);
-  background: #202022;
+  background: #202121;
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--c1) 60%, transparent),
     0 22px 54px rgb(0 0 0 / 0.42);
+  border-radius: 20px;
+  overflow: hidden;
   color-scheme: dark;
 }
 
@@ -25,7 +27,7 @@
   min-height: 76px;
   padding: 10px clamp(18px, 2vw, 28px);
   font-size: clamp(2.5rem, 3.6vw, 3.25rem);
-  background: linear-gradient(#262628, #171718);
+  background: #252727;
 }
 
 .head img {

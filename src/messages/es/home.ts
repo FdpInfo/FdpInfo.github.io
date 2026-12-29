@@ -7,6 +7,13 @@ const home: Messages["home"] = {
     gui: "Este menú funciona. Activa un módulo y mira la página.",
   },
   servers: "Servidores de Minecraft",
+  stats: {
+    title: "FDP Client en cifras",
+    downloads: "Descargas",
+    stars: "Estrellas",
+    commits: "Commits",
+    contributors: "Colaboradores",
+  },
   numbers:
     "{downloads}\u00a0descargas, {stars}\u00a0estrellas y {commits}\u00a0commits de {people}\u00a0personas. Todo a la vista.",
   install: {
@@ -139,7 +146,7 @@ const home: Messages["home"] = {
           "La interfaz está en inglés, portugués de Brasil y de Portugal, ruso, búlgaro y chino simplificado y tradicional.",
       },
     ],
-    more: "¿Otra duda? Pregunta en Discord",
+    more: "¿Tienes más preguntas? Pregunta en",
   },
 };
 

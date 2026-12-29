@@ -1,5 +1,5 @@
 .install {
-  padding-bottom: var(--gap);
+  padding-bottom: clamp(56px, 8vw, 120px);
   background: var(--bg-2);
 }
 
@@ -9,8 +9,7 @@
   position: relative;
   display: grid;
   align-items: start;
-  height: min(42.7vw, 780px);
-  padding-top: clamp(40px, 5.4vw, 96px);
+  padding-block: clamp(40px, 4vw, 64px) 32px;
   overflow: hidden;
   isolation: isolate;
   color: #fff;
@@ -51,7 +50,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(20px, 2.4vw, 36px);
-  margin-top: calc(clamp(36px, 5.6vw, 96px) * -1);
+  margin-top: 0;
 }
 
 .ways p {
@@ -86,8 +85,7 @@
   .view {
     --focus: 30% 50%;
 
-    height: 104vw;
-    max-height: 560px;
+    padding-block: 32px 20px;
   }
 
   .view::after {
@@ -96,7 +94,7 @@
 
   .ways {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: -44px;
+    margin-top: 0;
   }
 
   .ways p {

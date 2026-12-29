@@ -8,14 +8,7 @@ import {
   type CSSProperties,
   type RefObject,
 } from "react";
-import {
-  ExpandIcon,
-  MutedIcon,
-  PauseIcon,
-  PlayIcon,
-  ShrinkIcon,
-  SoundIcon,
-} from "@/components/icons";
+import { RemixIcon } from "@/components/RemixIcon";
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/format";
 import { letterOf } from "@/lib/keys";
@@ -163,7 +156,7 @@ export function Bar({ video, frame }: Props) {
           data-tip={`${toggle} (K)`}
           onClick={film.toggle}
         >
-          {playing ? <PauseIcon size={26} /> : <PlayIcon size={26} />}
+          {playing ? <RemixIcon name="pause" /> : <RemixIcon name="play" />}
         </button>
         <span className={styles.time} aria-hidden="true">
           {clock(second)}
@@ -189,7 +182,7 @@ export function Bar({ video, frame }: Props) {
           data-tip={`${sound} (M)`}
           onClick={film.mute}
         >
-          {volume ? <SoundIcon size={24} /> : <MutedIcon size={24} />}
+          {volume ? <RemixIcon name="volume-up" /> : <RemixIcon name="volume-mute" />}
         </button>
         <span
           className={`${styles.rail} ${styles.volume}`}
@@ -208,7 +201,7 @@ export function Bar({ video, frame }: Props) {
         </span>
         {film.canFill() ? (
           <button type="button" aria-label={size} data-tip={`${size} (F)`} onClick={film.fill}>
-            {full ? <ShrinkIcon size={24} /> : <ExpandIcon size={24} />}
+            {full ? <RemixIcon name="fullscreen-exit" /> : <RemixIcon name="fullscreen" />}
           </button>
         ) : null}
       </div>

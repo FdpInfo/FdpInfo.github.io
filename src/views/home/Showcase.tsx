@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { PlayIcon } from "@/components/icons";
+import { RemixIcon } from "@/components/RemixIcon";
 import { asset } from "@/lib/asset";
 import { useT } from "@/lib/i18n/client";
 import { Bar } from "./player/Bar";
@@ -43,12 +43,14 @@ export function Showcase() {
           <Bar video={video} frame={frame} />
         ) : (
           <button type="button" className={styles.cover} onClick={start} aria-label={`${text.play}: ${text.title}. ${lead}`}>
-            <span className={styles.play}>
-              <PlayIcon size={64} />
-            </span>
-            <span className={`wrap ${styles.text}`}>
-              <strong className="title">{text.title}</strong>
-              <span role={state === "failed" ? "alert" : undefined}>{lead}</span>
+            <span className={styles.center}>
+              <span className={styles.text} role={state === "failed" ? "alert" : undefined}>
+                <strong>{text.title}</strong>
+                <span>{lead}</span>
+              </span>
+              <span className={styles.play}>
+                <RemixIcon name="play" active />
+              </span>
             </span>
           </button>
         )}

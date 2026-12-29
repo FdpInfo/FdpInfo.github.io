@@ -18,6 +18,7 @@ import { isTyping, letterOf } from "@/lib/keys";
 import { stay } from "@/lib/theme";
 import { useHashHistory } from "@/lib/useHashHistory";
 import { Footer } from "./Footer";
+import { PageReveal } from "./PageReveal";
 import { Header } from "./Header";
 import { Leave } from "./leave/Leave";
 import { Menu } from "./Menu";
@@ -120,6 +121,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <main id="main" tabIndex={-1}>
         {children}
       </main>
+      <PageReveal />
       <Footer />
       <Menu />
       <Dialogs />
@@ -130,3 +132,4 @@ export function Shell({ children }: { children: ReactNode }) {
     </>
   );
 }
+

@@ -1,3 +1,4 @@
+import "remixicon/fonts/remixicon.css";
 import "@/app/globals.css";
 import Script from "next/script";
 import type { ReactNode } from "react";
